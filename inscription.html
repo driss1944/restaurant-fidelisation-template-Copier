@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aperçu du formulaire client du programme de fidélité.">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Inscription — Fidélio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="form-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">F</span><span>fidélio<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="serveur.html">Espace équipe</a></nav>
+    <span class="demo-tag"><span class="status-dot"></span> Démo</span>
+  </header>
+
+  <main class="form-layout section-wrap">
+    <section class="form-intro">
+      <p class="eyebrow">LE PROGRAMME FIDÉLITÉ</p>
+      <h1>Heureux de vous revoir, <em>bientôt.</em></h1>
+      <p>Inscrivez-vous pour découvrir les avantages proposés par votre restaurant préféré.</p>
+      <div class="benefit-list">
+        <div><span>✓</span><p><strong>Une inscription rapide</strong><small>Quelques informations suffisent.</small></p></div>
+        <div><span>✓</span><p><strong>Un identifiant personnel</strong><small>Pour retrouver votre compte lors d'une prochaine visite.</small></p></div>
+        <div><span>✓</span><p><strong>Des offres selon vos choix</strong><small>Les messages promotionnels nécessitent un consentement distinct.</small></p></div>
+      </div>
+      <div class="demo-warning"><strong>Version de démonstration</strong><span>Ne saisissez pas de véritables informations. Ce formulaire ne transmet et ne conserve aucune donnée.</span></div>
+    </section>
+
+    <section class="form-card">
+      <div class="form-card-heading">
+        <span class="card-kicker">VOTRE COMPTE</span>
+        <span class="card-step">ÉTAPE 1 / 1</span>
+      </div>
+      <h2>Rejoindre le programme</h2>
+      <p class="form-description">Les champs marqués d'un astérisque sont nécessaires à cette démonstration.</p>
+      <form id="signup-form">
+        <label for="first-name">Prénom <span>*</span></label>
+        <input id="first-name" name="first-name" type="text" autocomplete="off" placeholder="Ex. Thomas" required>
+        <label for="email">Adresse e-mail <span>*</span></label>
+        <input id="email" name="email" type="email" autocomplete="off" placeholder="vous@exemple.com" required>
+        <div class="consent-box">
+          <input id="marketing-consent" name="marketing-consent" type="checkbox">
+          <label for="marketing-consent">J'accepte de recevoir par e-mail les actualités et offres promotionnelles du restaurant. Je pourrai retirer mon consentement à tout moment.</label>
+        </div>
+        <button class="button button-dark button-full" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
+        <p class="privacy-note">Le consentement marketing est facultatif et n'est pas pré-coché.</p>
+        <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
+      </form>
+      <a class="back-link" href="index.html">← Retour à l'accueil</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-small" href="index.html"><span class="brand-mark">F</span><span>fidélio<span class="brand-dot">.</span></span></a>
+    <p>Prototype de démonstration uniquement</p>
+    <span>Aucune donnée collectée</span>
+  </footer>
+</body>
+</html>
