@@ -165,6 +165,7 @@
     const visitsList = document.querySelector("#visit-list");
     let staffSession = null;
     let pendingClient = null;
+    let lastConfirmedClientId = null;
     let codeReader = null;
     let cameraControls = null;
 
@@ -420,6 +421,7 @@
       }
 
       const state = getLoyaltyState(client.id);
+      lastConfirmedClientId = client.id;
       document.querySelector("#confirmed-copy").textContent =
         "Visite n° " + state.totalVisits + " enregistrée pour " + client.name + ". Progression : " +
         Math.min(state.cycleVisits, REWARD_THRESHOLD) + " / " + REWARD_THRESHOLD + " depuis le dernier avantage.";
@@ -440,25 +442,23 @@
     });
 
     document.querySelector("#redeem-reward")?.addEventListener("click", () => {
-      if (!pendingClient && !document.querySelector("#confirmed-reward").hidden) {
-        // The last confirmed QR identity is retained separately below.
-      }
-      const confirmedCopy = document.querySelector("#confirmed-copy").textContent;
-      const idMatch = confirmedCopy.match(/ID: (HBT-[A-F0-9]{16})/);
-      const clientId = idMatch?.[1];
-      if (!clientId) {
-        showMessage("Impossible de retrouver le client de démonstration.", true);
+      if (!lastConfirmedClientId) {
+        showMessage("Aucun client confirmé n'est actuellement sélectionné.", true);
         return;
       }
 
-      const state = getLoyaltyState(clientId);
+      const state = getLoyaltyState(lastConfirmedClientId);
       if (!state.rewardAvailable) {
         showMessage("Aucun avantage n'est actuellement disponible pour ce client.", true);
         return;
       }
 
       const redemptions = getRedemptions();
-      redemptions.push({ id: clientId, visitCount: state.totalVisits, at: new Date().toISOString() });
+      redemptions.push({
+        id: lastConfirmedClientId,
+        visitCount: state.totalVisits,
+        at: new Date().toISOString()
+      });
       if (!writeStore(REDEMPTIONS_STORE, redemptions.slice(-200))) {
         showMessage("Le navigateur n'a pas pu enregistrer l'utilisation de l'avantage.", true);
         return;
