@@ -10,7 +10,7 @@
   const DUPLICATE_COOLDOWN = 5 * 1000;
   // TEST ONLY: this endpoint is active only while the n8n editor listens for a test event.
   // Never put real customer contact details or credentials in this public static-site demo.
-  const N8N_TEST_WEBHOOK_URL = "https://restaurantfidelisation.app.n8n.cloud/webhook-test/les-habitues-site-events-20270101";
+  const N8N_TEST_WEBHOOK_URL = "https://restaurantdemo2.app.n8n.cloud/webhook-test/les-habitues-site-events-20270101";
 
   function readStore(key, fallback) {
     try {
