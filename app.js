@@ -153,6 +153,7 @@
   const staffLogin = document.querySelector("#staff-login");
   if (staffLogin) {
     const workspace = document.querySelector("#staff-workspace");
+    const workflowGrid = document.querySelector("#staff-workflow-grid");
     const loginForm = document.querySelector("#staff-login-form");
     const sessionLabel = document.querySelector("#session-label");
     const cameraStatus = document.querySelector("#camera-status");
@@ -341,7 +342,12 @@
       confirmedPanel.hidden = true;
       document.querySelector("#confirmed-reward").hidden = true;
       pendingPanel.hidden = false;
+      workflowGrid.classList.add("is-validating");
       showMessage("QR démo reconnu. Vérifie le prénom avant de confirmer.");
+      requestAnimationFrame(() => {
+        workflowGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.querySelector("#confirm-visit")?.focus({ preventScroll: true });
+      });
     }
 
     async function startCamera() {
@@ -439,6 +445,10 @@
       confirmedPanel.hidden = false;
       showMessage(state.rewardAvailable ? "Visite enregistrée. Un avantage est disponible !" : "Visite de démonstration enregistrée.");
       updateHistory();
+      requestAnimationFrame(() => {
+        workflowGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.querySelector("#scan-next")?.focus({ preventScroll: true });
+      });
     });
 
     document.querySelector("#redeem-reward")?.addEventListener("click", () => {
@@ -477,14 +487,24 @@
       pendingClient = null;
       pendingPanel.hidden = true;
       emptyPanel.hidden = false;
+      workflowGrid.classList.remove("is-validating");
       showMessage("Scan annulé. Aucun passage n'a été ajouté.");
+      requestAnimationFrame(() => {
+        startCameraButton.scrollIntoView({ behavior: "smooth", block: "center" });
+        startCameraButton.focus({ preventScroll: true });
+      });
     });
 
     document.querySelector("#scan-next")?.addEventListener("click", () => {
       confirmedPanel.hidden = true;
       emptyPanel.hidden = false;
-      showMessage("Prêt pour le prochain QR code.");
-      startCamera();
+      workflowGrid.classList.remove("is-validating");
+      lastConfirmedClientId = null;
+      showMessage("Prêt. Appuie sur « Scanner un nouveau client » pour lancer la caméra.");
+      requestAnimationFrame(() => {
+        startCameraButton.scrollIntoView({ behavior: "smooth", block: "center" });
+        startCameraButton.focus({ preventScroll: true });
+      });
     });
 
     document.querySelector("#staff-logout")?.addEventListener("click", () => {
