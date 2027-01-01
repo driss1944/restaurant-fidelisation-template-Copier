@@ -68,8 +68,8 @@
     signupForm.addEventListener("submit", event => {
       event.preventDefault();
       const firstName = safeText(document.querySelector("#first-name")?.value, 36);
-      const email = safeText(document.querySelector("#email")?.value, 80).toLowerCase();
-      const consent = Boolean(document.querySelector("#marketing-consent")?.checked);
+      const phone = safeText(document.querySelector("#whatsapp-phone")?.value, 16).replace(/\s+/g, "");
+      const whatsappConsent = Boolean(document.querySelector("#whatsapp-consent")?.checked);
 
       formMessage.hidden = true;
       if (firstName.length < 2) {
@@ -77,8 +77,8 @@
         formMessage.hidden = false;
         return;
       }
-      if (!/^[^\s@]+@example\.com$/.test(email)) {
-        formMessage.textContent = "Pour cette démonstration, utilise uniquement une adresse fictive qui se termine par @example.com.";
+      if (phone !== "+32000000000") {
+        formMessage.textContent = "Pour cette démonstration, saisis uniquement le numéro fictif +32000000000. N'utilise pas de vrai numéro.";
         formMessage.hidden = false;
         return;
       }
@@ -91,14 +91,15 @@
       const client = {
         id: createDemoId(),
         name: firstName,
-        consent,
+        phone,
+        whatsappConsent,
         createdAt: new Date().toISOString()
       };
       const clients = readStore(CLIENT_STORE, []);
       clients.push(client);
       const saved = writeStore(CLIENT_STORE, clients.slice(-50));
 
-      // The QR contains only a demo identifier and a fictional first name.
+      // The QR contains only a demo identifier and a fictional first name. Never put phone numbers or consent details in a QR.
       latestPayload = JSON.stringify({
         app: "les-habitues-demo",
         version: 1,
