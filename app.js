@@ -22,7 +22,7 @@ if (restaurantCustomizer && restaurantNameInput && sampleRestaurantName) {
   restaurantCustomizer.addEventListener("submit", (event) => {
     event.preventDefault();
     const enteredName = restaurantNameInput.value.trim();
-    sampleRestaurantName.textContent = enteredName || "Chez Marcel";
+    sampleRestaurantName.textContent = enteredName || "Votre restaurant";
     sampleRestaurantName.classList.remove("name-updated");
     requestAnimationFrame(() => sampleRestaurantName.classList.add("name-updated"));
   });
