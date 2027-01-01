@@ -19,6 +19,8 @@ Prototype interactif d'un parcours de fidélité destiné aux cafés, bistrots e
 5. Pour un vrai scan de caméra, afficher le QR client sur un autre écran et autoriser la caméra.
 6. Pour tester sur un seul appareil, utiliser « Copier le code de test » sur la page client puis le coller dans « Tester sans deuxième téléphone » sur la page équipe.
 7. Vérifier que la visite apparaît dans l'historique local du navigateur de la page équipe.
+8. Répéter le scan du même QR (attendre quelques secondes entre les validations) jusqu'à cinq passages : l'avantage de démonstration devient disponible.
+9. Cliquer sur « Marquer l'avantage comme utilisé » : le compteur démarre un nouveau cycle de cinq visites.
 
 ## Bibliothèques du navigateur
 
@@ -42,6 +44,7 @@ Cette version reste une **démonstration front-end locale**, pas un système com
 - Google Sheets et n8n ne sont pas connectés à ces pages.
 - L'historique ne constitue pas une base de données durable et peut être effacé par le navigateur.
 - La règle « avantage après 5 visites » est un simple réglage de démonstration, pas une offre commerciale activée.
+- Les statistiques de la page équipe (clients, visites, avantages disponibles) ne comptent que les données stockées sur ce navigateur.
 
 Ne pas utiliser cette version avec de vrais clients, de vraies coordonnées ou pour valider des visites réelles.
 
