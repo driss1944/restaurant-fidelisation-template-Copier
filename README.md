@@ -1,52 +1,59 @@
-# Fidélio — modèle de fidélisation pour restaurants
+# Les Habitués — modèle de fidélité pour restaurants
 
-Prototype de démonstration d'un programme de fidélité par QR code.
+Un prototype de présentation pour un programme de fidélité pensé pour les cafés, bistrots et restaurants indépendants.
 
-## Pages présentes
+## Direction artistique
 
-- `index.html` : présentation du système.
-- `inscription.html` : maquette du formulaire d'inscription client.
-- `serveur.html` : maquette de l'espace équipe et du scanner.
-- `styles.css` : styles communs et mise en page responsive.
-- `app.js` : comportement local du formulaire de démonstration.
+La version actuelle reprend les codes d'une carte de maison et d'un imprimé de bistrot : papier chaud, encre sombre, rouge tomate, jaune beurre, typographie éditoriale et détails inspirés des tickets et cartes imprimées. L'objectif est d'éviter l'apparence d'un tableau de bord générique.
 
-## État actuel
+## Pages
 
-Cette version est une **maquette front-end uniquement** :
+- `index.html` : présentation du parcours.
+- `inscription.html` : formulaire de démonstration côté client.
+- `serveur.html` : aperçu de l'espace équipe.
+- `styles.css` : identité visuelle et responsive.
+- `app.js` : confirmation locale du formulaire.
 
-- le formulaire affiche une confirmation de démonstration ;
-- aucune information saisie n'est envoyée ou stockée ;
-- aucun QR code client réel n'est émis ;
-- la caméra n'est pas activée ;
-- l'espace équipe n'a pas encore d'authentification ;
-- aucune connexion à Google Sheets ou n8n n'est configurée.
+## Ce qui fonctionne dans cette version
 
-Ne pas utiliser ce prototype pour traiter les données de vrais clients.
+- Navigation entre les pages.
+- Mise en page adaptée aux mobiles et ordinateurs.
+- Formulaire de démonstration qui affiche une confirmation locale.
+- Aperçu visuel du parcours client et de l'espace équipe.
 
-## Architecture envisagée pour une version fonctionnelle
+## Ce qui n'est PAS encore fonctionnel
 
-1. Héberger les pages publiques en HTTPS.
-2. Ajouter un service backend pour créer et vérifier des identifiants QR aléatoires.
-3. Ajouter une authentification de l'équipe avec sessions sécurisées (connexion au début du service, sans reconnexion entre chaque scan).
-4. Faire valider chaque visite par le serveur avant de mettre à jour la base de données.
-5. Relier le backend à une base de données et à n8n via des accès conservés côté serveur.
-6. Ajouter la gestion du consentement, du retrait du consentement et de la durée de conservation.
+- Aucun formulaire n'envoie de données.
+- Aucune donnée client n'est enregistrée.
+- Aucun véritable QR code personnel n'est généré ou vérifié.
+- La caméra du téléphone n'est pas activée.
+- L'espace équipe n'a pas d'authentification ni de session.
+- Google Sheets et n8n ne sont pas connectés à ces pages.
+- Aucun e-mail n'est envoyé.
 
-## Sécurité — règles à respecter
+Cette version est uniquement une maquette. Ne pas l'utiliser dans un restaurant avec de vraies coordonnées ou de vrais clients.
 
-- Ne jamais mettre de mot de passe, jeton API, clé privée, identifiant Google ou secret n8n dans les fichiers front-end.
-- Ne jamais placer de vraies données clients dans ce dépôt GitHub public.
-- Ne pas considérer un QR code comme preuve suffisante de visite sans validation côté serveur / équipe.
-- Ne pas déployer la page équipe comme un outil réel avant l'ajout et la vérification de l'authentification.
-- Toute connexion à Google Sheets ou n8n doit passer par un backend sécurisé ; aucun webhook secret ne doit apparaître dans le navigateur.
+## Étapes techniques avant toute mise en service
 
-## Personnalisation par restaurant
+1. Choisir et configurer un backend pour les inscriptions, les QR codes et la validation des visites.
+2. Générer des identifiants aléatoires opaques pour les QR codes, sans y placer d'adresse e-mail ni de donnée personnelle.
+3. Mettre en place une authentification équipe avec sessions sécurisées, expiration et déconnexion.
+4. Faire vérifier chaque visite côté serveur et demander une confirmation de l'équipe.
+5. Stocker les secrets, clés API et webhooks uniquement côté serveur.
+6. Connecter le backend à une base de données propre à chaque restaurant, puis à n8n.
+7. Prévoir l'enregistrement du consentement marketing et son retrait.
+8. Tester les droits d'accès, les doublons, les abus et la sécurité avant tout lancement.
 
-Les éléments de marque (nom, logo, couleurs, textes et avantages) devront être regroupés dans une configuration distincte. Chaque restaurant devra avoir un espace de données séparé et des comptes équipe isolés.
+## Confidentialité et sécurité
 
-## Hébergement de démonstration
+- Le dépôt étant public, ne jamais y ajouter de données réelles de clients.
+- Ne jamais exposer de mot de passe, jeton, clé API, URL de webhook secrète ou identifiant de service dans le code du navigateur.
+- GitHub Pages héberge des fichiers statiques ; il ne fournit pas à lui seul l'authentification ni le backend nécessaires.
+- La page équipe actuelle est publique et non protégée : elle ne doit pas être utilisée comme outil opérationnel.
+- Les fonctionnalités de traitement de données doivent être revues et validées par un adulte responsable avant une utilisation réelle.
 
-GitHub Pages peut servir les pages statiques du prototype en HTTPS. Il ne fournit pas à lui seul l'authentification, la base de données ni le backend nécessaires à la version opérationnelle.
+## Personnalisation
 
----
+Le nom, le logo, les couleurs, les textes et les récompenses pourront être placés dans une configuration propre à chaque établissement. Chaque restaurant devra disposer d'un espace de données et de comptes séparés.
+
 Prototype éducatif — données fictives uniquement.
