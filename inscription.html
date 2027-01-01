@@ -3,60 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aperçu du formulaire client du programme de fidélité.">
-  <meta name="theme-color" content="#f7f5f0">
-  <title>Inscription — Fidélio</title>
+  <meta name="description" content="Exemple de formulaire d'inscription à un programme de fidélité.">
+  <meta name="theme-color" content="#f3eddf">
+  <title>La carte des habitués — Inscription</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
-<body class="form-page">
+<body class="subpage">
+  <div class="topline">
+    <span>UN PETIT BONJOUR AVANT DE REVENIR</span>
+    <span class="topline-right">VERSION DÉMO <span aria-hidden="true">✳</span></span>
+  </div>
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">F</span><span>fidélio<span class="brand-dot">.</span></span></a>
-    <nav class="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="serveur.html">Espace équipe</a></nav>
-    <span class="demo-tag"><span class="status-dot"></span> Démo</span>
+    <a class="wordmark" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="serveur.html">Espace équipe</a>
+    </nav>
   </header>
 
-  <main class="form-layout section-wrap">
-    <section class="form-intro">
-      <p class="eyebrow">LE PROGRAMME FIDÉLITÉ</p>
-      <h1>Heureux de vous revoir, <em>bientôt.</em></h1>
-      <p>Inscrivez-vous pour découvrir les avantages proposés par votre restaurant préféré.</p>
-      <div class="benefit-list">
-        <div><span>✓</span><p><strong>Une inscription rapide</strong><small>Quelques informations suffisent.</small></p></div>
-        <div><span>✓</span><p><strong>Un identifiant personnel</strong><small>Pour retrouver votre compte lors d'une prochaine visite.</small></p></div>
-        <div><span>✓</span><p><strong>Des offres selon vos choix</strong><small>Les messages promotionnels nécessitent un consentement distinct.</small></p></div>
+  <main class="join-layout section-wrap">
+    <section class="join-story">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> LA CARTE DE LA MAISON</p>
+      <h1>Entrez,<br>c'est <em>ouvert.</em></h1>
+      <p class="join-lead">On aime bien revoir les gens. Laissez-nous juste de quoi vous reconnaître la prochaine fois.</p>
+      <div class="join-aside">
+        <span class="aside-star">✳</span>
+        <p><strong>Promis, c'est court.</strong><br>Votre prénom, votre e-mail, et vous voilà dans la maison.</p>
       </div>
-      <div class="demo-warning"><strong>Version de démonstration</strong><span>Ne saisissez pas de véritables informations. Ce formulaire ne transmet et ne conserve aucune donnée.</span></div>
+      <div class="join-print">
+        <span>LE BONHEUR EST DANS L'ASSIETTE</span>
+        <b>À très vite !</b>
+        <span class="print-flower">✳</span>
+      </div>
     </section>
 
-    <section class="form-card">
-      <div class="form-card-heading">
-        <span class="card-kicker">VOTRE COMPTE</span>
-        <span class="card-step">ÉTAPE 1 / 1</span>
-      </div>
-      <h2>Rejoindre le programme</h2>
-      <p class="form-description">Les champs marqués d'un astérisque sont nécessaires à cette démonstration.</p>
-      <form id="signup-form">
-        <label for="first-name">Prénom <span>*</span></label>
-        <input id="first-name" name="first-name" type="text" autocomplete="off" placeholder="Ex. Thomas" required>
-        <label for="email">Adresse e-mail <span>*</span></label>
-        <input id="email" name="email" type="email" autocomplete="off" placeholder="vous@exemple.com" required>
-        <div class="consent-box">
-          <input id="marketing-consent" name="marketing-consent" type="checkbox">
-          <label for="marketing-consent">J'accepte de recevoir par e-mail les actualités et offres promotionnelles du restaurant. Je pourrai retirer mon consentement à tout moment.</label>
+    <section class="join-form-wrap">
+      <div class="form-paper">
+        <div class="form-paper-head">
+          <span>FICHE N° 001</span>
+          <span>À REMPLIR TRANQUILLEMENT</span>
         </div>
-        <button class="button button-dark button-full" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
-        <p class="privacy-note">Le consentement marketing est facultatif et n'est pas pré-coché.</p>
-        <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
-      </form>
-      <a class="back-link" href="index.html">← Retour à l'accueil</a>
+        <h2>On fait connaissance ?</h2>
+        <p class="form-intro">Les champs avec une étoile sont nécessaires.</p>
+        <form id="signup-form">
+          <label for="first-name">Votre prénom <span>*</span></label>
+          <input id="first-name" name="first-name" type="text" maxlength="60" autocomplete="off" placeholder="Camille" required>
+
+          <label for="email">Votre adresse e-mail <span>*</span></label>
+          <input id="email" name="email" type="email" maxlength="254" autocomplete="off" placeholder="camille@exemple.com" required>
+
+          <div class="consent-choice">
+            <input id="marketing-consent" name="marketing-consent" type="checkbox">
+            <label for="marketing-consent">Oui, je veux recevoir les nouvelles et petites attentions de la maison par e-mail. Je pourrai changer d'avis quand je veux.</label>
+          </div>
+
+          <button class="button button-red button-submit" type="submit">Je rejoins la maison <span aria-hidden="true">→</span></button>
+          <p class="form-legal">Le consentement aux offres est facultatif. La case n'est pas cochée à l'avance.</p>
+          <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
+        </form>
+        <div class="paper-footer"><span>MERCI D'ÊTRE PASSÉ.</span><span>✳</span></div>
+      </div>
+      <p class="demo-caution"><strong>Une maquette, pas encore un vrai formulaire.</strong> Ne saisis pas de vraies coordonnées : rien n'est envoyé ni enregistré à cette étape.</p>
+      <a class="back-home" href="index.html">← Retour à la page d'accueil</a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand brand-small" href="index.html"><span class="brand-mark">F</span><span>fidélio<span class="brand-dot">.</span></span></a>
-    <p>Prototype de démonstration uniquement</p>
-    <span>Aucune donnée collectée</span>
+    <a class="wordmark wordmark-footer" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
+    <p>Prototype de présentation · Données fictives uniquement.</p>
+    <a href="index.html">Accueil ↗</a>
   </footer>
 </body>
 </html>
