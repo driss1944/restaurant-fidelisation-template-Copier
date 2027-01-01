@@ -30,7 +30,7 @@
       <p class="join-lead">Dans cette démo, inscris un client fictif et crée son QR code personnel. Le serveur pourra ensuite le lire depuis son téléphone ou avec le champ de test.</p>
       <div class="join-aside">
         <span class="aside-star">✳</span>
-        <p><strong>Un QR code, pas une carte à garder dans le portefeuille.</strong><br>Le code contient un identifiant de démonstration et le prénom choisi, jamais l'adresse e-mail.</p>
+        <p><strong>Un QR code, pas une carte à garder dans le portefeuille.</strong><br>Le QR contient uniquement un identifiant de démonstration et le prénom choisi : jamais le numéro de téléphone.</p>
       </div>
       <div class="join-print">
         <span>LES HABITUÉS</span>
@@ -46,21 +46,22 @@
           <span>01 / 02</span>
         </div>
         <h2>Créer une carte de test</h2>
-        <p class="form-intro">Utilise uniquement un prénom fictif et une adresse se terminant par <strong>@example.com</strong>.</p>
+        <p class="form-intro">Pour cette démonstration, utilise un prénom fictif et le numéro de test affiché dans le champ téléphone. N’utilise aucune vraie coordonnée.</p>
         <form id="signup-form" novalidate>
           <label for="first-name">Prénom fictif <span>*</span></label>
           <input id="first-name" name="first-name" type="text" maxlength="36" autocomplete="off" placeholder="Camille" required>
 
-          <label for="email">E-mail fictif <span>*</span></label>
-          <input id="email" name="email" type="email" maxlength="80" autocomplete="off" placeholder="camille@example.com" required>
+          <label for="whatsapp-phone">Numéro WhatsApp fictif <span>*</span></label>
+          <input id="whatsapp-phone" name="whatsapp-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="+32000000000" required>
+          <p class="field-help">Numéro de test à saisir exactement : <strong>+32000000000</strong>. Il ne correspond pas à un vrai client.</p>
 
           <div class="consent-choice">
-            <input id="marketing-consent" name="marketing-consent" type="checkbox">
-            <label for="marketing-consent">Dans ce scénario fictif, cette personne accepte de recevoir les nouvelles et offres du restaurant. Cette case reste facultative et décochée par défaut.</label>
+            <input id="whatsapp-consent" name="whatsapp-consent" type="checkbox">
+            <label for="whatsapp-consent">Dans ce scénario fictif, j’accepte de recevoir sur WhatsApp les offres et actualités de <strong>[NOM DU RESTAURANT]</strong> (maximum 2 messages par mois). Je peux retirer mon accord à tout moment. Cette case est facultative et décochée par défaut.</label>
           </div>
 
           <button class="button button-red button-submit" type="submit">Créer le QR de démonstration <span aria-hidden="true">→</span></button>
-          <p class="form-legal">Aucun e-mail n'est envoyé. Aucune véritable coordonnée n'est acceptée.</p>
+          <p class="form-legal">Aucun message WhatsApp n'est envoyé. Seul le numéro fictif de test est accepté.</p>
           <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
         </form>
         <div class="paper-footer"><span>DONNÉES FICTIVES UNIQUEMENT</span><span>✳</span></div>
@@ -90,7 +91,7 @@
 
   <footer class="site-footer">
     <a class="wordmark wordmark-footer" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
-    <p>Prototype local · Coordonnées fictives uniquement.</p>
+    <p>Prototype local · Numéros fictifs uniquement.</p>
     <a href="serveur.html">Ouvrir l'espace équipe ↗</a>
   </footer>
 </body>
