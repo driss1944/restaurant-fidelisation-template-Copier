@@ -152,6 +152,7 @@
   // Staff demo: a local, non-secure session and visit history.
   const staffLogin = document.querySelector("#staff-login");
   if (staffLogin) {
+    document.body.classList.add("staff-login-screen");
     const workspace = document.querySelector("#staff-workspace");
     const workflowGrid = document.querySelector("#staff-workflow-grid");
     const loginForm = document.querySelector("#staff-login-form");
@@ -257,6 +258,7 @@
 
     function showWorkspace(session) {
       staffSession = session;
+      document.body.classList.remove("staff-login-screen");
       document.body.classList.add("staff-active");
       staffLogin.hidden = true;
       workspace.hidden = false;
@@ -531,6 +533,7 @@
       pendingClient = null;
       workspace.hidden = true;
       document.body.classList.remove("staff-active");
+      document.body.classList.add("staff-login-screen");
       staffLogin.hidden = false;
       sessionLabel.innerHTML = '<span class="session-dot"></span> Pas encore de session';
       showMessage("Service de démonstration terminé.");
