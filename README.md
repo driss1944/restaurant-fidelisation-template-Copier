@@ -7,7 +7,7 @@ Site de présentation d'un modèle de carte de fidélité digitale destiné aux 
 - Photographies d'ambiance et d'équipe de café (crédits visibles sur la page : Ánh Đặng et Anthony Dalesandro / Pexels).
 - Palette papier, encre, rouge tomate et jaune beurre.
 - Titres éditoriaux, illustrations dessinées à la main en SVG.
-- Exemple concret de carte : Chez Marcel — Bistrot de quartier, 1 café offert dès 5 passages.
+- Aperçu neutre de carte : nom, identité et récompense à définir avec chaque restaurant.
 - Personnalisation locale du nom du restaurant dans l'aperçu de carte.
 
 ## Pages
@@ -20,10 +20,9 @@ Site de présentation d'un modèle de carte de fidélité digitale destiné aux 
 
 ## Transparence sur les exemples
 
-- Chez Marcel et Thomas sont fictifs.
-- Le texte affiché dans la zone d'exemple n'est pas un vrai témoignage client.
-- Aucun pourcentage ou résultat commercial n'est revendiqué.
-- Les photographies sont des images d'illustration Pexels de Ánh Đặng et Anthony Dalesandro ; les personnes photographiées ne sont pas liées au restaurant fictif Chez Marcel.
+- Aucun témoignage client ni résultat commercial n'est présenté.
+- La carte affichée est un aperçu neutre à personnaliser avec chaque restaurant.
+- Les photographies sont des images d'ambiance Pexels de Ánh Đặng et Anthony Dalesandro ; elles ne constituent pas des témoignages clients.
 
 ## État fonctionnel
 
