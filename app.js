@@ -101,7 +101,8 @@
       const firstName = safeText(document.querySelector("#first-name")?.value, 36);
       const email = safeText(document.querySelector("#email")?.value, 80).toLowerCase();
       const phone = safeText(document.querySelector("#whatsapp-phone")?.value, 16).replace(/\s+/g, "");
-      const whatsappConsent = Boolean(document.querySelector("#whatsapp-consent")?.checked);
+      const whatsappFollowupConsent = Boolean(document.querySelector("#whatsapp-followup-consent")?.checked);
+      const whatsappMarketingConsent = Boolean(document.querySelector("#whatsapp-marketing-consent")?.checked);
 
       formMessage.hidden = true;
       if (firstName.length < 2) {
@@ -130,7 +131,8 @@
         name: firstName,
         email,
         phone,
-        whatsappConsent,
+        whatsappFollowupConsent,
+        whatsappMarketingConsent,
         createdAt: new Date().toISOString()
       };
       const clients = readStore(CLIENT_STORE, []);
@@ -174,7 +176,14 @@
           prenom: client.name,
           email: client.email,
           telephone_whatsapp: client.phone,
-          consentement_whatsapp: client.whatsappConsent
+          // Legacy field kept temporarily so the current n8n demo remains compatible.
+          consentement_whatsapp: client.whatsappFollowupConsent,
+          consentement_suivi_whatsapp: client.whatsappFollowupConsent,
+          consentement_marketing_whatsapp: client.whatsappMarketingConsent,
+          date_consentement_suivi_whatsapp: client.whatsappFollowupConsent ? client.createdAt : "",
+          date_consentement_marketing_whatsapp: client.whatsappMarketingConsent ? client.createdAt : "",
+          source_consentement_whatsapp: "formulaire_inscription_demo",
+          version_consentement_whatsapp: "2027-01-v1"
         }).then(result => {
           syncFeedback.textContent = result.ok
             ? "Demande d'inscription transmise à n8n (mode test). Vérifie l'exécution dans l'éditeur."
