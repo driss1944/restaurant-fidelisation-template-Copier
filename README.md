@@ -4,7 +4,7 @@ Site de présentation d'un modèle de carte de fidélité digitale destiné aux 
 
 ## Direction visuelle
 
-- Photographie d'ambiance café en hero (crédit visible sur la page : Ánh Đặng / Pexels).
+- Photographies d'ambiance et d'équipe de café (crédits visibles sur la page : Ánh Đặng et Anthony Dalesandro / Pexels).
 - Palette papier, encre, rouge tomate et jaune beurre.
 - Titres éditoriaux, illustrations dessinées à la main en SVG.
 - Exemple concret de carte : Chez Marcel — Bistrot de quartier, 1 café offert dès 5 passages.
@@ -23,7 +23,7 @@ Site de présentation d'un modèle de carte de fidélité digitale destiné aux 
 - Chez Marcel et Thomas sont fictifs.
 - Le texte affiché dans la zone d'exemple n'est pas un vrai témoignage client.
 - Aucun pourcentage ou résultat commercial n'est revendiqué.
-- La photographie de café est une photo d'ambiance de Ánh Đặng, via Pexels.
+- Les photographies sont des images d'illustration Pexels de Ánh Đặng et Anthony Dalesandro ; les personnes photographiées ne sont pas liées au restaurant fictif Chez Marcel.
 
 ## État fonctionnel
 
