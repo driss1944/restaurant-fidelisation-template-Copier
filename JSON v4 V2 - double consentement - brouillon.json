@@ -229,7 +229,7 @@
               "id": "v2-edit-1",
               "name": "consentement_suivi_whatsapp",
               "value": "={{ $json.consentement_suivi_whatsapp }}",
-              "type": "string"
+              "type": "boolean"
             },
             {
               "id": "v2-edit-2",
@@ -241,7 +241,7 @@
               "id": "v2-edit-3",
               "name": "consentement_marketing_whatsapp",
               "value": "={{ $json.consentement_marketing_whatsapp }}",
-              "type": "string"
+              "type": "boolean"
             },
             {
               "id": "v2-edit-4",
@@ -253,13 +253,13 @@
               "id": "v2-edit-5",
               "name": "desinscrit_suivi_whatsapp",
               "value": "={{ $json.desinscrit_suivi_whatsapp }}",
-              "type": "string"
+              "type": "boolean"
             },
             {
               "id": "v2-edit-6",
               "name": "desinscrit_marketing_whatsapp",
               "value": "={{ $json.desinscrit_marketing_whatsapp }}",
-              "type": "string"
+              "type": "boolean"
             },
             {
               "id": "v2-edit-7",
@@ -641,7 +641,7 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.consentement_marketing_whatsapp }}",
+              "leftValue": "={{ $json.consentement_marketing_whatsapp === true || String($json.consentement_marketing_whatsapp).toLowerCase() === 'true' }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -678,11 +678,11 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.desinscrit_marketing_whatsapp }}",
+              "leftValue": "={{ !($json.desinscrit_marketing_whatsapp === true || String($json.desinscrit_marketing_whatsapp).toLowerCase() === 'true') }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
-                "operation": "false",
+                "operation": "true",
                 "singleValue": true
               },
               "id": "v2-Clientnondsinscrit"
@@ -782,7 +782,7 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.consentement_marketing_whatsapp }}",
+              "leftValue": "={{ $json.consentement_marketing_whatsapp === true || String($json.consentement_marketing_whatsapp).toLowerCase() === 'true' }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -818,11 +818,11 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.desinscrit_marketing_whatsapp }}",
+              "leftValue": "={{ !($json.desinscrit_marketing_whatsapp === true || String($json.desinscrit_marketing_whatsapp).toLowerCase() === 'true') }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
-                "operation": "false",
+                "operation": "true",
                 "singleValue": true
               },
               "id": "v2-Toujoursnondsinscr"
@@ -1291,7 +1291,7 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const event = $(\"Normaliser visite depuis le site\").first().json;\nconst eventId = String(event.event_id || \"\");\nif (!eventId) {\n  throw new Error(\"event_id manquant : impossible d'identifier cette visite.\");\n}\nconst previousEventId = String($json.dernier_event_id || \"\");\nconst alreadyProcessed = previousEventId === eventId;\nconst previousCount = Math.max(0, Number.parseInt(String($json.nombre_visites || \"0\"), 10) || 0);\nconst nextCount = alreadyProcessed ? previousCount : previousCount + 1;\nconst cycleVisits = nextCount === 0 ? 0 : ((nextCount - 1) % 5) + 1;\nconst firstName = String($json.prenom || \"Client\");\nconst phone = String($json.telephone_whatsapp || \"\").replace(/\\\\s+/g, \"\");\nconst toBool = (value) => value === true || String(value).toLowerCase() === \"true\";\nconst followupConsent = toBool($json.consentement_suivi_whatsapp ?? $json.consentement_whatsapp);\nconst followupUnsubscribed = toBool($json.desinscrit_suivi_whatsapp ?? $json.desinscrit);\nconst phoneIsValid = phone === \"+32000000000\";\nconst canPrepareMessage = followupConsent && !followupUnsubscribed && phoneIsValid;\nconst now = new Date().toISOString();\nlet message = \"\";\nif (cycleVisits >= 5) {\n  message = `Bonjour ${firstName} ! Merci pour votre visite. Vous êtes à 5/5 passages : votre avantage fidélité est débloqué. À très bientôt !`;\n} else {\n  message = `Bonjour ${firstName} ! Merci pour votre visite. Vous êtes à ${cycleVisits}/5 passages. Encore ${5 - cycleVisits} avant votre avantage fidélité. À bientôt !`;\n}\nreturn {\n  json: {\n    ...$json,\n    nombre_visites: nextCount,\n    derniere_visite: alreadyProcessed ? ($json.derniere_visite || now) : now,\n    dernier_event_id: alreadyProcessed ? previousEventId : eventId,\n    visite_deja_traitee: alreadyProcessed,\n    message_whatsapp: message,\n    whatsapp_to: phone,\n    whatsapp_numero_valide: phoneIsValid,\n    suivi_autorise: canPrepareMessage,\n    marketing_autorise: toBool($json.consentement_marketing_whatsapp) && !toBool($json.desinscrit_marketing_whatsapp),\n    dernier_message_whatsapp: alreadyProcessed\n      ? String($json.dernier_message_whatsapp || \"visite déjà traitée\")\n      : (canPrepareMessage ? \"SIMULATION — message préparé, non envoyé\" : \"aucun message — consentement de suivi absent ou numéro invalide\")\n  }\n};"
+        "jsCode": "const event = $(\"Normaliser visite depuis le site\").first().json;\nconst eventId = String(event.event_id || \"\");\nif (!eventId) {\n  throw new Error(\"event_id manquant : impossible d'identifier cette visite.\");\n}\nconst previousEventId = String($json.dernier_event_id || \"\");\nconst alreadyProcessed = previousEventId === eventId;\nconst previousCount = Math.max(0, Number.parseInt(String($json.nombre_visites || \"0\"), 10) || 0);\nconst nextCount = alreadyProcessed ? previousCount : previousCount + 1;\nconst cycleVisits = nextCount === 0 ? 0 : ((nextCount - 1) % 5) + 1;\nconst firstName = String($json.prenom || \"Client\");\nconst phone = String($json.telephone_whatsapp || \"\").replace(/\\s+/g, \"\");\nconst toBool = (value) => value === true || String(value).toLowerCase() === \"true\";\nconst followupConsent = toBool($json.consentement_suivi_whatsapp ?? $json.consentement_whatsapp);\nconst followupUnsubscribed = toBool($json.desinscrit_suivi_whatsapp ?? $json.desinscrit);\nconst phoneIsValid = phone === \"+32000000000\";\nconst canPrepareMessage = followupConsent && !followupUnsubscribed && phoneIsValid;\nconst now = new Date().toISOString();\nlet message = \"\";\nif (cycleVisits >= 5) {\n  message = `Bonjour ${firstName} ! Merci pour votre visite. Vous êtes à 5/5 passages : votre avantage fidélité est débloqué. À très bientôt !`;\n} else {\n  message = `Bonjour ${firstName} ! Merci pour votre visite. Vous êtes à ${cycleVisits}/5 passages. Encore ${5 - cycleVisits} avant votre avantage fidélité. À bientôt !`;\n}\nreturn {\n  json: {\n    ...$json,\n    nombre_visites: nextCount,\n    derniere_visite: alreadyProcessed ? ($json.derniere_visite || now) : now,\n    dernier_event_id: alreadyProcessed ? previousEventId : eventId,\n    visite_deja_traitee: alreadyProcessed,\n    message_whatsapp: message,\n    whatsapp_to: phone,\n    whatsapp_numero_valide: phoneIsValid,\n    suivi_autorise: canPrepareMessage,\n    marketing_autorise: toBool($json.consentement_marketing_whatsapp) && !toBool($json.desinscrit_marketing_whatsapp),\n    dernier_message_whatsapp: alreadyProcessed\n      ? String($json.dernier_message_whatsapp || \"visite déjà traitée\")\n      : (canPrepareMessage ? \"SIMULATION — message préparé, non envoyé\" : \"aucun message — consentement de suivi absent ou numéro invalide\")\n  }\n};"
       },
       "id": "c9584c91-b4e9-421c-96b4-bfa29da9b964",
       "name": "Compter la visite et préparer le message",
@@ -1575,7 +1575,7 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.consentement_suivi_whatsapp ?? $json.consentement_whatsapp ?? false }}",
+              "leftValue": "={{ $json.consentement_suivi_whatsapp === true || String($json.consentement_suivi_whatsapp ?? $json.consentement_whatsapp).toLowerCase() === 'true' }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -1585,17 +1585,17 @@
               "id": "c64ac157-c050-4518-9dcb-dc03a3231d94"
             },
             {
-              "leftValue": "={{ $json.desinscrit_suivi_whatsapp ?? $json.desinscrit ?? false }}",
+              "leftValue": "={{ !($json.desinscrit_suivi_whatsapp === true || String($json.desinscrit_suivi_whatsapp ?? $json.desinscrit).toLowerCase() === 'true') }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
-                "operation": "false",
+                "operation": "true",
                 "singleValue": true
               },
               "id": "1180fc0e-96d1-415a-b8f9-0451e48f09de"
             },
             {
-              "leftValue": "={{ $json.whatsapp_numero_valide }}",
+              "leftValue": "={{ $json.whatsapp_numero_valide === true || String($json.whatsapp_numero_valide).toLowerCase() === 'true' }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -1896,7 +1896,7 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const clientId = String($json.client_id || \"\");\nconst firstName = String($json.prenom || \"\").replace(/[<>]/g, \"\").trim();\nconst email = String($json.email || \"\").trim().toLowerCase();\nconst phone = String($json.telephone_whatsapp || \"\").replace(/\\\\s+/g, \"\");\nif (!/^HBT-[A-F0-9]{16}$/.test(clientId)) {\n  throw new Error(\"client_id invalide : inscription de démonstration refusée.\");\n}\nif (firstName.length < 2 || firstName.length > 36) {\n  throw new Error(\"Le prénom fictif doit contenir entre 2 et 36 caractères.\");\n}\nif (!/^[^\\\\s@]+@example\\\\.com$/.test(email)) {\n  throw new Error(\"Pour cette démo, utilise uniquement un e-mail fictif se terminant par @example.com.\");\n}\nif (phone !== \"+32000000000\") {\n  throw new Error(\"Seul le numéro fictif +32000000000 est accepté dans cette démo. Aucun vrai numéro ne peut être enregistré.\");\n}\nconst toBool = (value) => value === true || String(value).toLowerCase() === \"true\";\nconst followupConsent = toBool($json.consentement_suivi_whatsapp ?? $json.consentement_whatsapp);\nconst marketingConsent = toBool($json.consentement_marketing_whatsapp);\nreturn {\n  json: {\n    ...$json,\n    client_id: clientId,\n    prenom: firstName,\n    email,\n    telephone_whatsapp: phone,\n    consentement_suivi_whatsapp: followupConsent,\n    consentement_marketing_whatsapp: marketingConsent,\n    consentement_whatsapp: followupConsent,\n    desinscrit_suivi_whatsapp: false,\n    desinscrit_marketing_whatsapp: false,\n    desinscrit: false,\n    nombre_visites: 0\n  }\n};"
+        "jsCode": "const clientId = String($json.client_id || \"\");\nconst firstName = String($json.prenom || \"\").replace(/[<>]/g, \"\").trim();\nconst email = String($json.email || \"\").trim().toLowerCase();\nconst phone = String($json.telephone_whatsapp || \"\").replace(/\\s+/g, \"\");\nif (!/^HBT-[A-F0-9]{16}$/.test(clientId)) {\n  throw new Error(\"client_id invalide : inscription de démonstration refusée.\");\n}\nif (firstName.length < 2 || firstName.length > 36) {\n  throw new Error(\"Le prénom fictif doit contenir entre 2 et 36 caractères.\");\n}\nif (!/^[^\\s@]+@example\\.com$/.test(email)) {\n  throw new Error(\"Pour cette démo, utilise uniquement un e-mail fictif se terminant par @example.com.\");\n}\nif (phone !== \"+32000000000\") {\n  throw new Error(\"Seul le numéro fictif +32000000000 est accepté dans cette démo. Aucun vrai numéro ne peut être enregistré.\");\n}\nconst toBool = (value) => value === true || String(value).toLowerCase() === \"true\";\nconst followupConsent = toBool($json.consentement_suivi_whatsapp ?? $json.consentement_whatsapp);\nconst marketingConsent = toBool($json.consentement_marketing_whatsapp);\nreturn {\n  json: {\n    ...$json,\n    client_id: clientId,\n    prenom: firstName,\n    email,\n    telephone_whatsapp: phone,\n    consentement_suivi_whatsapp: followupConsent,\n    consentement_marketing_whatsapp: marketingConsent,\n    consentement_whatsapp: followupConsent,\n    desinscrit_suivi_whatsapp: false,\n    desinscrit_marketing_whatsapp: false,\n    desinscrit: false,\n    nombre_visites: 0\n  }\n};"
       },
       "id": "ea373074-c52c-4271-99fc-49046a40e34c",
       "name": "Valider inscription fictive",
