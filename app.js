@@ -182,6 +182,10 @@
           consentement_marketing_whatsapp: client.whatsappMarketingConsent,
           date_consentement_suivi_whatsapp: client.whatsappFollowupConsent ? client.createdAt : "",
           date_consentement_marketing_whatsapp: client.whatsappMarketingConsent ? client.createdAt : "",
+          desinscrit_suivi_whatsapp: false,
+          desinscrit_marketing_whatsapp: false,
+          date_retrait_suivi_whatsapp: "",
+          date_retrait_marketing_whatsapp: "",
           source_consentement_whatsapp: "formulaire_inscription_demo",
           version_consentement_whatsapp: "2027-01-v1"
         }).then(result => {
