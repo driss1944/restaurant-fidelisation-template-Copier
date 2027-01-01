@@ -30,7 +30,7 @@
       <p class="join-lead">Dans cette démo, inscris un client fictif et crée son QR code personnel. Le serveur pourra ensuite le lire depuis son téléphone ou avec le champ de test.</p>
       <div class="join-aside">
         <span class="aside-star">✳</span>
-        <p><strong>Un QR code, pas une carte à garder dans le portefeuille.</strong><br>Le QR contient uniquement un identifiant de démonstration et le prénom choisi : jamais le numéro de téléphone.</p>
+        <p><strong>Un QR code, pas une carte à garder dans le portefeuille.</strong><br>Le QR contient uniquement un identifiant de démonstration et le prénom choisi : jamais l’e-mail, le numéro ou le consentement.</p>
       </div>
       <div class="join-print">
         <span>LES HABITUÉS</span>
@@ -46,10 +46,14 @@
           <span>01 / 02</span>
         </div>
         <h2>Créer une carte de test</h2>
-        <p class="form-intro">Pour cette démonstration, utilise un prénom fictif et le numéro de test affiché dans le champ téléphone. N’utilise aucune vraie coordonnée.</p>
+        <p class="form-intro">Pour cette démonstration, utilise un prénom, une adresse e-mail et un numéro de téléphone fictifs. N’utilise aucune vraie coordonnée.</p>
         <form id="signup-form" novalidate>
           <label for="first-name">Prénom fictif <span>*</span></label>
           <input id="first-name" name="first-name" type="text" maxlength="36" autocomplete="off" placeholder="Camille" required>
+
+          <label for="email">Adresse e-mail fictive <span>*</span></label>
+          <input id="email" name="email" type="email" maxlength="80" autocomplete="off" placeholder="camille@example.com" required>
+          <p class="field-help">Pour le test, utilise une adresse se terminant par <strong>@example.com</strong>.</p>
 
           <label for="whatsapp-phone">Numéro WhatsApp fictif <span>*</span></label>
           <input id="whatsapp-phone" name="whatsapp-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="+32000000000" required>
@@ -75,7 +79,7 @@
         <p class="generated-name" id="generated-name"></p>
         <div class="generated-qr" id="generated-qr" aria-label="QR code personnel de démonstration"></div>
         <p class="generated-id" id="generated-id"></p>
-        <p class="generated-help">Présente ce QR à la caméra de la page serveur. Le code transporte uniquement un identifiant fictif et un prénom fictif.</p>
+        <p class="generated-help">Présente ce QR à la caméra de la page serveur. Le code transporte uniquement un identifiant fictif et un prénom fictif, jamais les coordonnées.</p>
         <div class="generated-actions">
           <button class="button button-red" id="copy-qr-payload" type="button">Copier le code de test</button>
           <button class="button button-outline-dark" id="print-card" type="button">Imprimer la carte</button>
@@ -91,7 +95,7 @@
 
   <footer class="site-footer">
     <a class="wordmark wordmark-footer" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
-    <p>Prototype local · Numéros fictifs uniquement.</p>
+    <p>Prototype local · Coordonnées fictives uniquement.</p>
     <a href="serveur.html">Ouvrir l'espace équipe ↗</a>
   </footer>
 </body>
