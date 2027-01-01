@@ -600,3 +600,29 @@ button, input { font: inherit; }
   #generated-card { position:absolute; top:0; left:0; width:100%; box-shadow:none; border:0; }
   .generated-actions, #new-demo-client, .demo-caution, .back-home, .site-header, .topline, .site-footer { display:none !important; }
 }
+
+
+/* Loyalty progress, available reward and demo KPI cards */
+.loyalty-progress { margin:15px 0 13px; padding:13px; border:1px solid #d9cbb5; background:#fffaf0; }
+.loyalty-progress-heading { display:flex; justify-content:space-between; align-items:center; gap:9px; color:#847763; font:8px var(--mono); letter-spacing:.05em; }
+.loyalty-progress-heading strong { color:var(--ink); font:600 10px var(--sans); letter-spacing:0; }
+.loyalty-progress-track { height:7px; margin-top:10px; overflow:hidden; border-radius:20px; background:#e6ddce; }
+.loyalty-progress-track span { display:block; width:0; height:100%; border-radius:20px; background:var(--tomato); transition:width .25s ease; }
+.loyalty-progress > p { margin:9px 0 0; color:#766a59; font-size:9px; line-height:1.6; }
+.confirmed-reward { width:100%; margin:12px 0 5px; padding:14px; border:1px solid #c9d5be; background:#e8eee1; text-align:left; }
+.confirmed-reward-label { color:#53684c; font:8px var(--mono); letter-spacing:.1em; }
+.confirmed-reward > strong { display:block; margin-top:5px; color:#2f4d33; font:600 17px var(--serif); }
+.confirmed-reward > p { margin:5px 0 12px; color:#5b6b54; font-size:9px; line-height:1.6; }
+.confirmed-reward .button { min-height:40px; font-size:9px; }
+.confirmed-reward .button:disabled { opacity:.72; background:#456448; color:white; }
+.confirmed-reward > small { display:block; margin-top:8px; color:#53684c; font-size:9px; line-height:1.5; }
+.staff-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:25px; }
+.staff-metrics article { padding:15px 16px; border:1px solid #ddd2c0; background:#f8f2e7; }
+.staff-metrics article span { display:block; color:#887c6d; font:8px var(--mono); letter-spacing:.07em; }
+.staff-metrics article strong { display:block; margin-top:6px; color:var(--ink); font:600 27px var(--serif); }
+@media (max-width:480px) {
+  .staff-metrics { grid-template-columns:1fr; gap:7px; }
+  .staff-metrics article { display:flex; justify-content:space-between; align-items:center; }
+  .staff-metrics article strong { margin-top:0; font-size:22px; }
+  .loyalty-progress-heading { align-items:flex-start; flex-direction:column; }
+}
