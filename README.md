@@ -66,7 +66,7 @@ Cette version reste une **démonstration front-end locale**, pas un système com
 - La page client demande une adresse e-mail fictive finissant par `@example.com` et accepte uniquement le numéro fictif `+32000000000` ; aucune vraie coordonnée ne doit être saisie.
 - L'événement `signup` transmet ces deux champs au Webhook de test ; la branche n8n V4 les valide et mappe l'e-mail dans Google Sheets.
 - Le profil local peut mémoriser deux choix séparés : consentement aux notifications de fidélité et consentement aux offres marketing WhatsApp.
-- Le formulaire transmet au webhook de test les deux choix, leurs dates lorsqu'ils sont accordés, la source du choix et la version du texte présenté. Le champ historique `consentement_whatsapp` reste temporairement égal au choix « notifications de fidélité » pour compatibilité avec le workflow de démonstration actuel.
+- Le formulaire transmet au webhook de test les deux choix, leurs dates lorsqu'ils sont accordés, les états de retrait initiaux, la source du choix et la version du texte présenté. Le champ historique `consentement_whatsapp` reste temporairement égal au choix « notifications de fidélité » pour compatibilité avec le workflow de démonstration actuel.
 - Aucun message WhatsApp n'est envoyé.
 - Le QR contient seulement un identifiant aléatoire de démonstration et le prénom fictif.
 - Le profil de démonstration est conservé dans le stockage local du navigateur client.
