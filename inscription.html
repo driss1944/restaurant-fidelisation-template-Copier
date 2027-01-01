@@ -59,9 +59,16 @@
           <input id="whatsapp-phone" name="whatsapp-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="off" placeholder="+32000000000" required>
           <p class="field-help">Numéro de test à saisir exactement : <strong>+32000000000</strong>. Il ne correspond pas à un vrai client.</p>
 
+          <p class="field-help">Les deux choix ci-dessous sont indépendants et facultatifs. Refuser les messages n’empêche pas de créer la carte de fidélité.</p>
+
           <div class="consent-choice">
-            <input id="whatsapp-consent" name="whatsapp-consent" type="checkbox">
-            <label for="whatsapp-consent">Dans ce scénario fictif, j’accepte de recevoir sur WhatsApp les offres et actualités de <strong>[NOM DU RESTAURANT]</strong> (maximum 2 messages par mois). Je peux retirer mon accord à tout moment. Cette case est facultative et décochée par défaut.</label>
+            <input id="whatsapp-followup-consent" name="whatsapp-followup-consent" type="checkbox">
+            <label for="whatsapp-followup-consent">J’accepte de recevoir sur WhatsApp les notifications liées à ma carte de fidélité : confirmation de mes passages, progression et récompenses débloquées. Cette autorisation est facultative et je peux la retirer à tout moment.</label>
+          </div>
+
+          <div class="consent-choice">
+            <input id="whatsapp-marketing-consent" name="whatsapp-marketing-consent" type="checkbox">
+            <label for="whatsapp-marketing-consent">J’accepte de recevoir sur WhatsApp les offres promotionnelles et actualités du restaurant (maximum 2 messages par mois). Cette autorisation est facultative et distincte des notifications de fidélité.</label>
           </div>
 
           <button class="button button-red button-submit" type="submit">Créer le QR de démonstration <span aria-hidden="true">→</span></button>
