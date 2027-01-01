@@ -3622,7 +3622,7 @@
           "values": [
             {
               "lookupColumn": "client_id",
-              "lookupValue": "={{ $('Valider inscription fictive').item.json.client_id }}"
+              "lookupValue": "={{ $json.client_id }}"
             }
           ]
         },
@@ -3650,7 +3650,7 @@
           "name": "Google Sheets account"
         }
       },
-      "notes": "Recherche en lecture seule du profil par client_id avant de générer un nouveau coupon. En mode démo, l'identifiant est réutilisé depuis le stockage local du navigateur.",
+      "notes": "Recherche en lecture seule du profil par client_id avant de générer un nouveau coupon. L'identifiant est réutilisé depuis le stockage local du navigateur. Le chemin de démarrage manuel passe aussi par la validation et cette recherche.",
       "alwaysOutputData": true
     },
     {
@@ -4062,7 +4062,7 @@
       "main": [
         [
           {
-            "node": "Générer code promo",
+            "node": "Valider inscription fictive",
             "type": "main",
             "index": 0
           }
