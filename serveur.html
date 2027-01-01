@@ -94,6 +94,11 @@
             <div class="scan-pending" id="scan-pending" hidden>
               <div class="guest-name"><span class="guest-avatar" id="pending-avatar">?</span><div><strong id="pending-name">Client démo</strong><small id="pending-id">ID démo</small></div></div>
               <div class="pending-label">CLIENT FICTIF IDENTIFIÉ</div>
+              <div class="loyalty-progress">
+                <div class="loyalty-progress-heading"><span>PROGRESSION FIDÉLITÉ</span><strong id="pending-visits">0 / 5 passages</strong></div>
+                <div class="loyalty-progress-track"><span id="pending-progress-bar"></span></div>
+                <p id="pending-reward-note">Encore 5 visites avant l'avantage de démonstration.</p>
+              </div>
               <p class="pending-explain">Vérifie le prénom avec la personne qui présente le code, puis confirme la visite.</p>
               <button class="button button-ink button-full" id="confirm-visit" type="button">Confirmer la visite <span>✓</span></button>
               <button class="plain-action" id="cancel-pending" type="button">Annuler ce scan</button>
@@ -102,10 +107,23 @@
               <span class="confirmed-mark">✓</span>
               <h3>Visite enregistrée !</h3>
               <p id="confirmed-copy">La visite est ajoutée à l'historique local de cette démonstration.</p>
+              <div class="confirmed-reward" id="confirmed-reward" hidden>
+                <span class="confirmed-reward-label">AVANTAGE DÉBLOQUÉ</span>
+                <strong>Une récompense est disponible !</strong>
+                <p>Le client a atteint 5 visites depuis son dernier avantage.</p>
+                <button class="button button-ink button-full" id="redeem-reward" type="button">Marquer l'avantage comme utilisé</button>
+                <small id="reward-redemption-message"></small>
+              </div>
               <button class="button button-red button-full" id="scan-next" type="button">Scanner un autre client</button>
             </div>
           </aside>
         </div>
+
+        <section class="staff-metrics" aria-label="Statistiques de la démonstration">
+          <article><span>CLIENTS SUIVIS</span><strong id="client-total">0</strong></article>
+          <article><span>VISITES VALIDÉES</span><strong id="visit-total">0</strong></article>
+          <article><span>AVANTAGES DISPONIBLES</span><strong id="reward-total">0</strong></article>
+        </section>
 
         <section class="staff-history">
           <div class="history-heading"><div><span class="app-kicker">SUR CET APPAREIL UNIQUEMENT</span><h3>Derniers passages</h3></div><span id="visit-count" class="visit-count">0 visite</span></div>
@@ -114,7 +132,7 @@
         </section>
       </section>
 
-      <div class="app-bottom"><span>MODE DÉMONSTRATION — AUCUNE DONNÉE N'EST SYNCHRONISÉE</span><span>LES HABITUÉS · V 0.2</span></div>
+      <div class="app-bottom"><span>MODE DÉMONSTRATION — AUCUNE DONNÉE N'EST SYNCHRONISÉE</span><span>LES HABITUÉS · V 0.3</span></div>
     </section>
 
     <div class="staff-foot">
