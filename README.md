@@ -22,6 +22,36 @@ Prototype interactif d'un parcours de fidélité destiné aux cafés, bistrots e
 8. Répéter le scan du même QR (attendre quelques secondes entre les validations) jusqu'à cinq passages : l'avantage de démonstration devient disponible.
 9. Cliquer sur « Marquer l'avantage comme utilisé » : le compteur démarre un nouveau cycle de cinq visites.
 
+## Connexion n8n — mode test uniquement
+
+Le site envoie maintenant deux événements fictifs au Webhook de test du workflow V3 :
+
+- `signup` après la création d'une carte client ;
+- `visit` après la validation d'une visite par le serveur.
+
+Le point d'entrée de test est configuré dans `app.js` vers l'instance n8n déjà utilisée dans ce prototype. Le workflow export V3 utilise le chemin `les-habitues-site-events-20270101` et limite le CORS à `https://driss1944.github.io`.
+
+### Procédure de test manuel
+
+1. Importer `Fidelisation_restaurant_WhatsApp_DEMO_v3_test_webhook_inactive.json` comme une copie distincte dans n8n.
+2. Laisser le workflow inactif.
+3. Ouvrir le nœud `Webhook site — inscription et visite (TEST)` et cliquer sur `Listen for test event`.
+4. Dans le formulaire client du site, créer un profil fictif avec le numéro de test exact `+32000000000`.
+5. Vérifier dans l'exécution n8n que l'événement `signup` suit la branche inscription et alimente Google Sheets.
+6. Réactiver l'écoute de test du Webhook si nécessaire, puis valider une visite fictive depuis la page serveur.
+7. Vérifier que la branche visite lit le client par `client_id`, met à jour le compteur et prépare un message WhatsApp en simulation.
+
+Le Webhook de test n'est disponible que pendant l'écoute temporaire dans l'éditeur n8n. La réponse HTTP confirme que l'événement a été accepté par le point d'entrée ; elle ne garantit pas à elle seule que tous les nœuds en aval ont terminé.
+
+### Limites de sécurité
+
+- Le site public appelle directement l'URL de test ; ce raccordement sert uniquement aux données fictives.
+- Le numéro est strictement limité à `+32000000000` dans la branche d'inscription de démonstration.
+- N'ajouter aucun vrai numéro, donnée client ou secret dans GitHub.
+- Aucun nœud n'envoie réellement de WhatsApp : les messages sont préparés en simulation.
+- Le workflow demeure inactif ; l'URL de production n'est pas utilisée.
+- Pour un futur usage professionnel, un backend intermédiaire authentifié devra remplacer l'appel direct depuis le navigateur et un adulte responsable devra superviser la configuration des comptes, des données et des messages.
+
 ## Bibliothèques du navigateur
 
 - QRCode.js 1.0.0 pour générer les QR codes (MIT) : https://github.com/davidshimjs/qrcodejs
@@ -42,7 +72,7 @@ Cette version reste une **démonstration front-end locale**, pas un système com
 - La session du serveur est une simulation locale de quatre heures, pas une authentification.
 - Un QR de démonstration peut être copié ou fabriqué ; il ne prouve pas une vraie visite et n'est pas sécurisé.
 - Aucun message WhatsApp n'est envoyé : l'API WhatsApp Business n'est pas connectée.
-- Google Sheets et n8n ne sont pas connectés à ces pages.
+- Google Sheets et n8n sont raccordés en mode test uniquement ; voir la section « Connexion n8n ». Le traitement dépend de l'écoute temporaire du Webhook.
 - L'historique ne constitue pas une base de données durable et peut être effacé par le navigateur.
 - La règle « avantage après 5 visites » est un simple réglage de démonstration, pas une offre commerciale activée.
 - Les statistiques de la page équipe (clients, visites, avantages disponibles) ne comptent que les données stockées sur ce navigateur.
