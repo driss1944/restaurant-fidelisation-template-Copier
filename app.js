@@ -126,17 +126,39 @@
         return;
       }
 
-      const client = {
-        id: createDemoId(),
-        name: firstName,
-        email,
-        phone,
-        whatsappFollowupConsent,
-        whatsappMarketingConsent,
-        createdAt: new Date().toISOString()
-      };
-      const clients = readStore(CLIENT_STORE, []);
-      clients.push(client);
+      // Reuse the existing demo profile when this browser already knows the same email.
+      // This keeps its QR identifier stable and prevents a repeat signup from resetting visits.
+      const storedClients = readStore(CLIENT_STORE, []);
+      const clients = Array.isArray(storedClients) ? storedClients : [];
+      const existingIndex = clients.findIndex(item =>
+        String(item?.email || "").trim().toLowerCase() === email
+      );
+      const existingClient = existingIndex >= 0 ? clients[existingIndex] : null;
+      const now = new Date().toISOString();
+      const client = existingClient
+        ? {
+            ...existingClient,
+            name: firstName,
+            email,
+            phone,
+            whatsappFollowupConsent,
+            whatsappMarketingConsent,
+            updatedAt: now
+          }
+        : {
+            id: createDemoId(),
+            name: firstName,
+            email,
+            phone,
+            whatsappFollowupConsent,
+            whatsappMarketingConsent,
+            createdAt: now
+          };
+      if (existingIndex >= 0) {
+        clients[existingIndex] = client;
+      } else {
+        clients.push(client);
+      }
       const saved = writeStore(CLIENT_STORE, clients.slice(-50));
 
       // The QR contains only a demo identifier and a fictional first name. Never put phone numbers or consent details in a QR.
