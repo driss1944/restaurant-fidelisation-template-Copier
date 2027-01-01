@@ -3,58 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aperçu de l'espace équipe pour valider les visites des clients.">
-  <meta name="theme-color" content="#f7f5f0">
-  <title>Espace équipe — Fidélio</title>
+  <meta name="description" content="Aperçu de l'espace équipe pour confirmer les visites des clients.">
+  <meta name="theme-color" content="#f3eddf">
+  <title>Le comptoir — Espace équipe</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="staff-page">
+<body class="subpage staff-subpage">
+  <div class="topline">
+    <span>LE COMPTOIR · OUTIL ÉQUIPE</span>
+    <span class="topline-right">APERÇU NON CONNECTÉ <span aria-hidden="true">✳</span></span>
+  </div>
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">F</span><span>fidélio<span class="brand-dot">.</span></span></a>
-    <nav class="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="inscription.html">Espace client</a></nav>
-    <span class="demo-tag"><span class="status-dot"></span> Aperçu équipe</span>
+    <a class="wordmark" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="inscription.html">Côté client</a>
+    </nav>
   </header>
 
   <main class="staff-layout section-wrap">
-    <section class="staff-heading">
-      <p class="eyebrow">OUTIL INTERNE · ÉQUIPE DU RESTAURANT</p>
-      <h1>Le suivi des visites, <em>en un scan.</em></h1>
-      <p>L'objectif : une seule connexion au début du service, puis des scans successifs sans ressaisir de mot de passe entre les clients.</p>
+    <div class="staff-title-row">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LE COMPTOIR / ESPACE ÉQUIPE</p>
+        <h1>Bonjour,<br><em>la maison est ouverte.</em></h1>
+        <p class="staff-lead">L'idée : se connecter une fois au début du service, puis valider les passages sans reprendre le téléphone à zéro entre chaque table.</p>
+      </div>
+      <div class="shift-note"><span>NOTE DE SERVICE</span><b>Une visite =<br>un petit bonjour.</b><i>✳</i></div>
+    </div>
+
+    <section class="staff-preview">
+      <div class="app-topbar">
+        <div class="app-brand"><span class="app-brand-dot"></span><span>LE COMPTOIR</span><small>OUTIL DE FIDÉLITÉ</small></div>
+        <div class="app-session"><span class="session-dot"></span> Aperçu public — aucune session</div>
+      </div>
+      <div class="app-body">
+        <div class="scanner-column">
+          <div class="scanner-heading"><div><span class="app-kicker">LECTURE DU QR CODE</span><h2>Un client est de retour ?</h2></div><span class="scanner-count">01 <i>/</i> 01</span></div>
+          <div class="fake-camera">
+            <div class="camera-corner camera-tl"></div><div class="camera-corner camera-tr"></div><div class="camera-corner camera-bl"></div><div class="camera-corner camera-br"></div>
+            <div class="camera-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="camera-sweep"></div>
+            <span class="camera-caption">ZONE DE SCAN</span>
+          </div>
+          <p class="camera-help">Dans la version finale, la caméra du téléphone s'ouvrira ici. Le scan identifiera le compte avant que l'équipe confirme la visite.</p>
+          <button class="button button-ink scan-disabled" type="button" disabled>Scanner — bientôt disponible</button>
+        </div>
+
+        <aside class="visit-column">
+          <p class="app-kicker">CE QUI S'AFFICHERA APRÈS LE SCAN</p>
+          <div class="guest-slip">
+            <div class="guest-slip-top"><span>FICHE CLIENT</span><span>EXEMPLE</span></div>
+            <div class="guest-name"><span class="guest-avatar">C</span><div><strong>Camille D.</strong><small>Carte n° DEMO–014</small></div></div>
+            <div class="guest-data"><span>DERNIER PASSAGE</span><b>À renseigner</b></div>
+            <div class="guest-data"><span>VISITES ENREGISTRÉES</span><b>—</b></div>
+            <div class="guest-confirm"><span>✳</span><div><b>À confirmer par l'équipe</b><small>La visite ne sera enregistrée qu'après validation.</small></div></div>
+          </div>
+          <div class="staff-rule"><b>Le bon réflexe</b><p>Vérifier le prénom affiché avec le client avant de confirmer son passage. Le QR seul ne doit pas suffire à enregistrer une visite.</p></div>
+        </aside>
+      </div>
+      <div class="app-bottom"><span>MODE MAQUETTE — AUCUNE CAMÉRA NI BASE DE DONNÉES CONNECTÉE</span><span>LES HABITUÉS · V 0.1</span></div>
     </section>
 
-    <section class="staff-dashboard">
-      <div class="staff-topbar">
-        <div><span class="online-indicator"></span><strong>Espace équipe</strong><small>Interface de démonstration</small></div>
-        <span class="session-chip">Session non connectée</span>
-      </div>
-      <div class="scanner-area">
-        <div class="scanner-frame">
-          <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
-          <span class="corner corner-bl"></span><span class="corner corner-br"></span>
-          <div class="scan-symbol">⌗</div>
-          <div class="scan-line"></div>
-        </div>
-        <p class="scanner-title">Scanner le QR code du client</p>
-        <p class="scanner-copy">La caméra et la validation seront activées après la mise en place du service sécurisé.</p>
-        <button class="button button-dark button-full" type="button" disabled aria-disabled="true">Scanner bientôt disponible</button>
-      </div>
-      <div class="staff-side">
-        <div class="side-card">
-          <span class="card-kicker">APRÈS LE SCAN</span>
-          <h2>La visite est confirmée.</h2>
-          <p>Le membre de l'équipe vérifie le nom du client puis valide sa visite.</p>
-          <div class="example-customer"><span class="avatar">T</span><span><strong>Thomas (exemple)</strong><small>Identifiant : DEMO-0001</small></span><span class="example-tag">Exemple</span></div>
-          <div class="confirmation-preview"><span>✓</span><div><strong>Visite enregistrée</strong><small>La date de dernière visite sera mise à jour.</small></div></div>
-        </div>
-        <div class="demo-warning"><strong>Accès non activé</strong><span>Cette page est une maquette publique. Elle ne contient aucune authentification et ne doit pas être utilisée comme véritable espace serveur.</span></div>
-      </div>
-    </section>
+    <div class="staff-foot">
+      <span class="staff-foot-star">✳</span>
+      <p><strong>Pas de reconnexion entre deux clients.</strong> La future version gardera une session sécurisée pendant le service, avec une déconnexion automatique ensuite. Cette maquette n'est pas encore protégée et ne doit pas être utilisée en restaurant.</p>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <a class="brand brand-small" href="index.html"><span class="brand-mark">F</span><span>fidélio<span class="brand-dot">.</span></span></a>
-    <p>Prototype de démonstration uniquement</p>
-    <span><a href="index.html">Retour à l'accueil</a></span>
+    <a class="wordmark wordmark-footer" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
+    <p>Prototype de présentation · Scanner désactivé.</p>
+    <a href="index.html">Accueil ↗</a>
   </footer>
 </body>
 </html>
