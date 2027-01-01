@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aperçu de l'espace équipe pour confirmer les visites des clients.">
-  <meta name="theme-color" content="#f3eddf">
-  <title>Le comptoir — Espace équipe</title>
+  <meta name="description" content="Démo locale du scanner QR pour enregistrer les visites fictives.">
+  <meta name="theme-color" content="#f4eee3">
+  <title>Le comptoir — Les Habitués</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/@zxing/browser@0.2.1/umd/zxing-browser.min.js"></script>
+  <script src="app.js" defer></script>
 </head>
 <body class="subpage staff-subpage">
   <div class="topline">
-    <span>LE COMPTOIR · OUTIL ÉQUIPE</span>
-    <span class="topline-right">APERÇU NON CONNECTÉ <span aria-hidden="true">✳</span></span>
+    <span>LE COMPTOIR · ESPACE ÉQUIPE</span>
+    <span class="topline-right">DÉMONSTRATION INTERACTIVE <span aria-hidden="true">✳</span></span>
   </div>
   <header class="site-header">
     <a class="wordmark" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
@@ -24,56 +26,107 @@
   <main class="staff-layout section-wrap">
     <div class="staff-title-row">
       <div>
-        <p class="eyebrow"><span class="eyebrow-dot"></span> LE COMPTOIR / ESPACE ÉQUIPE</p>
-        <h1>Bonjour,<br><em>la maison est ouverte.</em></h1>
-        <p class="staff-lead">L'idée : se connecter une fois au début du service, puis valider les passages sans reprendre le téléphone à zéro entre chaque table.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LE COMPTOIR / ÉQUIPE</p>
+        <h1>Les retours<br>se font <em>en un scan.</em></h1>
+        <p class="staff-lead">Dans cette démonstration, connecte-toi une fois sur cet appareil, puis scanne les QR codes des clients fictifs sans ressaisir ton nom entre deux visites.</p>
       </div>
       <div class="shift-note"><span>NOTE DE SERVICE</span><b>Une visite =<br>un petit bonjour.</b><i>✳</i></div>
     </div>
 
-    <section class="staff-preview">
+    <section class="staff-preview" id="staff-demo">
       <div class="app-topbar">
         <div class="app-brand"><span class="app-brand-dot"></span><span>LE COMPTOIR</span><small>OUTIL DE FIDÉLITÉ</small></div>
-        <div class="app-session"><span class="session-dot"></span> Aperçu public — aucune session</div>
+        <div class="app-session" id="session-label"><span class="session-dot"></span> Pas encore de session</div>
       </div>
-      <div class="app-body">
-        <div class="scanner-column">
-          <div class="scanner-heading"><div><span class="app-kicker">LECTURE DU QR CODE</span><h2>Un client est de retour ?</h2></div><span class="scanner-count">01 <i>/</i> 01</span></div>
-          <div class="fake-camera">
-            <div class="camera-corner camera-tl"></div><div class="camera-corner camera-tr"></div><div class="camera-corner camera-bl"></div><div class="camera-corner camera-br"></div>
-            <div class="camera-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="camera-sweep"></div>
-            <span class="camera-caption">ZONE DE SCAN</span>
-          </div>
-          <p class="camera-help">Dans la version finale, la caméra du téléphone s'ouvrira ici. Le scan identifiera le compte avant que l'équipe confirme la visite.</p>
-          <button class="button button-ink scan-disabled" type="button" disabled>Scanner — bientôt disponible</button>
+
+      <section class="staff-login" id="staff-login">
+        <div class="staff-login-copy">
+          <p class="app-kicker">OUVERTURE DU SERVICE</p>
+          <h2>Bonjour l'équipe.</h2>
+          <p>Saisis un prénom fictif pour ouvrir une session de démonstration sur cet appareil. La session reste active jusqu'à quatre heures ou jusqu'à la déconnexion.</p>
+        </div>
+        <form id="staff-login-form" class="staff-login-form">
+          <label for="staff-name">Prénom fictif du serveur</label>
+          <input id="staff-name" type="text" maxlength="36" placeholder="Alex" autocomplete="off" required>
+          <button class="button button-ink" type="submit">Commencer le service <span>→</span></button>
+        </form>
+        <p class="staff-demo-warning">Ce n'est pas une véritable authentification : la page est publique et le nom est conservé localement uniquement pour simuler une session. Ne l'utilise pas pour un vrai service.</p>
+      </section>
+
+      <section class="staff-workspace" id="staff-workspace" hidden>
+        <div class="staff-workspace-head">
+          <div><span class="app-kicker">SERVICE EN COURS</span><h2>Prêt pour le prochain client.</h2><p id="staff-welcome">Session de démonstration active.</p></div>
+          <button class="plain-action" id="staff-logout" type="button">Terminer le service</button>
         </div>
 
-        <aside class="visit-column">
-          <p class="app-kicker">CE QUI S'AFFICHERA APRÈS LE SCAN</p>
-          <div class="guest-slip">
-            <div class="guest-slip-top"><span>FICHE CLIENT</span><span>EXEMPLE</span></div>
-            <div class="guest-name"><span class="guest-avatar">C</span><div><strong>Camille D.</strong><small>Carte n° DEMO–014</small></div></div>
-            <div class="guest-data"><span>DERNIER PASSAGE</span><b>À renseigner</b></div>
-            <div class="guest-data"><span>VISITES ENREGISTRÉES</span><b>—</b></div>
-            <div class="guest-confirm"><span>✳</span><div><b>À confirmer par l'équipe</b><small>La visite ne sera enregistrée qu'après validation.</small></div></div>
-          </div>
-          <div class="staff-rule"><b>Le bon réflexe</b><p>Vérifier le prénom affiché avec le client avant de confirmer son passage. Le QR seul ne doit pas suffire à enregistrer une visite.</p></div>
-        </aside>
-      </div>
-      <div class="app-bottom"><span>MODE MAQUETTE — AUCUNE CAMÉRA NI BASE DE DONNÉES CONNECTÉE</span><span>LES HABITUÉS · V 0.1</span></div>
+        <div class="staff-workspace-grid">
+          <section class="staff-scan-panel">
+            <div class="scanner-heading">
+              <div><span class="app-kicker">LECTURE DU QR PERSONNEL</span><h3>Présenter le code devant la caméra.</h3></div>
+            </div>
+            <div class="camera-stage">
+              <video id="staff-video" muted playsinline></video>
+              <div class="camera-overlay" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="camera-placeholder" id="camera-placeholder"><b>⌗</b><span>La caméra démarrera après ton clic.</span></div>
+            </div>
+            <div class="camera-actions">
+              <button class="button button-red" id="start-camera" type="button">Démarrer la caméra</button>
+              <button class="button button-outline-dark" id="stop-camera" type="button" disabled>Arrêter</button>
+            </div>
+            <p class="camera-help" id="camera-status" role="status" aria-live="polite">Le navigateur demandera l'autorisation d'utiliser la caméra. Sur téléphone, utilise le site en HTTPS.</p>
+
+            <details class="manual-scan">
+              <summary>Tester sans deuxième téléphone</summary>
+              <p>Sur la page client, clique sur « Copier le code de test », puis colle-le ici.</p>
+              <label for="manual-qr-payload">Contenu du QR fictif</label>
+              <textarea id="manual-qr-payload" rows="3" placeholder="Colle ici le code copié depuis la page client"></textarea>
+              <button class="button button-outline-dark" id="manual-scan-button" type="button">Lire le code collé</button>
+            </details>
+          </section>
+
+          <aside class="staff-result-panel">
+            <p class="app-kicker">FICHE CLIENT</p>
+            <div class="scan-empty" id="scan-empty">
+              <span>✳</span>
+              <h3>En attente d'un scan</h3>
+              <p>Le prénom et l'identifiant du client apparaîtront ici avant la validation.</p>
+            </div>
+            <div class="scan-pending" id="scan-pending" hidden>
+              <div class="guest-name"><span class="guest-avatar" id="pending-avatar">?</span><div><strong id="pending-name">Client démo</strong><small id="pending-id">ID démo</small></div></div>
+              <div class="pending-label">CLIENT FICTIF IDENTIFIÉ</div>
+              <p class="pending-explain">Vérifie le prénom avec la personne qui présente le code, puis confirme la visite.</p>
+              <button class="button button-ink button-full" id="confirm-visit" type="button">Confirmer la visite <span>✓</span></button>
+              <button class="plain-action" id="cancel-pending" type="button">Annuler ce scan</button>
+            </div>
+            <div class="scan-confirmed" id="scan-confirmed" hidden role="status" aria-live="polite">
+              <span class="confirmed-mark">✓</span>
+              <h3>Visite enregistrée !</h3>
+              <p id="confirmed-copy">La visite est ajoutée à l'historique local de cette démonstration.</p>
+              <button class="button button-red button-full" id="scan-next" type="button">Scanner un autre client</button>
+            </div>
+          </aside>
+        </div>
+
+        <section class="staff-history">
+          <div class="history-heading"><div><span class="app-kicker">SUR CET APPAREIL UNIQUEMENT</span><h3>Derniers passages</h3></div><span id="visit-count" class="visit-count">0 visite</span></div>
+          <div id="visit-list" class="visit-list"><p class="empty-history">Aucune visite enregistrée pour le moment.</p></div>
+          <button class="plain-action history-clear" id="clear-visits" type="button">Effacer l'historique de cette démo</button>
+        </section>
+      </section>
+
+      <div class="app-bottom"><span>MODE DÉMONSTRATION — AUCUNE DONNÉE N'EST SYNCHRONISÉE</span><span>LES HABITUÉS · V 0.2</span></div>
     </section>
 
     <div class="staff-foot">
       <span class="staff-foot-star">✳</span>
-      <p><strong>Pas de reconnexion entre deux clients.</strong> La future version gardera une session sécurisée pendant le service, avec une déconnexion automatique ensuite. Cette maquette n'est pas encore protégée et ne doit pas être utilisée en restaurant.</p>
+      <p><strong>À savoir :</strong> le scan caméra lit réellement le QR code dans le navigateur, mais la validation est enregistrée seulement dans le stockage local de cet appareil. Le nom de connexion est simulé, la page n'est pas protégée et les appareils ne partagent pas leurs données.</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <a class="wordmark wordmark-footer" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
-    <p>Prototype de présentation · Scanner désactivé.</p>
-    <a href="index.html">Accueil ↗</a>
+    <p>Démo interactive · Données fictives uniquement.</p>
+    <a href="inscription.html">Créer un client démo ↗</a>
   </footer>
 </body>
 </html>
