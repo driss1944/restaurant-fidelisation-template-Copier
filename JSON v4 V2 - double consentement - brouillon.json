@@ -4028,6 +4028,21 @@
       ],
       "notesInFlow": true,
       "notes": "Fin de branche : ne pas renvoyer de message de bienvenue ou de nouveau coupon à un client déjà inscrit."
+    },
+    {
+      "id": "934e12c1-552d-4386-8997-35fb181e2505",
+      "name": "Restaurer données nouveau client",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4656,
+        432
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const submitted = $(\"Valider inscription fictive\").first().json;\nreturn {\n  json: {\n    ...submitted,\n    client_existant: false,\n    inscription_statut: \"nouveau_client\"\n  }\n};"
+      },
+      "notes": "La recherche Google Sheets peut renvoyer un item vide lorsqu'aucun client n'existe. Cette étape restaure le formulaire validé avant de créer le premier coupon."
     }
   ],
   "pinData": {},
@@ -4782,7 +4797,7 @@
         ],
         [
           {
-            "node": "Générer code promo",
+            "node": "Restaurer données nouveau client",
             "type": "main",
             "index": 0
           }
@@ -4805,6 +4820,17 @@
         [
           {
             "node": "Inscription existante mise à jour — pas de nouveau coupon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restaurer données nouveau client": {
+      "main": [
+        [
+          {
+            "node": "Générer code promo",
             "type": "main",
             "index": 0
           }
