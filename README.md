@@ -13,7 +13,7 @@ Prototype interactif d'un parcours de fidélité destiné aux cafés, bistrots e
 ## Parcours de test
 
 1. Ouvrir `inscription.html`.
-2. Saisir un prénom fictif et le numéro de test exact `+32000000000` (ne pas utiliser de vrai numéro).
+2. Saisir un prénom fictif, une adresse se terminant par `@example.com` et le numéro de test exact `+32000000000` (ne pas utiliser de vraies coordonnées).
 3. Cliquer sur « Créer le QR de démonstration ».
 4. Ouvrir `serveur.html`, saisir un prénom fictif pour commencer le service.
 5. Pour un vrai scan de caméra, afficher le QR client sur un autre écran et autoriser la caméra.
@@ -63,7 +63,7 @@ Les bibliothèques sont chargées depuis des CDN publics avec des versions épin
 
 Cette version reste une **démonstration front-end locale**, pas un système commercial :
 
-- La page client accepte uniquement le numéro fictif `+32000000000` ; aucun vrai numéro de téléphone ne doit être saisi.
+- La page client demande une adresse e-mail fictive finissant par `@example.com` et accepte uniquement le numéro fictif `+32000000000` ; aucune vraie coordonnée ne doit être saisie.
 - Le profil local peut mémoriser le numéro de test et le choix d'accord WhatsApp, mais aucun message WhatsApp n'est envoyé.
 - Le QR contient seulement un identifiant aléatoire de démonstration et le prénom fictif.
 - Le profil de démonstration est conservé dans le stockage local du navigateur client.
