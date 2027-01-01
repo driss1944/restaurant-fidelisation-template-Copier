@@ -4,7 +4,10 @@
   const CLIENT_STORE = "les-habitues-demo-clients-v1";
   const VISIT_STORE = "les-habitues-demo-visits-v1";
   const SESSION_STORE = "les-habitues-demo-session-v1";
+  const REDEMPTIONS_STORE = "les-habitues-demo-redemptions-v1";
   const SESSION_DURATION = 4 * 60 * 60 * 1000;
+  const REWARD_THRESHOLD = 5;
+  const DUPLICATE_COOLDOWN = 5 * 1000;
 
   function readStore(key, fallback) {
     try {
@@ -146,7 +149,7 @@
     });
   }
 
-  // Staff demo: a local, non-secure session that lasts up to four hours.
+  // Staff demo: a local, non-secure session and visit history.
   const staffLogin = document.querySelector("#staff-login");
   if (staffLogin) {
     const workspace = document.querySelector("#staff-workspace");
@@ -170,10 +173,61 @@
       return Array.isArray(visits) ? visits : [];
     }
 
+    function getRedemptions() {
+      const redemptions = readStore(REDEMPTIONS_STORE, []);
+      return Array.isArray(redemptions) ? redemptions : [];
+    }
+
+    function getClientVisitCount(clientId) {
+      return getVisits().filter(visit => visit.id === clientId).length;
+    }
+
+    function getLastRedeemedVisitCount(clientId) {
+      return getRedemptions()
+        .filter(item => item.id === clientId)
+        .reduce((highest, item) => Math.max(highest, Number(item.visitCount) || 0), 0);
+    }
+
+    function getLoyaltyState(clientId, extraVisits = 0) {
+      const totalVisits = getClientVisitCount(clientId);
+      const redeemedThrough = getLastRedeemedVisitCount(clientId);
+      const cycleVisits = Math.max(0, totalVisits - redeemedThrough);
+      const projectedCycleVisits = cycleVisits + extraVisits;
+      return {
+        totalVisits,
+        cycleVisits,
+        projectedCycleVisits,
+        rewardAvailable: cycleVisits >= REWARD_THRESHOLD,
+        rewardAfterNextVisit: projectedCycleVisits >= REWARD_THRESHOLD
+      };
+    }
+
+    function updatePendingProgress(clientId) {
+      const state = getLoyaltyState(clientId, 1);
+      const shown = Math.min(state.projectedCycleVisits, REWARD_THRESHOLD);
+      document.querySelector("#pending-visits").textContent = shown + " / " + REWARD_THRESHOLD + " passages après ce scan";
+      document.querySelector("#pending-progress-bar").style.width = (shown / REWARD_THRESHOLD * 100) + "%";
+
+      const note = document.querySelector("#pending-reward-note");
+      if (state.rewardAvailable) {
+        note.textContent = "Un avantage est déjà disponible pour ce client. Vérifie son utilisation.";
+      } else if (state.rewardAfterNextVisit) {
+        note.textContent = "Cette visite débloquera l'avantage de démonstration !";
+      } else {
+        const remaining = REWARD_THRESHOLD - state.projectedCycleVisits;
+        note.textContent = "Encore " + remaining + (remaining > 1 ? " visites" : " visite") + " après celle-ci pour débloquer l'avantage.";
+      }
+    }
+
     function updateHistory() {
       const visits = getVisits().sort((a, b) => new Date(b.at) - new Date(a.at));
-      const count = visits.length;
-      document.querySelector("#visit-count").textContent = count + (count > 1 ? " visites" : " visite");
+      const uniqueClients = new Set(visits.map(visit => visit.id));
+      const rewardAvailableCount = [...uniqueClients].filter(id => getLoyaltyState(id).rewardAvailable).length;
+
+      document.querySelector("#visit-count").textContent = visits.length + (visits.length > 1 ? " visites" : " visite");
+      document.querySelector("#client-total").textContent = String(uniqueClients.size);
+      document.querySelector("#visit-total").textContent = String(visits.length);
+      document.querySelector("#reward-total").textContent = String(rewardAvailableCount);
       visitsList.replaceChildren();
 
       if (!visits.length) {
@@ -184,7 +238,7 @@
         return;
       }
 
-      visits.slice(0, 6).forEach(visit => {
+      visits.slice(0, 8).forEach(visit => {
         const row = document.createElement("div");
         row.className = "visit-row";
         const name = document.createElement("strong");
@@ -223,7 +277,7 @@
       if (name.length < 2) return;
       const session = { name, expiresAt: Date.now() + SESSION_DURATION };
       if (!writeStore(SESSION_STORE, session)) {
-        cameraStatus.textContent = "Le stockage local est indisponible dans ce navigateur. La session de démonstration ne peut pas être gardée.";
+        showMessage("Le stockage local est indisponible dans ce navigateur. La session de démonstration ne peut pas être gardée.", true);
         return;
       }
       showWorkspace(session);
@@ -281,8 +335,10 @@
       document.querySelector("#pending-name").textContent = pendingClient.name;
       document.querySelector("#pending-id").textContent = pendingClient.id;
       document.querySelector("#pending-avatar").textContent = pendingClient.name.charAt(0).toUpperCase();
+      updatePendingProgress(pendingClient.id);
       emptyPanel.hidden = true;
       confirmedPanel.hidden = true;
+      document.querySelector("#confirmed-reward").hidden = true;
       pendingPanel.hidden = false;
       showMessage("QR démo reconnu. Vérifie le prénom avant de confirmer.");
     }
@@ -344,30 +400,76 @@
       const visits = getVisits();
       const now = new Date();
       const recentDuplicate = visits.find(visit =>
-        visit.id === pendingClient.id && (now.getTime() - new Date(visit.at).getTime()) < 60 * 1000
+        visit.id === pendingClient.id && (now.getTime() - new Date(visit.at).getTime()) < DUPLICATE_COOLDOWN
       );
       if (recentDuplicate) {
-        showMessage("Une visite pour ce QR vient déjà d'être enregistrée sur cet appareil. Réessaie dans une minute.", true);
+        showMessage("Une visite pour ce QR vient déjà d'être enregistrée. Attends quelques secondes avant de refaire un essai.", true);
         return;
       }
 
+      const client = { ...pendingClient };
       visits.push({
-        id: pendingClient.id,
-        name: pendingClient.name,
+        id: client.id,
+        name: client.name,
         at: now.toISOString(),
         staff: staffSession.name
       });
-      if (!writeStore(VISIT_STORE, visits.slice(-100))) {
+      if (!writeStore(VISIT_STORE, visits.slice(-200))) {
         showMessage("Le navigateur n'a pas pu enregistrer cette visite dans son stockage local.", true);
         return;
       }
 
+      const state = getLoyaltyState(client.id);
       document.querySelector("#confirmed-copy").textContent =
-        "La visite de " + pendingClient.name + " a été ajoutée à l'historique de démonstration sur cet appareil.";
+        "Visite n° " + state.totalVisits + " enregistrée pour " + client.name + ". Progression : " +
+        Math.min(state.cycleVisits, REWARD_THRESHOLD) + " / " + REWARD_THRESHOLD + " depuis le dernier avantage.";
+
+      const rewardPanel = document.querySelector("#confirmed-reward");
+      const rewardMessage = document.querySelector("#reward-redemption-message");
+      const redeemButton = document.querySelector("#redeem-reward");
+      rewardMessage.textContent = "";
+      redeemButton.disabled = false;
+      redeemButton.textContent = "Marquer l'avantage comme utilisé";
+      rewardPanel.hidden = !state.rewardAvailable;
+
       pendingClient = null;
       pendingPanel.hidden = true;
       confirmedPanel.hidden = false;
-      showMessage("Visite de démonstration enregistrée.");
+      showMessage(state.rewardAvailable ? "Visite enregistrée. Un avantage est disponible !" : "Visite de démonstration enregistrée.");
+      updateHistory();
+    });
+
+    document.querySelector("#redeem-reward")?.addEventListener("click", () => {
+      if (!pendingClient && !document.querySelector("#confirmed-reward").hidden) {
+        // The last confirmed QR identity is retained separately below.
+      }
+      const confirmedCopy = document.querySelector("#confirmed-copy").textContent;
+      const idMatch = confirmedCopy.match(/ID: (HBT-[A-F0-9]{16})/);
+      const clientId = idMatch?.[1];
+      if (!clientId) {
+        showMessage("Impossible de retrouver le client de démonstration.", true);
+        return;
+      }
+
+      const state = getLoyaltyState(clientId);
+      if (!state.rewardAvailable) {
+        showMessage("Aucun avantage n'est actuellement disponible pour ce client.", true);
+        return;
+      }
+
+      const redemptions = getRedemptions();
+      redemptions.push({ id: clientId, visitCount: state.totalVisits, at: new Date().toISOString() });
+      if (!writeStore(REDEMPTIONS_STORE, redemptions.slice(-200))) {
+        showMessage("Le navigateur n'a pas pu enregistrer l'utilisation de l'avantage.", true);
+        return;
+      }
+
+      const button = document.querySelector("#redeem-reward");
+      button.disabled = true;
+      button.textContent = "Avantage utilisé ✓";
+      document.querySelector("#reward-redemption-message").textContent =
+        "Utilisation marquée dans cette démo. Les 5 prochaines visites prépareront le prochain avantage.";
+      showMessage("Avantage de démonstration marqué comme utilisé.");
       updateHistory();
     });
 
@@ -400,6 +502,7 @@
     document.querySelector("#clear-visits")?.addEventListener("click", () => {
       if (!window.confirm("Effacer l'historique local de cette démonstration ?")) return;
       localStorage.removeItem(VISIT_STORE);
+      localStorage.removeItem(REDEMPTIONS_STORE);
       updateHistory();
       showMessage("Historique local effacé.");
     });
