@@ -257,6 +257,7 @@
 
     function showWorkspace(session) {
       staffSession = session;
+      document.body.classList.add("staff-active");
       staffLogin.hidden = true;
       workspace.hidden = false;
       sessionLabel.innerHTML = '<span class="session-dot"></span> Service démo · ' + safeText(session.name, 36);
@@ -529,6 +530,7 @@
       staffSession = null;
       pendingClient = null;
       workspace.hidden = true;
+      document.body.classList.remove("staff-active");
       staffLogin.hidden = false;
       sessionLabel.innerHTML = '<span class="session-dot"></span> Pas encore de session';
       showMessage("Service de démonstration terminé.");
