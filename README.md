@@ -6,7 +6,7 @@ Prototype interactif d'un parcours de fidélité destiné aux cafés, bistrots e
 
 - `index.html` : présentation du service et aperçu personnalisable.
 - `inscription.html` : formulaire de démonstration qui génère un QR code personnel.
-- `serveur.html` : ouverture d'une session locale de démonstration, lecture du QR par caméra ou collage du code, validation d'une visite et historique local.
+- `serveur.html` : ouverture d'une session locale de démonstration, lecture du QR par caméra ou collage du code, validation des visites, progression de fidélité, récompense après 5 visites et historique local.
 - `styles.css` : design responsive.
 - `app.js` : interactions locales.
 
@@ -15,7 +15,7 @@ Prototype interactif d'un parcours de fidélité destiné aux cafés, bistrots e
 1. Ouvrir `inscription.html`.
 2. Saisir un prénom fictif et une adresse fictive se terminant par `@example.com`.
 3. Cliquer sur « Créer le QR de démonstration ».
-4. Ouvrir `serveur.html), saisir un prénom fictif pour commencer le service.
+4. Ouvrir `serveur.html`, saisir un prénom fictif pour commencer le service.
 5. Pour un vrai scan de caméra, afficher le QR client sur un autre écran et autoriser la caméra.
 6. Pour tester sur un seul appareil, utiliser « Copier le code de test » sur la page client puis le coller dans « Tester sans deuxième téléphone » sur la page équipe.
 7. Vérifier que la visite apparaît dans l'historique local du navigateur de la page équipe.
@@ -41,6 +41,7 @@ Cette version reste une **démonstration front-end locale**, pas un système com
 - Aucun email n'est envoyé.
 - Google Sheets et n8n ne sont pas connectés à ces pages.
 - L'historique ne constitue pas une base de données durable et peut être effacé par le navigateur.
+- La règle « avantage après 5 visites » est un simple réglage de démonstration, pas une offre commerciale activée.
 
 Ne pas utiliser cette version avec de vrais clients, de vraies coordonnées ou pour valider des visites réelles.
 
