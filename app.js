@@ -99,12 +99,18 @@
     signupForm.addEventListener("submit", event => {
       event.preventDefault();
       const firstName = safeText(document.querySelector("#first-name")?.value, 36);
+      const email = safeText(document.querySelector("#email")?.value, 80).toLowerCase();
       const phone = safeText(document.querySelector("#whatsapp-phone")?.value, 16).replace(/\s+/g, "");
       const whatsappConsent = Boolean(document.querySelector("#whatsapp-consent")?.checked);
 
       formMessage.hidden = true;
       if (firstName.length < 2) {
         formMessage.textContent = "Entre un prénom fictif d'au moins deux lettres.";
+        formMessage.hidden = false;
+        return;
+      }
+      if (!/^[^\s@]+@example\.com$/.test(email)) {
+        formMessage.textContent = "Pour cette démonstration, utilise uniquement une adresse e-mail fictive se terminant par @example.com.";
         formMessage.hidden = false;
         return;
       }
@@ -122,6 +128,7 @@
       const client = {
         id: createDemoId(),
         name: firstName,
+        email,
         phone,
         whatsappConsent,
         createdAt: new Date().toISOString()
@@ -165,6 +172,7 @@
           event_type: "signup",
           client_id: client.id,
           prenom: client.name,
+          email: client.email,
           telephone_whatsapp: client.phone,
           consentement_whatsapp: client.whatsappConsent
         }).then(result => {
