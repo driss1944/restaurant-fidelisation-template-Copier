@@ -755,7 +755,8 @@
       ],
       "webhookId": "3bf53afa-fe11-47a3-bbb5-c7ff4519706a",
       "notesInFlow": true,
-      "notes": "Attente de démonstration uniquement. Ne représente pas le délai d'inactivité réel de 30 jours."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {},
@@ -768,7 +769,8 @@
         688
       ],
       "notesInFlow": true,
-      "notes": "Étape neutralisée : ne jamais modifier ou créer un consentement automatiquement."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {
@@ -804,7 +806,8 @@
         896
       ],
       "notesInFlow": true,
-      "notes": "Après l'attente de démonstration, revérifie l'accord WhatsApp."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {
@@ -840,7 +843,8 @@
         800
       ],
       "notesInFlow": true,
-      "notes": "Après l'attente, revérifie que le client ne s'est pas désinscrit."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {
@@ -866,7 +870,8 @@
         704
       ],
       "notesInFlow": true,
-      "notes": "Ajoute un nouveau code unique RELANCE-XXXXXX (15 %)."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {
@@ -904,7 +909,8 @@
         704
       ],
       "notesInFlow": true,
-      "notes": "SIMULATION UNIQUEMENT : prépare un texte de relance, sans envoyer de message. En production, la fréquence et l'accord doivent être contrôlés."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {
@@ -1105,7 +1111,8 @@
           "name": "Google Sheets account"
         }
       },
-      "notes": "Met à jour la bonne ligne par client_id. Aucun message WhatsApp n'est envoyé."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {},
@@ -1118,7 +1125,8 @@
         896
       ],
       "notesInFlow": true,
-      "notes": "Fin du workflow : client désinscrit, aucun message préparé."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {},
@@ -1131,7 +1139,8 @@
         992
       ],
       "notesInFlow": true,
-      "notes": "Fin du workflow : accord WhatsApp retiré, aucun message préparé."
+      "notes": "Branche de relance de test désactivée dans la V2. À remplacer par une vérification réelle de l'inactivité après la durée choisie.",
+      "disabled": true
     },
     {
       "parameters": {},
@@ -3592,6 +3601,433 @@
       "notesInFlow": true,
       "notes": "Aucun traitement si event_type n’est ni signup ni visit.",
       "disabled": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "client_id",
+              "lookupValue": "={{ $('Valider inscription fictive').item.json.client_id }}"
+            }
+          ]
+        },
+        "options": {
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "124a80cd-24b9-49f3-afb1-0b176502eaef",
+      "name": "Rechercher client existant",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4176,
+        304
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Recherche en lecture seule du profil par client_id avant de générer un nouveau coupon. En mode démo, l'identifiant est réutilisé depuis le stockage local du navigateur.",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ Boolean($json.client_id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "c55cc1cb-c37f-45ef-a9ab-9dada5b2ab6a"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f57e9233-45e6-4e52-8be3-f379aa072c61",
+      "name": "Client déjà existant ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4416,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "True = profil déjà présent : conserver l'historique et le coupon. False = nouveau client : créer son premier coupon."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const existing = $json;\nconst submitted = $(\"Valider inscription fictive\").first().json;\nconst toBool = (value) => value === true || String(value).toLowerCase() === \"true\";\nconst oldFollowup = toBool(existing.consentement_suivi_whatsapp ?? existing.consentement_whatsapp);\nconst oldMarketing = toBool(existing.consentement_marketing_whatsapp);\nconst newFollowup = toBool(submitted.consentement_suivi_whatsapp ?? submitted.consentement_whatsapp);\nconst newMarketing = toBool(submitted.consentement_marketing_whatsapp);\nconst now = new Date().toISOString();\nconst dateFollowupConsent = newFollowup\n  ? (oldFollowup ? (existing.date_consentement_suivi_whatsapp || now) : now)\n  : (existing.date_consentement_suivi_whatsapp || \"\");\nconst dateMarketingConsent = newMarketing\n  ? (oldMarketing ? (existing.date_consentement_marketing_whatsapp || now) : now)\n  : (existing.date_consentement_marketing_whatsapp || \"\");\nconst followupWithdrawn = !newFollowup && oldFollowup;\nconst marketingWithdrawn = !newMarketing && oldMarketing;\nconst priorFollowupUnsub = toBool(existing.desinscrit_suivi_whatsapp ?? existing.desinscrit);\nconst priorMarketingUnsub = toBool(existing.desinscrit_marketing_whatsapp);\nreturn {\n  json: {\n    ...existing,\n    client_id: existing.client_id,\n    prenom: submitted.prenom,\n    email: submitted.email,\n    telephone_whatsapp: submitted.telephone_whatsapp,\n    date_inscription: existing.date_inscription || now,\n    nombre_visites: Math.max(0, Number.parseInt(String(existing.nombre_visites || \"0\"), 10) || 0),\n    derniere_visite: existing.derniere_visite || \"\",\n    dernier_event_id: existing.dernier_event_id || \"\",\n    dernier_message_whatsapp: existing.dernier_message_whatsapp || \"\",\n    coupon: existing.coupon || \"\",\n    relance_envoyee: existing.relance_envoyee ?? false,\n    relance_preparee: existing.relance_preparee ?? false,\n    coupon_relance: existing.coupon_relance || \"\",\n    consentement_suivi_whatsapp: newFollowup,\n    consentement_marketing_whatsapp: newMarketing,\n    consentement_whatsapp: newFollowup,\n    desinscrit_suivi_whatsapp: newFollowup ? false : (priorFollowupUnsub || followupWithdrawn),\n    desinscrit_marketing_whatsapp: newMarketing ? false : (priorMarketingUnsub || marketingWithdrawn),\n    desinscrit: newFollowup ? false : (priorFollowupUnsub || followupWithdrawn),\n    date_consentement_suivi_whatsapp: dateFollowupConsent,\n    date_consentement_marketing_whatsapp: dateMarketingConsent,\n    date_retrait_suivi_whatsapp: followupWithdrawn ? now : (existing.date_retrait_suivi_whatsapp || \"\"),\n    date_retrait_marketing_whatsapp: marketingWithdrawn ? now : (existing.date_retrait_marketing_whatsapp || \"\"),\n    source_consentement_whatsapp: \"formulaire_inscription_demo\",\n    version_consentement_whatsapp: \"2027-01-v2\",\n    client_existant: true,\n    inscription_statut: \"profil_existant_mis_a_jour_sans_nouveau_coupon\"\n  }\n};"
+      },
+      "id": "6c67d981-2f6a-4d16-bdc3-c74a7a122268",
+      "name": "Préserver client existant",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4656,
+        192
+      ],
+      "notes": "Met à jour les coordonnées et les consentements, tout en conservant client_id, date_inscription, coupon, compteur et historique des visites, statut des relances."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "prenom": "={{ $json.prenom }}",
+            "email": "={{ $json.email }}",
+            "telephone_whatsapp": "={{ \"'\" + String($json.telephone_whatsapp ?? \"\") }}",
+            "date_inscription": "={{ $json.date_inscription }}",
+            "consentement_whatsapp": "={{ $json.consentement_whatsapp }}",
+            "desinscrit": "={{ $json.desinscrit }}",
+            "nombre_visites": "={{ $json.nombre_visites }}",
+            "derniere_visite": "={{ $json.derniere_visite }}",
+            "dernier_event_id": "={{ $json.dernier_event_id }}",
+            "dernier_message_whatsapp": "={{ $json.dernier_message_whatsapp }}",
+            "coupon": "={{ $json.coupon }}",
+            "relance_envoyee": "={{ $json.relance_envoyee }}",
+            "relance_preparee": "={{ $json.relance_preparee }}",
+            "consentement_suivi_whatsapp": "={{ $json.consentement_suivi_whatsapp }}",
+            "date_consentement_suivi_whatsapp": "={{ $json.date_consentement_suivi_whatsapp }}",
+            "consentement_marketing_whatsapp": "={{ $json.consentement_marketing_whatsapp }}",
+            "date_consentement_marketing_whatsapp": "={{ $json.date_consentement_marketing_whatsapp }}",
+            "desinscrit_suivi_whatsapp": "={{ $json.desinscrit_suivi_whatsapp }}",
+            "desinscrit_marketing_whatsapp": "={{ $json.desinscrit_marketing_whatsapp }}",
+            "date_retrait_suivi_whatsapp": "={{ $json.date_retrait_suivi_whatsapp }}",
+            "date_retrait_marketing_whatsapp": "={{ $json.date_retrait_marketing_whatsapp }}",
+            "source_consentement_whatsapp": "={{ $json.source_consentement_whatsapp }}",
+            "version_consentement_whatsapp": "={{ $json.version_consentement_whatsapp }}"
+          },
+          "matchingColumns": [
+            "client_id"
+          ],
+          "schema": [
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prenom",
+              "displayName": "prenom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "telephone_whatsapp",
+              "displayName": "telephone_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_inscription",
+              "displayName": "date_inscription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_whatsapp",
+              "displayName": "consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit",
+              "displayName": "desinscrit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "nombre_visites",
+              "displayName": "nombre_visites",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "derniere_visite",
+              "displayName": "derniere_visite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_event_id",
+              "displayName": "dernier_event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_message_whatsapp",
+              "displayName": "dernier_message_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon",
+              "displayName": "coupon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_envoyee",
+              "displayName": "relance_envoyee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_preparee",
+              "displayName": "relance_preparee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_suivi_whatsapp",
+              "displayName": "consentement_suivi_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_consentement_suivi_whatsapp",
+              "displayName": "date_consentement_suivi_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_marketing_whatsapp",
+              "displayName": "consentement_marketing_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_consentement_marketing_whatsapp",
+              "displayName": "date_consentement_marketing_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit_suivi_whatsapp",
+              "displayName": "desinscrit_suivi_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit_marketing_whatsapp",
+              "displayName": "desinscrit_marketing_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_retrait_suivi_whatsapp",
+              "displayName": "date_retrait_suivi_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_retrait_marketing_whatsapp",
+              "displayName": "date_retrait_marketing_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "source_consentement_whatsapp",
+              "displayName": "source_consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "version_consentement_whatsapp",
+              "displayName": "version_consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "07c5aedd-a2e1-48fc-b528-2592fe696c33",
+      "name": "Enregistrer mise à jour client existant",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4896,
+        192
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Met à jour la ligne du client existant après avoir préservé son historique. Aucun coupon de bienvenue supplémentaire n'est généré."
+    },
+    {
+      "parameters": {},
+      "id": "ac0314a6-b1e7-4bab-9dc5-970c82d24514",
+      "name": "Inscription existante mise à jour — pas de nouveau coupon",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        5136,
+        192
+      ],
+      "notesInFlow": true,
+      "notes": "Fin de branche : ne pas renvoyer de message de bienvenue ou de nouveau coupon à un client déjà inscrit."
     }
   ],
   "pinData": {},
@@ -3692,17 +4128,6 @@
         [
           {
             "node": "Stop : désinscrit (avant envoi)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Préparer WhatsApp de bienvenue (simulation)": {
-      "main": [
-        [
-          {
-            "node": "Attendre 1 minute (test de relance)",
             "type": "main",
             "index": 0
           }
@@ -3964,7 +4389,7 @@
       "main": [
         [
           {
-            "node": "Générer code promo",
+            "node": "Rechercher client existant",
             "type": "main",
             "index": 0
           }
@@ -4334,6 +4759,57 @@
           }
         ]
       ]
+    },
+    "Rechercher client existant": {
+      "main": [
+        [
+          {
+            "node": "Client déjà existant ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client déjà existant ?": {
+      "main": [
+        [
+          {
+            "node": "Préserver client existant",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Générer code promo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préserver client existant": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer mise à jour client existant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer mise à jour client existant": {
+      "main": [
+        [
+          {
+            "node": "Inscription existante mise à jour — pas de nouveau coupon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -4376,5 +4852,5 @@
     }
   ],
   "tags": [],
-  "description": "Brouillon V2 : consentement de suivi et consentement marketing séparés. Branche dupliquée suffixée 1 conservée mais désactivée. Aucun envoi WhatsApp réel. Ajouter les 10 colonnes P-Y à Clients_v2 avant test. Ne pas publier ni activer sans sécurisation et contrôle des retraits de consentement."
+  "description": "Brouillon V2 : consentement de suivi et consentement marketing séparés. Branche dupliquée suffixée 1 conservée mais désactivée. Aucun envoi WhatsApp réel. Ajouter les 10 colonnes P-Y à Clients_v2 avant test. Ne pas publier ni activer sans sécurisation et contrôle des retraits de consentement. La recherche de client existant par client_id conserve date_inscription, coupon, visites et relances ; le consentement peut être mis à jour avec une date de retrait. La relance de test à 1 minute est désactivée en attendant une vraie logique d'inactivité."
 }
