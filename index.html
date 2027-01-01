@@ -3,100 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Modèle de démonstration d'un programme de fidélité pour restaurant.">
-  <meta name="theme-color" content="#f7f5f0">
-  <title>Fidélio — Programme de fidélité</title>
+  <meta name="description" content="Une carte de fidélité simple et chaleureuse pour les restaurants indépendants.">
+  <meta name="theme-color" content="#f3eddf">
+  <title>Les Habitués — La fidélité, tout simplement</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="topline">
+    <span>LES BONNES TABLES ONT LEURS HABITUÉS</span>
+    <span class="topline-right">PROTOTYPE DE PRÉSENTATION <span aria-hidden="true">✳</span></span>
+  </div>
+
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Fidélio, accueil">
-      <span class="brand-mark">F</span>
-      <span>fidélio<span class="brand-dot">.</span></span>
+    <a class="wordmark" href="index.html" aria-label="Les Habitués, accueil">
+      <span class="wordmark-seal" aria-hidden="true">lh</span>
+      <span class="wordmark-text">les habitués<span>®</span></span>
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
-      <a href="inscription.html">Espace client</a>
-      <a href="serveur.html">Espace équipe</a>
+      <a href="#comment-ca-marche">Comment ça marche</a>
+      <a href="inscription.html">Côté client</a>
+      <a class="nav-team" href="serveur.html">Côté équipe <span aria-hidden="true">↗</span></a>
     </nav>
-    <span class="demo-tag"><span class="status-dot"></span> Démo — modèle</span>
   </header>
 
   <main>
-    <section class="hero section-wrap">
+    <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">FIDÉLISATION · RESTAURATION</p>
-        <h1>Donnez une bonne raison à vos clients de <em>revenir.</em></h1>
-        <p class="hero-lead">Un parcours simple : inscription par QR code, reconnaissance du client lors de sa prochaine visite et suivi de fidélité.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LA FIDÉLITÉ, VERSION QUARTIER</p>
+        <h1>Les bonnes tables ont leurs <em>habitués.</em></h1>
+        <p class="hero-description">Un petit programme qui fait le lien entre deux visites. Le client s'inscrit, l'équipe valide son retour, et vous gardez le contact — sans sortir un classeur du tiroir.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href="inscription.html">Voir le parcours client <span aria-hidden="true">↗</span></a>
-          <a class="button button-light" href="serveur.html">Voir l'espace équipe</a>
+          <a class="button button-ink" href="inscription.html">Voir l'inscription <span aria-hidden="true">↗</span></a>
+          <a class="text-arrow" href="serveur.html">Voir le côté équipe <span aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-note"><span class="status-dot"></span> Prototype visuel · Aucune donnée n'est envoyée ni enregistrée</p>
+        <p class="hero-footnote">Pensé pour les cafés, bistrots et petites maisons indépendantes.</p>
       </div>
-      <div class="hero-visual" aria-label="Illustration du parcours de fidélité">
-        <div class="visual-topline"><span>LE PARCOURS FIDÉLITÉ</span><span>01 — 03</span></div>
-        <div class="phone-card">
-          <div class="phone-notch"></div>
-          <div class="phone-content">
-            <div class="mini-logo">f.</div>
-            <p class="mini-label">BIENVENUE CHEZ VOUS</p>
-            <h2>Le plaisir de revenir.</h2>
-            <p class="mini-copy">Rejoignez le programme de fidélité de votre restaurant.</p>
-            <div class="mini-field">Votre prénom</div>
-            <div class="mini-field">Votre adresse e-mail</div>
-            <div class="mini-submit">Rejoindre le programme</div>
-            <p class="mini-foot">Un exemple d'écran client</p>
+
+      <div class="hero-art" aria-label="Illustration d'une carte de fidélité imprimée">
+        <div class="art-note art-note-top">À GARDER<br>PRÈS DE SOI</div>
+        <div class="loyalty-card">
+          <div class="loyalty-card-top">
+            <span>LA MAISON DES HABITUÉS</span>
+            <span>CARTE N° 08</span>
           </div>
+          <div class="loyalty-main">
+            <span class="loyalty-small">UN PEU PLUS À CHAQUE VISITE</span>
+            <strong>On vous<br><i>connaît.</i></strong>
+            <svg class="plate-drawing" viewBox="0 0 190 150" role="img" aria-label="Illustration d'une assiette dessinée à la main">
+              <circle cx="97" cy="75" r="61" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="97" cy="75" r="48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4"/>
+              <path d="M79 80c7-22 31-26 42-9 10 15-4 32-21 29-11-2-15-11-9-19 5-7 15-7 19-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 44l-4-10m11 10 1-12m8 14 5-10M150 106l8 6m-2-14 11 1m-16-9 10-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M88 18l4-7 4 7m40 50 8-3-2 8M53 105l-7 6-1-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="stamp-row" aria-label="Six emplacements de visite illustratifs">
+            <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span class="stamp-last">✳</span>
+          </div>
+          <div class="loyalty-card-bottom"><span>LES PETITES ATTENTIONS RESTENT.</span><span>✳</span></div>
         </div>
-        <div class="floating-note note-one"><span class="note-icon">✦</span><span><strong>Simple pour le client</strong><small>Inscription en quelques instants</small></span></div>
-        <div class="floating-note note-two"><span class="note-icon note-icon-dark">↗</span><span><strong>Clair pour l'équipe</strong><small>Visite validée au comptoir</small></span></div>
+        <div class="art-note art-note-bottom"><span class="scribble-star">✳</span><br>À BIENTÔT<br>À TABLE.</div>
+        <span class="art-caption">UN EXEMPLE DE CARTE — PAS UN VRAI COUPON</span>
       </div>
     </section>
 
-    <section class="how-section section-wrap">
-      <div class="section-heading">
-        <p class="eyebrow">COMMENT ÇA MARCHE</p>
-        <h2>Un parcours, trois moments.</h2>
+    <div class="ticker" aria-label="Le parcours de fidélité">
+      <div class="ticker-track">
+        <span>UNE PREMIÈRE VISITE</span><b>✳</b><span>UN PETIT QR CODE</span><b>✳</b><span>UN RETOUR EN SALLE</span><b>✳</b><span>UNE BONNE HABITUDE</span><b>✳</b>
       </div>
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-number">01</span>
-          <div class="step-icon">▦</div>
-          <h3>Le client s'inscrit</h3>
-          <p>Il scanne le QR code du restaurant, remplit le formulaire et choisit séparément s'il souhaite recevoir des offres.</p>
-          <a href="inscription.html" class="text-link">Aperçu de l'inscription <span>→</span></a>
-        </article>
-        <article class="step-card">
-          <span class="step-number">02</span>
-          <div class="step-icon">⌗</div>
-          <h3>L'équipe valide sa visite</h3>
-          <p>Lorsqu'il revient, le client présente son QR code personnel. Un membre de l'équipe confirme la visite.</p>
-          <a href="serveur.html" class="text-link">Aperçu de l'espace équipe <span>→</span></a>
-        </article>
-        <article class="step-card">
-          <span class="step-number">03</span>
-          <div class="step-icon">↗</div>
-          <h3>Le suivi s'automatise</h3>
-          <p>Les visites alimentent le suivi de fidélité. Une offre de retour peut être préparée selon les règles du restaurant.</p>
-          <span class="text-link text-link-muted">Automatisation à connecter</span>
-        </article>
+    </div>
+
+    <section class="intro-section section-wrap" id="comment-ca-marche">
+      <div class="section-index">01 <span>— LE PRINCIPE</span></div>
+      <div class="intro-grid">
+        <h2>Pas besoin d'une grande appli pour <em>faire plaisir.</em></h2>
+        <div class="intro-copy">
+          <p>On connaît tous ce petit restaurant où l'on finit par vous demander « comme d'habitude ? ». C'est cette relation qu'on veut prolonger — avec un outil discret, qui ne complique ni la vie du client, ni celle de l'équipe.</p>
+          <a class="text-arrow" href="inscription.html">Découvrir le parcours client <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
-    <section class="bottom-cta section-wrap">
-      <div>
-        <p class="eyebrow">MODÈLE RÉUTILISABLE</p>
-        <h2>Une base à adapter à chaque restaurant.</h2>
-        <p>Nom, logo, couleurs, avantages et règles de fidélité seront personnalisables sans refaire tout le site.</p>
+    <section class="journey-section">
+      <div class="section-wrap">
+        <div class="section-index section-index-light">02 <span>— DEUX GESTES, PUIS LE RESTE</span></div>
+        <div class="journey-grid">
+          <article class="journey-item">
+            <span class="journey-number">01 / À L'ARRIVÉE</span>
+            <div class="journey-icon icon-signup" aria-hidden="true">
+              <span class="mini-paper"><b>bonjour !</b><i></i><i></i><i></i><small>✳</small></span>
+            </div>
+            <h3>Le client s'inscrit.</h3>
+            <p>Un QR code sur le comptoir, un formulaire court, et c'est tout. Il choisit séparément s'il souhaite recevoir des nouvelles du restaurant.</p>
+            <a href="inscription.html" class="journey-link">Voir la page client ↗</a>
+          </article>
+          <article class="journey-item">
+            <span class="journey-number">02 / À SON RETOUR</span>
+            <div class="journey-icon icon-staff" aria-hidden="true">
+              <div class="mini-phone"><span></span><span></span><span></span><b>⌗</b></div>
+              <div class="mini-spark">✳</div>
+            </div>
+            <h3>L'équipe valide la visite.</h3>
+            <p>Le client présente son QR personnel. Le serveur, déjà connecté pour son service, confirme le passage en quelques secondes.</p>
+            <a href="serveur.html" class="journey-link">Voir l'espace équipe ↗</a>
+          </article>
+          <article class="journey-item">
+            <span class="journey-number">03 / ENTRE DEUX VISITES</span>
+            <div class="journey-icon icon-note" aria-hidden="true">
+              <div class="mini-envelope"><span>À bientôt !</span><b>✳</b></div>
+            </div>
+            <h3>Le suivi fait son travail.</h3>
+            <p>Les visites sont notées. Si quelqu'un ne revient pas après la période prévue, le restaurant peut lui préparer une attention — avec son accord.</p>
+            <span class="journey-link journey-muted">Automatisation à connecter</span>
+          </article>
+        </div>
       </div>
-      <a class="button button-dark" href="inscription.html">Explorer la démo <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="card-section section-wrap">
+      <div class="section-index">03 <span>— UNE CARTE À SON IMAGE</span></div>
+      <div class="card-promo-grid">
+        <div class="promo-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> PAS UN MODÈLE FIGÉ</p>
+          <h2>Chaque maison<br>a son <em>caractère.</em></h2>
+          <p>Le nom, les couleurs, le logo, les petits avantages : tout cela pourra changer selon le restaurant. Le parcours, lui, reste simple à utiliser.</p>
+          <a class="button button-red" href="inscription.html">Parcourir la démo <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="menu-board" aria-label="Exemple des éléments personnalisables">
+          <div class="menu-board-head"><span>LA CARTE DE LA MAISON</span><span>ÉDITION DÉMO</span></div>
+          <div class="menu-line"><span>Votre nom</span><b>À PERSONNALISER</b></div>
+          <div class="menu-line"><span>Votre palette</span><b>À PERSONNALISER</b></div>
+          <div class="menu-line"><span>Votre attention</span><b>À PERSONNALISER</b></div>
+          <div class="menu-board-foot"><span>UNE BASE, PAS UNE CHAÎNE.</span><span>✳</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="closing-inner section-wrap">
+        <div>
+          <p class="eyebrow eyebrow-light">ON GARDE LE LIEN</p>
+          <h2>La prochaine fois,<br><em>on vous reconnaît.</em></h2>
+        </div>
+        <div class="closing-actions">
+          <a class="button button-paper" href="inscription.html">Côté client ↗</a>
+          <a class="closing-link" href="serveur.html">Côté équipe →</a>
+        </div>
+        <span class="closing-star" aria-hidden="true">✳</span>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand brand-small" href="index.html"><span class="brand-mark">F</span><span>fidélio<span class="brand-dot">.</span></span></a>
-    <p>Prototype de démonstration · Ne pas utiliser avec de vraies données clients</p>
-    <span>© Modèle de fidélité</span>
+    <a class="wordmark wordmark-footer" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
+    <p>Prototype de présentation · Aucune donnée n'est collectée.</p>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Remonter ↑</a>
   </footer>
 </body>
 </html>
