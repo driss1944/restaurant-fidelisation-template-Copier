@@ -629,3 +629,38 @@ button, input { font: inherit; }
 
 
 .staff-metrics-note { margin:24px 0 9px; color:#776b5b; font:8px var(--mono); letter-spacing:.055em; line-height:1.7; }
+
+
+/* Parcours serveur sur téléphone/tablette : une étape visible à la fois */
+#staff-workflow-grid.is-validating {
+  grid-template-columns: minmax(0, 1fr);
+}
+#staff-workflow-grid.is-validating .staff-scan-panel {
+  display: none;
+}
+#staff-workflow-grid.is-validating .staff-result-panel {
+  grid-column: 1;
+  width: min(100%, 640px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+}
+#staff-workflow-grid.is-validating .scan-pending,
+#staff-workflow-grid.is-validating .scan-confirmed {
+  min-height: 0;
+  padding: clamp(20px, 5vw, 36px);
+}
+#confirm-visit,
+#scan-next {
+  min-height: 54px;
+  font-size: 14px;
+}
+#confirm-visit:focus-visible,
+#scan-next:focus-visible,
+#start-camera:focus-visible {
+  outline: 3px solid #e9cd83;
+  outline-offset: 3px;
+}
+#staff-workflow-grid:not(.is-validating) .staff-scan-panel {
+  scroll-margin-top: 16px;
+}
