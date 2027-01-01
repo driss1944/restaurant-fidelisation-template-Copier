@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Exemple de formulaire d'inscription à un programme de fidélité.">
-  <meta name="theme-color" content="#f3eddf">
-  <title>La carte des habitués — Inscription</title>
+  <meta name="description" content="Démo locale du parcours d'inscription et de génération d'un QR code de fidélité.">
+  <meta name="theme-color" content="#f4eee3">
+  <title>Créer ma carte — Les Habitués</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body class="subpage">
   <div class="topline">
-    <span>UN PETIT BONJOUR AVANT DE REVENIR</span>
-    <span class="topline-right">VERSION DÉMO <span aria-hidden="true">✳</span></span>
+    <span>LA CARTE DES HABITUÉS</span>
+    <span class="topline-right">DÉMONSTRATION INTERACTIVE <span aria-hidden="true">✳</span></span>
   </div>
   <header class="site-header">
     <a class="wordmark" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
@@ -24,55 +25,73 @@
 
   <main class="join-layout section-wrap">
     <section class="join-story">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> LA CARTE DE LA MAISON</p>
-      <h1>Entrez,<br>c'est <em>ouvert.</em></h1>
-      <p class="join-lead">On aime bien revoir les gens. Laissez-nous juste de quoi vous reconnaître la prochaine fois.</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> PARCOURS CLIENT</p>
+      <h1>On fait<br>connaissance <em>?</em></h1>
+      <p class="join-lead">Dans cette démo, inscris un client fictif et crée son QR code personnel. Le serveur pourra ensuite le lire depuis son téléphone ou avec le champ de test.</p>
       <div class="join-aside">
         <span class="aside-star">✳</span>
-        <p><strong>Promis, c'est court.</strong><br>Votre prénom, votre e-mail, et vous voilà dans la maison.</p>
+        <p><strong>Un QR code, pas une carte à garder dans le portefeuille.</strong><br>Le code contient un identifiant de démonstration et le prénom choisi, jamais l'adresse e-mail.</p>
       </div>
       <div class="join-print">
-        <span>LE BONHEUR EST DANS L'ASSIETTE</span>
+        <span>LES HABITUÉS</span>
         <b>À très vite !</b>
         <span class="print-flower">✳</span>
       </div>
     </section>
 
     <section class="join-form-wrap">
-      <div class="form-paper">
+      <div class="form-paper" id="signup-panel">
         <div class="form-paper-head">
-          <span>FICHE N° 001</span>
-          <span>À REMPLIR TRANQUILLEMENT</span>
+          <span>INSCRIPTION DÉMO</span>
+          <span>01 / 02</span>
         </div>
-        <h2>On fait connaissance ?</h2>
-        <p class="form-intro">Les champs avec une étoile sont nécessaires.</p>
-        <form id="signup-form">
-          <label for="first-name">Votre prénom <span>*</span></label>
-          <input id="first-name" name="first-name" type="text" maxlength="60" autocomplete="off" placeholder="Camille" required>
+        <h2>Créer une carte de test</h2>
+        <p class="form-intro">Utilise uniquement un prénom fictif et une adresse se terminant par <strong>@example.com</strong>.</p>
+        <form id="signup-form" novalidate>
+          <label for="first-name">Prénom fictif <span>*</span></label>
+          <input id="first-name" name="first-name" type="text" maxlength="36" autocomplete="off" placeholder="Camille" required>
 
-          <label for="email">Votre adresse e-mail <span>*</span></label>
-          <input id="email" name="email" type="email" maxlength="254" autocomplete="off" placeholder="camille@exemple.com" required>
+          <label for="email">E-mail fictif <span>*</span></label>
+          <input id="email" name="email" type="email" maxlength="80" autocomplete="off" placeholder="camille@example.com" required>
 
           <div class="consent-choice">
             <input id="marketing-consent" name="marketing-consent" type="checkbox">
-            <label for="marketing-consent">Oui, je veux recevoir les nouvelles et petites attentions de la maison par e-mail. Je pourrai changer d'avis quand je veux.</label>
+            <label for="marketing-consent">Dans ce scénario fictif, cette personne accepte de recevoir les nouvelles et offres du restaurant. Cette case reste facultative et décochée par défaut.</label>
           </div>
 
-          <button class="button button-red button-submit" type="submit">Je rejoins la maison <span aria-hidden="true">→</span></button>
-          <p class="form-legal">Le consentement aux offres est facultatif. La case n'est pas cochée à l'avance.</p>
+          <button class="button button-red button-submit" type="submit">Créer le QR de démonstration <span aria-hidden="true">→</span></button>
+          <p class="form-legal">Aucun e-mail n'est envoyé. Aucune véritable coordonnée n'est acceptée.</p>
           <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
         </form>
-        <div class="paper-footer"><span>MERCI D'ÊTRE PASSÉ.</span><span>✳</span></div>
+        <div class="paper-footer"><span>DONNÉES FICTIVES UNIQUEMENT</span><span>✳</span></div>
       </div>
-      <p class="demo-caution"><strong>Une maquette, pas encore un vrai formulaire.</strong> Ne saisis pas de vraies coordonnées : rien n'est envoyé ni enregistré à cette étape.</p>
-      <a class="back-home" href="index.html">← Retour à la page d'accueil</a>
+
+      <section class="generated-card" id="generated-card" hidden aria-labelledby="generated-title">
+        <div class="generated-card-head">
+          <span>CARTE CRÉÉE</span><span>MODE DÉMO</span>
+        </div>
+        <h2 id="generated-title">Votre QR personnel est prêt.</h2>
+        <p class="generated-name" id="generated-name"></p>
+        <div class="generated-qr" id="generated-qr" aria-label="QR code personnel de démonstration"></div>
+        <p class="generated-id" id="generated-id"></p>
+        <p class="generated-help">Présente ce QR à la caméra de la page serveur. Le code transporte uniquement un identifiant fictif et un prénom fictif.</p>
+        <div class="generated-actions">
+          <button class="button button-red" id="copy-qr-payload" type="button">Copier le code de test</button>
+          <button class="button button-outline-dark" id="print-card" type="button">Imprimer la carte</button>
+        </div>
+        <button class="plain-action" id="new-demo-client" type="button">Créer un autre client fictif</button>
+        <div id="copy-message" class="form-message" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <p class="demo-caution"><strong>Important :</strong> cette démo conserve seulement un petit historique local dans le navigateur. Il n'y a pas de synchronisation entre téléphones ni de base de données partagée.</p>
+      <a class="back-home" href="index.html">← Retour à l'accueil</a>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="wordmark wordmark-footer" href="index.html"><span class="wordmark-seal">lh</span><span class="wordmark-text">les habitués<span>®</span></span></a>
-    <p>Prototype de présentation · Données fictives uniquement.</p>
-    <a href="index.html">Accueil ↗</a>
+    <p>Prototype local · Coordonnées fictives uniquement.</p>
+    <a href="serveur.html">Ouvrir l'espace équipe ↗</a>
   </footer>
 </body>
 </html>
