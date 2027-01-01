@@ -1,0 +1,4069 @@
+{
+  "name": "Fidélisation restaurant — WhatsApp DEMO V4 (e-mail + téléphone, webhook test)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c9537350-3d12-45a1-972b-b96c54ca8a91",
+      "name": "Démarrage manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        928
+      ],
+      "notesInFlow": true,
+      "notes": "Clique sur \"Execute workflow\" pour lancer la démo."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "demo1",
+              "name": "client_id",
+              "value": "HBT-A1B2C3D4E5F60708",
+              "type": "string"
+            },
+            {
+              "id": "demo2",
+              "name": "prenom",
+              "value": "Thomas",
+              "type": "string"
+            },
+            {
+              "id": "demo8",
+              "name": "email",
+              "value": "thomas@example.com",
+              "type": "string"
+            },
+            {
+              "id": "demo3",
+              "name": "telephone_whatsapp",
+              "value": "+32000000000",
+              "type": "string"
+            },
+            {
+              "id": "demo4",
+              "name": "consentement_whatsapp",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "demo5",
+              "name": "desinscrit",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "demo6",
+              "name": "nombre_visites",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "demo7",
+              "name": "dernier_event_id",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d30dbf90-e5f2-4d5b-9379-820f619cd461",
+      "name": "Créer client fictif",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        288,
+        928
+      ],
+      "notesInFlow": true,
+      "notes": "Client entièrement fictif. E-mail de test : thomas@example.com. Numéro de test : +32000000000. Aucune donnée réelle."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "code_promo",
+              "value": "={{ 'BIENVENUE-' + Math.random().toString(36).substring(2, 8).toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "b2",
+              "name": "reduction_bienvenue",
+              "value": "10%",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "e922b44e-3354-4794-80ad-c06906b0932f",
+      "name": "Générer code promo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1376,
+        688
+      ],
+      "notesInFlow": true,
+      "notes": "Ajoute un code unique du type BIENVENUE-XXXXXX et une réduction de 10 %."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "reg1",
+              "name": "date_inscription",
+              "value": "={{ $now.toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "reg2",
+              "name": "coupon",
+              "value": "={{ $json.code_promo }}",
+              "type": "string"
+            },
+            {
+              "id": "reg3",
+              "name": "relance_envoyee",
+              "value": "false",
+              "type": "string"
+            },
+            {
+              "id": "reg4",
+              "name": "relance_preparee",
+              "value": "false",
+              "type": "string"
+            },
+            {
+              "id": "reg5",
+              "name": "nombre_visites",
+              "value": "={{ Number($json.nombre_visites || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "reg6",
+              "name": "derniere_visite",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "reg7",
+              "name": "dernier_event_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "reg8",
+              "name": "dernier_message_whatsapp",
+              "value": "Aucun message envoyé",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "1f5fa55a-9061-4a16-834f-bcd7ef9978f6",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        528,
+        1328
+      ],
+      "notesInFlow": true,
+      "notes": "Prépare les champs du client pour Google Sheets. Le numéro reste dans le Sheet, jamais dans le QR."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "prenom": "={{ $json.prenom }}",
+            "email": "={{ $json.email }}",
+            "telephone_whatsapp": "={{ \"'\" + String($json.telephone_whatsapp ?? \"\") }}",
+            "date_inscription": "={{ $json.date_inscription }}",
+            "consentement_whatsapp": "={{ $json.consentement_whatsapp }}",
+            "desinscrit": "={{ $json.desinscrit }}",
+            "nombre_visites": "={{ $json.nombre_visites }}",
+            "derniere_visite": "={{ $json.derniere_visite }}",
+            "dernier_event_id": "={{ $json.dernier_event_id }}",
+            "dernier_message_whatsapp": "={{ $json.dernier_message_whatsapp }}",
+            "coupon": "={{ $json.coupon }}",
+            "relance_envoyee": "={{ $json.relance_envoyee }}",
+            "relance_preparee": "={{ $json.relance_preparee }}"
+          },
+          "matchingColumns": [
+            "client_id"
+          ],
+          "schema": [
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prenom",
+              "displayName": "prenom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "telephone_whatsapp",
+              "displayName": "telephone_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_inscription",
+              "displayName": "date_inscription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_whatsapp",
+              "displayName": "consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit",
+              "displayName": "desinscrit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "nombre_visites",
+              "displayName": "nombre_visites",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "derniere_visite",
+              "displayName": "derniere_visite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_event_id",
+              "displayName": "dernier_event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_message_whatsapp",
+              "displayName": "dernier_message_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon",
+              "displayName": "coupon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_envoyee",
+              "displayName": "relance_envoyee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_preparee",
+              "displayName": "relance_preparee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "49148365-3ac8-4d5a-b7d5-4659a9eedb0c",
+      "name": "Append or update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        1328
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Ajoute/met à jour le client par client_id. Le Google Sheet doit posséder les en-têtes indiqués dans les notes du workflow."
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $('Edit Fields').item.json }}",
+        "options": {}
+      },
+      "id": "487bd60f-da58-4ae6-b33e-e65e6b2f2c8c",
+      "name": "Rétablir données client",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2272,
+        688
+      ],
+      "notesInFlow": true,
+      "notes": "Restaure les champs du client et son accord WhatsApp après la mise à jour de Google Sheets."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.consentement_whatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "a2ffc530-e204-4e3c-93a9-863e8d550a07"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e8bd417b-d808-459a-b996-15aeec91bd2c",
+      "name": "Accord WhatsApp actif ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        832,
+        1568
+      ],
+      "notesInFlow": true,
+      "notes": "Autorise uniquement la préparation d'un message si le client a explicitement accepté WhatsApp."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.desinscrit }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8c9f8766-2d21-4712-8d7e-4b02cc886ddb",
+      "name": "Client non désinscrit ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1152,
+        784
+      ],
+      "notesInFlow": true,
+      "notes": "Vérifie que le client n'a pas demandé l'arrêt des messages WhatsApp."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "wa1",
+              "name": "whatsapp_bienvenue_a",
+              "value": "={{ $json.telephone_whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "wa2",
+              "name": "whatsapp_bienvenue_message",
+              "value": "={{ \"Bonjour \" + $json.prenom + \" ! Bienvenue. Merci de rejoindre notre programme de fidélité. Votre code de bienvenue est \" + $json.code_promo + \".\" }}",
+              "type": "string"
+            },
+            {
+              "id": "wa3",
+              "name": "whatsapp_bienvenue_statut",
+              "value": "SIMULATION — NON ENVOYÉ",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "e53de771-69e5-4906-9e92-0e728e0a8e3b",
+      "name": "Préparer WhatsApp de bienvenue (simulation)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1600,
+        688
+      ],
+      "notesInFlow": true,
+      "notes": "SIMULATION UNIQUEMENT : prépare le texte WhatsApp de bienvenue, mais n'envoie aucun message."
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "id": "011c68f8-08ef-41f8-806f-1d4e9094fdcb",
+      "name": "Attendre 1 minute (test de relance)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.3,
+      "position": [
+        1824,
+        688
+      ],
+      "webhookId": "3bf53afa-fe11-47a3-bbb5-c7ff4519706a",
+      "notesInFlow": true,
+      "notes": "Attente de démonstration uniquement. Ne représente pas le délai d'inactivité réel de 30 jours."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sim1",
+              "name": "consentement_whatsapp",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "sim2",
+              "name": "desinscrit",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "269556e5-70df-468e-8df3-28f33a97d029",
+      "name": "Simuler changement de statut",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2048,
+        688
+      ],
+      "notesInFlow": true,
+      "notes": "TEST : simule un client qui conserve son accord WhatsApp et ne s'est pas désinscrit. Ces valeurs ne sont pas envoyées au client."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.consentement_whatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b22cf64b-8a68-4891-9810-2704d7f2e956",
+      "name": "Accord WhatsApp toujours valide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2624,
+        896
+      ],
+      "notesInFlow": true,
+      "notes": "Après l'attente de démonstration, revérifie l'accord WhatsApp."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.desinscrit }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2a5d9989-1b31-495c-a7ea-bc2622f6d51e",
+      "name": "Toujours non désinscrit ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2848,
+        800
+      ],
+      "notesInFlow": true,
+      "notes": "Après l'attente, revérifie que le client ne s'est pas désinscrit."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "code_relance",
+              "value": "={{ 'RELANCE-' + Math.random().toString(36).substring(2, 8).toUpperCase() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "9066f3a5-64c7-46aa-9203-e21f671c2c89",
+      "name": "Générer code de relance",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3072,
+        704
+      ],
+      "notesInFlow": true,
+      "notes": "Ajoute un nouveau code unique RELANCE-XXXXXX (15 %)."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rwa1",
+              "name": "whatsapp_relance_a",
+              "value": "={{ $json.telephone_whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "rwa2",
+              "name": "whatsapp_relance_message",
+              "value": "={{ \"Bonjour \" + $json.prenom + \" ! Nous serions ravis de vous revoir. Voici votre offre de retour : 15% avec le code \" + $json.code_relance + \".\" }}",
+              "type": "string"
+            },
+            {
+              "id": "rwa3",
+              "name": "whatsapp_relance_statut",
+              "value": "SIMULATION — NON ENVOYÉ",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "4863dbe8-df95-4aee-a5a5-c3f32575dce4",
+      "name": "Préparer WhatsApp de relance (simulation)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3296,
+        704
+      ],
+      "notesInFlow": true,
+      "notes": "SIMULATION UNIQUEMENT : prépare un texte de relance, sans envoyer de message. En production, la fréquence et l'accord doivent être contrôlés."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "relance_preparee": "true",
+            "coupon_relance": "={{ $json.code_relance }}"
+          },
+          "matchingColumns": [
+            "client_id"
+          ],
+          "schema": [
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prenom",
+              "displayName": "prenom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "telephone_whatsapp",
+              "displayName": "telephone_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_inscription",
+              "displayName": "date_inscription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_whatsapp",
+              "displayName": "consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit",
+              "displayName": "desinscrit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "nombre_visites",
+              "displayName": "nombre_visites",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "derniere_visite",
+              "displayName": "derniere_visite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_event_id",
+              "displayName": "dernier_event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_message_whatsapp",
+              "displayName": "dernier_message_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon",
+              "displayName": "coupon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_envoyee",
+              "displayName": "relance_envoyee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_preparee",
+              "displayName": "relance_preparee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon_relance",
+              "displayName": "coupon_relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c381e1d6-2c67-4494-9484-0f126822874d",
+      "name": "Marquer relance préparée",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2848,
+        1184
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Met à jour la bonne ligne par client_id. Aucun message WhatsApp n'est envoyé."
+    },
+    {
+      "parameters": {},
+      "id": "c8571f1f-54dc-451a-8190-05db7e580eb3",
+      "name": "Stop : désinscrit (après attente)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3072,
+        896
+      ],
+      "notesInFlow": true,
+      "notes": "Fin du workflow : client désinscrit, aucun message préparé."
+    },
+    {
+      "parameters": {},
+      "id": "b11513f7-c0a7-4690-933c-87fedf3ac788",
+      "name": "Stop : consentement retiré (après attente)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2848,
+        992
+      ],
+      "notesInFlow": true,
+      "notes": "Fin du workflow : accord WhatsApp retiré, aucun message préparé."
+    },
+    {
+      "parameters": {},
+      "id": "583be26b-6f79-4572-9312-abc55df9730d",
+      "name": "Stop : désinscrit (avant envoi)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        880
+      ],
+      "notesInFlow": true,
+      "notes": "Fin du workflow : client désinscrit, aucun message préparé."
+    },
+    {
+      "parameters": {},
+      "id": "80b2c377-4b84-4a87-ba7e-e5a7b6b3d83b",
+      "name": "Stop : pas de consentement",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        1680
+      ],
+      "notesInFlow": true,
+      "notes": "Fin du workflow : aucun message WhatsApp préparé car le client n'a pas donné son accord."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "evt1",
+              "name": "client_id",
+              "value": "HBT-A1B2C3D4E5F60708",
+              "type": "string"
+            },
+            {
+              "id": "evt2",
+              "name": "event_id",
+              "value": "VISITE-DEMO-0001",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ca86da06-83e2-48df-97f7-e5f20d108deb",
+      "name": "Événement de visite fictif",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3600,
+        1776
+      ],
+      "notesInFlow": true,
+      "notes": "Événement de test manuel. Le client_id HBT-A1B2C3D4E5F60708 doit correspondre à une ligne de démonstration présente dans Google Sheets. Réutiliser VISITE-DEMO-0001 pour vérifier le non-recomptage du même dernier événement ; changer le suffixe pour une nouvelle visite."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fa92b280-c95e-4f04-a9ca-f121aa2c9ed2",
+              "name": "client_id",
+              "value": "={{ String($json.body?.client_id || $json.client_id || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "8ba695df-8c7d-408f-8dfa-dd47c3a1c3eb",
+              "name": "event_id",
+              "value": "={{ String($json.body?.event_id || $json.event_id || '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "e2ea51ee-d408-4893-aeae-7f6a0215c61c",
+      "name": "Normaliser visite depuis le site",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3456,
+        -16
+      ],
+      "notesInFlow": true,
+      "notes": "Unifie les événements venant du test manuel et du Webhook du site."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const clientId = String($json.client_id || \"\");\nconst eventId = String($json.event_id || \"\");\nif (!/^HBT-[A-F0-9]{16}$/.test(clientId)) {\n  throw new Error(\"client_id invalide : seul un identifiant client de démonstration est accepté.\");\n}\nif (!/^VIS(?:ITE)?-[A-Za-z0-9-]{8,80}$/.test(eventId)) {\n  throw new Error(\"event_id invalide : impossible d'identifier cette visite de démonstration.\");\n}\nreturn { json: { client_id: clientId, event_id: eventId } };"
+      },
+      "id": "334db451-0ef7-4e79-9027-35b0d3430665",
+      "name": "Valider événement visite (démo)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3696,
+        -16
+      ],
+      "notesInFlow": true,
+      "notes": "Bloque les identifiants mal formés avant toute lecture ou écriture du Sheet. Les identifiants de démonstration commencent par HBT- et VIS-."
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "client_id",
+              "lookupValue": "={{ $json.client_id }}"
+            }
+          ]
+        },
+        "options": {
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "f8e8168b-30c3-4e40-bfc8-79e10a2dfb73",
+      "name": "Lire le client dans Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3840,
+        1776
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Recherche la ligne du client par client_id. Le Sheet doit contenir les colonnes client_id, telephone_whatsapp, consentement_whatsapp et nombre_visites."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const event = $(\"Normaliser visite depuis le site\").first().json;\nconst eventId = String(event.event_id || \"\");\nif (!eventId) {\n  throw new Error(\"event_id manquant : impossible d'identifier cette visite.\");\n}\n\nconst previousEventId = String($json.dernier_event_id || \"\");\nconst alreadyProcessed = previousEventId === eventId;\nconst previousCount = Math.max(0, Number.parseInt(String($json.nombre_visites || \"0\"), 10) || 0);\nconst nextCount = alreadyProcessed ? previousCount : previousCount + 1;\nconst cycleVisits = nextCount === 0 ? 0 : ((nextCount - 1) % 5) + 1;\nconst firstName = String($json.prenom || \"Client\");\nconst phone = String($json.telephone_whatsapp || \"\").replace(/\\s+/g, \"\");\nconst consentValue = String($json.consentement_whatsapp).toLowerCase();\nconst optedIn = consentValue === \"true\" || $json.consentement_whatsapp === true;\nconst unsubscribed = String($json.desinscrit).toLowerCase() === \"true\" || $json.desinscrit === true;\nconst phoneIsValid = phone === \"+32000000000\";\nconst canPrepareMessage = optedIn && !unsubscribed && phoneIsValid;\nconst now = new Date().toISOString();\n\nlet message = \"\";\nif (cycleVisits >= 5) {\n  message = `Bonjour ${firstName} ! Merci pour votre visite. Vous êtes à 5/5 passages : votre avantage fidélité est débloqué. À très bientôt !`;\n} else {\n  message = `Bonjour ${firstName} ! Merci pour votre visite. Vous êtes à ${cycleVisits}/5 passages. Encore ${5 - cycleVisits} avant votre avantage fidélité. À bientôt !`;\n}\n\nreturn {\n  json: {\n    ...$json,\n    nombre_visites: nextCount,\n    derniere_visite: alreadyProcessed ? ($json.derniere_visite || now) : now,\n    dernier_event_id: alreadyProcessed ? previousEventId : eventId,\n    visite_deja_traitee: alreadyProcessed,\n    message_whatsapp: message,\n    whatsapp_to: phone,\n    whatsapp_numero_valide: phoneIsValid,\n    dernier_message_whatsapp: alreadyProcessed\n      ? String($json.dernier_message_whatsapp || \"visite déjà traitée\")\n      : (canPrepareMessage ? \"SIMULATION — message préparé, non envoyé\" : \"aucun message — accord absent ou numéro invalide\")\n  }\n};"
+      },
+      "id": "c9584c91-b4e9-421c-96b4-bfa29da9b964",
+      "name": "Compter la visite et préparer le message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4080,
+        1776
+      ],
+      "notesInFlow": true,
+      "notes": "Incrémente le compteur une seule fois pour le même dernier event_id. Ne prépare un WhatsApp de démonstration qu’avec l’accord actif, client non désinscrit et numéro fictif +32000000000. Aucun envoi réel."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.visite_deja_traitee }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "11f977c6-76d2-4c5e-8ae1-8bbbbd1e785f"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e03829a5-e327-4767-bb49-0763448943ee",
+      "name": "Visite déjà traitée ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4320,
+        1776
+      ],
+      "notesInFlow": true,
+      "notes": "Empêche de compter deux fois le même event_id."
+    },
+    {
+      "parameters": {},
+      "id": "f1c669d4-9e65-432e-bfa8-50b985fa2a25",
+      "name": "Stop : visite déjà comptée",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        4560,
+        1664
+      ],
+      "notesInFlow": true,
+      "notes": "Arrêt : cet identifiant d'événement a déjà été traité."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "nombre_visites": "={{ $json.nombre_visites }}",
+            "derniere_visite": "={{ $json.derniere_visite }}",
+            "dernier_event_id": "={{ $json.dernier_event_id }}",
+            "dernier_message_whatsapp": "={{ $json.dernier_message_whatsapp }}"
+          },
+          "matchingColumns": [
+            "client_id"
+          ],
+          "schema": [
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prenom",
+              "displayName": "prenom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "telephone_whatsapp",
+              "displayName": "telephone_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_inscription",
+              "displayName": "date_inscription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_whatsapp",
+              "displayName": "consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit",
+              "displayName": "desinscrit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "nombre_visites",
+              "displayName": "nombre_visites",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "derniere_visite",
+              "displayName": "derniere_visite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_event_id",
+              "displayName": "dernier_event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_message_whatsapp",
+              "displayName": "dernier_message_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon",
+              "displayName": "coupon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_envoyee",
+              "displayName": "relance_envoyee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_preparee",
+              "displayName": "relance_preparee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ea64ce86-de8b-4a78-90c1-fe98bda188d5",
+      "name": "Enregistrer le nouveau passage",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4560,
+        1904
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Met à jour uniquement le compteur et les informations de la dernière visite. Correspondance par client_id."
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $('Compter la visite et préparer le message').item.json }}",
+        "options": {}
+      },
+      "id": "90c83fdb-5aa4-4c83-b35e-659c20d00eee",
+      "name": "Restaurer les données de la visite",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4800,
+        1904
+      ],
+      "notesInFlow": true,
+      "notes": "Restaure le numéro, le consentement et le texte du message après la mise à jour Google Sheets."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.consentement_whatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "c64ac157-c050-4518-9dcb-dc03a3231d94"
+            },
+            {
+              "leftValue": "={{ $json.desinscrit }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "id": "1180fc0e-96d1-415a-b8f9-0451e48f09de"
+            },
+            {
+              "leftValue": "={{ $json.whatsapp_numero_valide }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "a64dcf0e-c738-4abc-9b91-3bf3f14c9e72"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "68336bfc-c096-411a-aad4-90f92db9cd4a",
+      "name": "Accord WhatsApp autorisé ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        5040,
+        1904
+      ],
+      "notesInFlow": true,
+      "notes": "Le serveur ne voit pas ces informations. Vérifie côté workflow le consentement WhatsApp, l’absence de désinscription et le format du numéro avant de préparer le message."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pwa1",
+              "name": "whatsapp_to",
+              "value": "={{ $json.telephone_whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "pwa2",
+              "name": "whatsapp_message",
+              "value": "={{ $json.message_whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "pwa3",
+              "name": "whatsapp_status",
+              "value": "SIMULATION — NON ENVOYÉ",
+              "type": "string"
+            },
+            {
+              "id": "pwa4",
+              "name": "passages_dans_cycle",
+              "value": "={{ (($json.nombre_visites - 1) % 5) + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "45560b1c-b7ee-48c0-a7db-462539f528f9",
+      "name": "Préparer WhatsApp après visite (SIMULATION)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5280,
+        1776
+      ],
+      "notesInFlow": true,
+      "notes": "Produit le destinataire et le message de remerciement avec le compteur. C'est uniquement une simulation : aucun nœud WhatsApp d'envoi n'est présent."
+    },
+    {
+      "parameters": {},
+      "id": "490b4b4c-27e2-4769-b322-7992e5a32895",
+      "name": "Visite comptée — pas de WhatsApp",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        5280,
+        2016
+      ],
+      "notesInFlow": true,
+      "notes": "La visite reste comptabilisée dans le Sheet, mais aucun message n'est préparé si l'accord WhatsApp manque ou a été retiré."
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "les-habitues-site-events-20270101",
+        "options": {
+          "allowedOrigins": "https://driss1944.github.io"
+        }
+      },
+      "id": "132d34b8-c398-4ebe-abe8-36e3f7d2151f",
+      "name": "Webhook site — inscription et visite (TEST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        2976,
+        80
+      ],
+      "webhookId": "86399b15-a94e-4400-a667-7bc6e40df87a",
+      "notesInFlow": true,
+      "notes": "ENTRÉE DE TEST UNIQUEMENT. Reçoit les événements fictifs signup et visit envoyés depuis GitHub Pages. CORS limité à https://driss1944.github.io. Le workflow reste inactif ; sélectionner Listen for test event dans n8n. Ne pas utiliser avec de vraies coordonnées."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.event_type }}",
+              "rightValue": "visit",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "48028942-5734-48d8-8287-d29725e80967"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c36870dc-087e-4253-8717-45f36acbdc0e",
+      "name": "Type visite ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3216,
+        80
+      ],
+      "notesInFlow": true,
+      "notes": "Route les événements visit vers la branche de comptabilisation des passages."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.event_type }}",
+              "rightValue": "signup",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "db6e1dc5-5630-4eda-8230-7b30ff3aee39"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "91ee7fb3-7a2e-4958-8b2a-b5bb93ecad68",
+      "name": "Type inscription ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3456,
+        240
+      ],
+      "notesInFlow": true,
+      "notes": "Route les événements signup vers l’inscription du client dans Google Sheets."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5bfb24bc-6a5b-4c8c-b8fa-53bee768ad70",
+              "name": "client_id",
+              "value": "={{ String($json.body?.client_id || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "1ae11c55-7e2c-4649-b3b5-c52011cf352c",
+              "name": "prenom",
+              "value": "={{ String($json.body?.prenom || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "953babc5-5c11-4b39-9525-a8b3a00e95aa",
+              "name": "email",
+              "value": "={{ String($json.body?.email || '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "8747e2b3-e5fc-4461-b504-67eca66d15c5",
+              "name": "telephone_whatsapp",
+              "value": "={{ String($json.body?.telephone_whatsapp || '').replace(/\\s+/g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "bdb32834-5dbb-4dc2-b222-e70d61d620c4",
+              "name": "consentement_whatsapp",
+              "value": "={{ $json.body?.consentement_whatsapp === true || String($json.body?.consentement_whatsapp).toLowerCase() === 'true' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "65c4f6cc-be5a-4311-963d-48c228ee4668",
+              "name": "desinscrit",
+              "value": "={{ false }}",
+              "type": "boolean"
+            },
+            {
+              "id": "522de5c1-3976-4eef-9e33-1f37e07ddb1e",
+              "name": "nombre_visites",
+              "value": "={{ 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "9fd91ed9-2b35-4cff-8996-75260e22c68f",
+              "name": "dernier_event_id",
+              "value": "={{ '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "67cd2234-1e95-4831-b34f-cdbe96c22e17",
+      "name": "Normaliser inscription depuis le site",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3696,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "Convertit les données du formulaire en champs attendus par la branche inscription existante."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const clientId = String($json.client_id || \"\");\nconst firstName = String($json.prenom || \"\").replace(/[<>]/g, \"\").trim();\nconst email = String($json.email || \"\").trim().toLowerCase();\nconst phone = String($json.telephone_whatsapp || \"\").replace(/\\s+/g, \"\");\nif (!/^HBT-[A-F0-9]{16}$/.test(clientId)) {\n  throw new Error(\"client_id invalide : inscription de démonstration refusée.\");\n}\nif (firstName.length < 2 || firstName.length > 36) {\n  throw new Error(\"Le prénom fictif doit contenir entre 2 et 36 caractères.\");\n}\nif (!/^[^\\s@]+@example\\.com$/.test(email)) {\n  throw new Error(\"Pour cette démo, utilise uniquement un e-mail fictif se terminant par @example.com.\");\n}\nif (phone !== \"+32000000000\") {\n  throw new Error(\"Seul le numéro fictif +32000000000 est accepté dans cette démo. Aucun vrai numéro ne peut être enregistré.\");\n}\nconst consent = $json.consentement_whatsapp === true || String($json.consentement_whatsapp).toLowerCase() === \"true\";\nreturn { json: { ...$json, client_id: clientId, prenom: firstName, email, telephone_whatsapp: phone, consentement_whatsapp: consent, desinscrit: false, nombre_visites: 0 } };"
+      },
+      "id": "ea373074-c52c-4271-99fc-49046a40e34c",
+      "name": "Valider inscription fictive",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3936,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "Sécurité de la démo : refuse tout numéro autre que +32000000000 et valide identifiant, prénom et booléen de consentement."
+    },
+    {
+      "parameters": {},
+      "id": "ded82ae6-ecb3-4351-8ed3-338fe932ef4d",
+      "name": "Stop — type événement inconnu",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3696,
+        512
+      ],
+      "notesInFlow": true,
+      "notes": "Aucun traitement si event_type n’est ni signup ni visit."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "demo1",
+              "name": "client_id",
+              "value": "HBT-A1B2C3D4E5F60708",
+              "type": "string"
+            },
+            {
+              "id": "demo2",
+              "name": "prenom",
+              "value": "Thomas",
+              "type": "string"
+            },
+            {
+              "id": "demo8",
+              "name": "email",
+              "value": "thomas@example.com",
+              "type": "string"
+            },
+            {
+              "id": "demo3",
+              "name": "telephone_whatsapp",
+              "value": "+32000000000",
+              "type": "string"
+            },
+            {
+              "id": "demo4",
+              "name": "consentement_whatsapp",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "demo5",
+              "name": "desinscrit",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "demo6",
+              "name": "nombre_visites",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "demo7",
+              "name": "dernier_event_id",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "49b169f9-99f6-4dfa-a4fa-1c00fbcbe8c3",
+      "name": "Créer client fictif1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5712,
+        1856
+      ],
+      "notesInFlow": true,
+      "notes": "Client entièrement fictif. E-mail de test : thomas@example.com. Numéro de test : +32000000000. Aucune donnée réelle."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "code_promo",
+              "value": "={{ 'BIENVENUE-' + Math.random().toString(36).substring(2, 8).toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "b2",
+              "name": "reduction_bienvenue",
+              "value": "10%",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "da9c0c3c-0e1d-4a1b-8ecc-8663ddcae3e8",
+      "name": "Générer code promo1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        6800,
+        1616
+      ],
+      "notesInFlow": true,
+      "notes": "Ajoute un code unique du type BIENVENUE-XXXXXX et une réduction de 10 %."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "reg1",
+              "name": "date_inscription",
+              "value": "={{ $now.toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "reg2",
+              "name": "coupon",
+              "value": "={{ $json.code_promo }}",
+              "type": "string"
+            },
+            {
+              "id": "reg3",
+              "name": "relance_envoyee",
+              "value": "false",
+              "type": "string"
+            },
+            {
+              "id": "reg4",
+              "name": "relance_preparee",
+              "value": "false",
+              "type": "string"
+            },
+            {
+              "id": "reg5",
+              "name": "nombre_visites",
+              "value": "={{ Number($json.nombre_visites || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "reg6",
+              "name": "derniere_visite",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "reg7",
+              "name": "dernier_event_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "reg8",
+              "name": "dernier_message_whatsapp",
+              "value": "Aucun message envoyé",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "56dae4b0-1979-4963-88d4-dcf287bf89c7",
+      "name": "Edit Fields1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5952,
+        2256
+      ],
+      "notesInFlow": true,
+      "notes": "Prépare les champs du client pour Google Sheets. Le numéro reste dans le Sheet, jamais dans le QR."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "prenom": "={{ $json.prenom }}",
+            "email": "={{ $json.email }}",
+            "telephone_whatsapp": "={{ \"'\" + String($json.telephone_whatsapp ?? \"\") }}",
+            "date_inscription": "={{ $json.date_inscription }}",
+            "consentement_whatsapp": "={{ $json.consentement_whatsapp }}",
+            "desinscrit": "={{ $json.desinscrit }}",
+            "nombre_visites": "={{ $json.nombre_visites }}",
+            "derniere_visite": "={{ $json.derniere_visite }}",
+            "dernier_event_id": "={{ $json.dernier_event_id }}",
+            "dernier_message_whatsapp": "={{ $json.dernier_message_whatsapp }}",
+            "coupon": "={{ $json.coupon }}",
+            "relance_envoyee": "={{ $json.relance_envoyee }}",
+            "relance_preparee": "={{ $json.relance_preparee }}"
+          },
+          "matchingColumns": [
+            "client_id"
+          ],
+          "schema": [
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prenom",
+              "displayName": "prenom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "telephone_whatsapp",
+              "displayName": "telephone_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_inscription",
+              "displayName": "date_inscription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_whatsapp",
+              "displayName": "consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit",
+              "displayName": "desinscrit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "nombre_visites",
+              "displayName": "nombre_visites",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "derniere_visite",
+              "displayName": "derniere_visite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_event_id",
+              "displayName": "dernier_event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_message_whatsapp",
+              "displayName": "dernier_message_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon",
+              "displayName": "coupon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_envoyee",
+              "displayName": "relance_envoyee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_preparee",
+              "displayName": "relance_preparee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d98558ff-7bbf-4269-bb29-13f4cc9fcc35",
+      "name": "Append or update row in sheet1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        6160,
+        2256
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Ajoute/met à jour le client par client_id. Le Google Sheet doit avoir une colonne email ainsi que les autres en-têtes utilisés dans le mapping. Données fictives uniquement."
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $('Edit Fields1').item.json }}",
+        "options": {}
+      },
+      "id": "a2763ffa-5e6a-4608-90fe-511770bd00af",
+      "name": "Rétablir données client1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7696,
+        1616
+      ],
+      "notesInFlow": true,
+      "notes": "Restaure les champs du client et son accord WhatsApp après la mise à jour de Google Sheets."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.consentement_whatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "a2ffc530-e204-4e3c-93a9-863e8d550a07"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a7c5f37a-e76a-40ce-8a39-cd1f94d4b49a",
+      "name": "Accord WhatsApp actif ?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        6256,
+        2496
+      ],
+      "notesInFlow": true,
+      "notes": "Autorise uniquement la préparation d'un message si le client a explicitement accepté WhatsApp."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.desinscrit }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4e400b1a-679a-4417-bcd4-fc565467a1ae",
+      "name": "Client non désinscrit ?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        6576,
+        1712
+      ],
+      "notesInFlow": true,
+      "notes": "Vérifie que le client n'a pas demandé l'arrêt des messages WhatsApp."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "wa1",
+              "name": "whatsapp_bienvenue_a",
+              "value": "={{ $json.telephone_whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "wa2",
+              "name": "whatsapp_bienvenue_message",
+              "value": "={{ \"Bonjour \" + $json.prenom + \" ! Bienvenue. Merci de rejoindre notre programme de fidélité. Votre code de bienvenue est \" + $json.code_promo + \".\" }}",
+              "type": "string"
+            },
+            {
+              "id": "wa3",
+              "name": "whatsapp_bienvenue_statut",
+              "value": "SIMULATION — NON ENVOYÉ",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "47c583fe-e756-4c13-8eae-532f17a891da",
+      "name": "Préparer WhatsApp de bienvenue (simulation)1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7024,
+        1616
+      ],
+      "notesInFlow": true,
+      "notes": "SIMULATION UNIQUEMENT : prépare le texte WhatsApp de bienvenue, mais n'envoie aucun message."
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "id": "5e29b092-1009-4ef7-a6d9-1e7c6fc8a96b",
+      "name": "Attendre 1 minute (test de relance)1",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.3,
+      "position": [
+        7248,
+        1616
+      ],
+      "webhookId": "c0091953-2354-400f-8c2f-c5acb0742b00",
+      "notesInFlow": true,
+      "notes": "Attente de démonstration uniquement. Ne représente pas le délai d'inactivité réel de 30 jours."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sim1",
+              "name": "consentement_whatsapp",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "sim2",
+              "name": "desinscrit",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "d3482f33-81f3-46d3-86d4-d510bc85fd80",
+      "name": "Simuler changement de statut1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        7472,
+        1616
+      ],
+      "notesInFlow": true,
+      "notes": "TEST : simule un client qui conserve son accord WhatsApp et ne s'est pas désinscrit. Ces valeurs ne sont pas envoyées au client."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.consentement_whatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4b6670f1-e21b-423a-958c-ae1cdccfc9e6",
+      "name": "Accord WhatsApp toujours valide ?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        8048,
+        1824
+      ],
+      "notesInFlow": true,
+      "notes": "Après l'attente de démonstration, revérifie l'accord WhatsApp."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.desinscrit }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "479af781-8d47-410c-b529-260858d0bd04",
+      "name": "Toujours non désinscrit ?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        8272,
+        1728
+      ],
+      "notesInFlow": true,
+      "notes": "Après l'attente, revérifie que le client ne s'est pas désinscrit."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "code_relance",
+              "value": "={{ 'RELANCE-' + Math.random().toString(36).substring(2, 8).toUpperCase() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c94a7b95-9d1d-495c-966f-4e25a12116b4",
+      "name": "Générer code de relance1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        8496,
+        1632
+      ],
+      "notesInFlow": true,
+      "notes": "Ajoute un nouveau code unique RELANCE-XXXXXX (15 %)."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rwa1",
+              "name": "whatsapp_relance_a",
+              "value": "={{ $json.telephone_whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "rwa2",
+              "name": "whatsapp_relance_message",
+              "value": "={{ \"Bonjour \" + $json.prenom + \" ! Nous serions ravis de vous revoir. Voici votre offre de retour : 15% avec le code \" + $json.code_relance + \".\" }}",
+              "type": "string"
+            },
+            {
+              "id": "rwa3",
+              "name": "whatsapp_relance_statut",
+              "value": "SIMULATION — NON ENVOYÉ",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "bfa1778d-665a-4314-bede-dfe8bb1c5102",
+      "name": "Préparer WhatsApp de relance (simulation)1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        8720,
+        1632
+      ],
+      "notesInFlow": true,
+      "notes": "SIMULATION UNIQUEMENT : prépare un texte de relance, sans envoyer de message. En production, la fréquence et l'accord doivent être contrôlés."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "relance_preparee": "true",
+            "coupon_relance": "={{ $json.code_relance }}"
+          },
+          "matchingColumns": [
+            "client_id"
+          ],
+          "schema": [
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prenom",
+              "displayName": "prenom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "telephone_whatsapp",
+              "displayName": "telephone_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_inscription",
+              "displayName": "date_inscription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_whatsapp",
+              "displayName": "consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit",
+              "displayName": "desinscrit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "nombre_visites",
+              "displayName": "nombre_visites",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "derniere_visite",
+              "displayName": "derniere_visite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_event_id",
+              "displayName": "dernier_event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_message_whatsapp",
+              "displayName": "dernier_message_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon",
+              "displayName": "coupon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_envoyee",
+              "displayName": "relance_envoyee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_preparee",
+              "displayName": "relance_preparee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon_relance",
+              "displayName": "coupon_relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "651e3fb7-64f8-48b6-8820-26f67fb24d5a",
+      "name": "Marquer relance préparée1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        8272,
+        2112
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Met à jour la bonne ligne par client_id. Aucun message WhatsApp n'est envoyé."
+    },
+    {
+      "parameters": {},
+      "id": "ee13fadd-7704-4e34-8685-048b2ec4ae2e",
+      "name": "Stop : désinscrit (après attente)1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        8496,
+        1824
+      ],
+      "notesInFlow": true,
+      "notes": "Fin du workflow : client désinscrit, aucun message préparé."
+    },
+    {
+      "parameters": {},
+      "id": "5ed82cd4-3b08-4580-b091-73ffd2fc31b0",
+      "name": "Stop : consentement retiré (après attente)1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        8272,
+        1920
+      ],
+      "notesInFlow": true,
+      "notes": "Fin du workflow : accord WhatsApp retiré, aucun message préparé."
+    },
+    {
+      "parameters": {},
+      "id": "553c5b79-5998-419c-bc03-2e943286e099",
+      "name": "Stop : désinscrit (avant envoi)1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        6800,
+        1808
+      ],
+      "notesInFlow": true,
+      "notes": "Fin du workflow : client désinscrit, aucun message préparé."
+    },
+    {
+      "parameters": {},
+      "id": "2c117f59-1eac-4fa1-80e0-bda806a59386",
+      "name": "Stop : pas de consentement1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        6560,
+        2608
+      ],
+      "notesInFlow": true,
+      "notes": "Fin du workflow : aucun message WhatsApp préparé car le client n'a pas donné son accord."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "evt1",
+              "name": "client_id",
+              "value": "HBT-A1B2C3D4E5F60708",
+              "type": "string"
+            },
+            {
+              "id": "evt2",
+              "name": "event_id",
+              "value": "VISITE-DEMO-0001",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9d333e27-1c65-4f77-bacf-6a8559b8b14f",
+      "name": "Événement de visite fictif1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        9632,
+        2720
+      ],
+      "notesInFlow": true,
+      "notes": "Événement de test manuel. Le client_id HBT-A1B2C3D4E5F60708 doit correspondre à une ligne de démonstration présente dans Google Sheets. Réutiliser VISITE-DEMO-0001 pour vérifier le non-recomptage du même dernier événement ; changer le suffixe pour une nouvelle visite."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fa92b280-c95e-4f04-a9ca-f121aa2c9ed2",
+              "name": "client_id",
+              "value": "={{ String($json.body?.client_id || $json.client_id || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "8ba695df-8c7d-408f-8dfa-dd47c3a1c3eb",
+              "name": "event_id",
+              "value": "={{ String($json.body?.event_id || $json.event_id || '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "293cf7d4-dcd7-4050-aa13-7f6212d74303",
+      "name": "Normaliser visite depuis le site1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        9488,
+        928
+      ],
+      "notesInFlow": true,
+      "notes": "Unifie les événements venant du test manuel et du Webhook du site."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const clientId = String($json.client_id || \"\");\nconst eventId = String($json.event_id || \"\");\nif (!/^HBT-[A-F0-9]{16}$/.test(clientId)) {\n  throw new Error(\"client_id invalide : seul un identifiant client de démonstration est accepté.\");\n}\nif (!/^VIS(?:ITE)?-[A-Za-z0-9-]{8,80}$/.test(eventId)) {\n  throw new Error(\"event_id invalide : impossible d'identifier cette visite de démonstration.\");\n}\nreturn { json: { client_id: clientId, event_id: eventId } };"
+      },
+      "id": "f6eb21df-ae1f-4274-9fe9-8eaf20a22f69",
+      "name": "Valider événement visite (démo)1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        9728,
+        928
+      ],
+      "notesInFlow": true,
+      "notes": "Bloque les identifiants mal formés avant toute lecture ou écriture du Sheet. Les identifiants de démonstration commencent par HBT- et VIS-."
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "client_id",
+              "lookupValue": "={{ $json.client_id }}"
+            }
+          ]
+        },
+        "options": {
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "49aca345-7042-4969-b2b1-5340752380d5",
+      "name": "Lire le client dans Google Sheets1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        9872,
+        2720
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Recherche la ligne du client par client_id. Le Sheet doit contenir les colonnes client_id, telephone_whatsapp, consentement_whatsapp et nombre_visites."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const event = $(\"Normaliser visite depuis le site1\").first().json;\nconst eventId = String(event.event_id || \"\");\nif (!eventId) {\n  throw new Error(\"event_id manquant : impossible d'identifier cette visite.\");\n}\n\nconst previousEventId = String($json.dernier_event_id || \"\");\nconst alreadyProcessed = previousEventId === eventId;\nconst previousCount = Math.max(0, Number.parseInt(String($json.nombre_visites || \"0\"), 10) || 0);\nconst nextCount = alreadyProcessed ? previousCount : previousCount + 1;\nconst cycleVisits = nextCount === 0 ? 0 : ((nextCount - 1) % 5) + 1;\nconst firstName = String($json.prenom || \"Client\");\nconst phone = String($json.telephone_whatsapp || \"\").replace(/\\s+/g, \"\");\nconst consentValue = String($json.consentement_whatsapp).toLowerCase();\nconst optedIn = consentValue === \"true\" || $json.consentement_whatsapp === true;\nconst unsubscribed = String($json.desinscrit).toLowerCase() === \"true\" || $json.desinscrit === true;\nconst phoneIsValid = phone === \"+32000000000\";\nconst canPrepareMessage = optedIn && !unsubscribed && phoneIsValid;\nconst now = new Date().toISOString();\n\nlet message = \"\";\nif (cycleVisits >= 5) {\n  message = `Bonjour ${firstName} ! Merci pour votre visite. Vous êtes à 5/5 passages : votre avantage fidélité est débloqué. À très bientôt !`;\n} else {\n  message = `Bonjour ${firstName} ! Merci pour votre visite. Vous êtes à ${cycleVisits}/5 passages. Encore ${5 - cycleVisits} avant votre avantage fidélité. À bientôt !`;\n}\n\nreturn {\n  json: {\n    ...$json,\n    nombre_visites: nextCount,\n    derniere_visite: alreadyProcessed ? ($json.derniere_visite || now) : now,\n    dernier_event_id: alreadyProcessed ? previousEventId : eventId,\n    visite_deja_traitee: alreadyProcessed,\n    message_whatsapp: message,\n    whatsapp_to: phone,\n    whatsapp_numero_valide: phoneIsValid,\n    dernier_message_whatsapp: alreadyProcessed\n      ? String($json.dernier_message_whatsapp || \"visite déjà traitée\")\n      : (canPrepareMessage ? \"SIMULATION — message préparé, non envoyé\" : \"aucun message — accord absent ou numéro invalide\")\n  }\n};"
+      },
+      "id": "0a45dad1-fa77-4821-b11f-12e3d25dea96",
+      "name": "Compter la visite et préparer le message1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        10112,
+        2720
+      ],
+      "notesInFlow": true,
+      "notes": "Incrémente le compteur une seule fois pour le même dernier event_id. Ne prépare un WhatsApp de démonstration qu’avec l’accord actif, client non désinscrit et numéro fictif +32000000000. Aucun envoi réel."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.visite_deja_traitee }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "11f977c6-76d2-4c5e-8ae1-8bbbbd1e785f"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9e7fd400-cb38-4000-992f-a2b835fe0519",
+      "name": "Visite déjà traitée ?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        10352,
+        2720
+      ],
+      "notesInFlow": true,
+      "notes": "Empêche de compter deux fois le même event_id."
+    },
+    {
+      "parameters": {},
+      "id": "3ae7b1bf-79d1-4254-8fc0-9cd28fa1cc1c",
+      "name": "Stop : visite déjà comptée1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        10592,
+        2608
+      ],
+      "notesInFlow": true,
+      "notes": "Arrêt : cet identifiant d'événement a déjà été traité."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk",
+          "mode": "list",
+          "cachedResultName": "Restaurant Fidelisation demo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "962147179",
+          "mode": "list",
+          "cachedResultName": "Clients_v2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u4MlICk9y46vuKH8Ru_2RAy4w4UDyHsT6xJnxUi5vWk/edit#gid=962147179"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client_id": "={{ $json.client_id }}",
+            "nombre_visites": "={{ $json.nombre_visites }}",
+            "derniere_visite": "={{ $json.derniere_visite }}",
+            "dernier_event_id": "={{ $json.dernier_event_id }}",
+            "dernier_message_whatsapp": "={{ $json.dernier_message_whatsapp }}"
+          },
+          "matchingColumns": [
+            "client_id"
+          ],
+          "schema": [
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prenom",
+              "displayName": "prenom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "telephone_whatsapp",
+              "displayName": "telephone_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "date_inscription",
+              "displayName": "date_inscription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "consentement_whatsapp",
+              "displayName": "consentement_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "desinscrit",
+              "displayName": "desinscrit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "nombre_visites",
+              "displayName": "nombre_visites",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "derniere_visite",
+              "displayName": "derniere_visite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_event_id",
+              "displayName": "dernier_event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "dernier_message_whatsapp",
+              "displayName": "dernier_message_whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "coupon",
+              "displayName": "coupon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_envoyee",
+              "displayName": "relance_envoyee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "relance_preparee",
+              "displayName": "relance_preparee",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "24215af3-0081-49a2-bd41-77b1ca043178",
+      "name": "Enregistrer le nouveau passage1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        10592,
+        2848
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ybAqY3sw2oN3zdX7",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Met à jour uniquement le compteur et les informations de la dernière visite. Correspondance par client_id."
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $('Compter la visite et préparer le message1').item.json }}",
+        "options": {}
+      },
+      "id": "53ab3a01-6679-4b7a-8407-47a63f639be4",
+      "name": "Restaurer les données de la visite1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        10832,
+        2848
+      ],
+      "notesInFlow": true,
+      "notes": "Restaure le numéro, le consentement et le texte du message après la mise à jour Google Sheets."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.consentement_whatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "c64ac157-c050-4518-9dcb-dc03a3231d94"
+            },
+            {
+              "leftValue": "={{ $json.desinscrit }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "id": "1180fc0e-96d1-415a-b8f9-0451e48f09de"
+            },
+            {
+              "leftValue": "={{ $json.whatsapp_numero_valide }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "id": "a64dcf0e-c738-4abc-9b91-3bf3f14c9e72"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8eb99428-1ea6-4e7a-8049-923fca80d730",
+      "name": "Accord WhatsApp autorisé ?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        11072,
+        2848
+      ],
+      "notesInFlow": true,
+      "notes": "Le serveur ne voit pas ces informations. Vérifie côté workflow le consentement WhatsApp, l’absence de désinscription et le format du numéro avant de préparer le message."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pwa1",
+              "name": "whatsapp_to",
+              "value": "={{ $json.telephone_whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "pwa2",
+              "name": "whatsapp_message",
+              "value": "={{ $json.message_whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "pwa3",
+              "name": "whatsapp_status",
+              "value": "SIMULATION — NON ENVOYÉ",
+              "type": "string"
+            },
+            {
+              "id": "pwa4",
+              "name": "passages_dans_cycle",
+              "value": "={{ (($json.nombre_visites - 1) % 5) + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "36a10c2b-3952-4674-9d99-646ce8a47204",
+      "name": "Préparer WhatsApp après visite (SIMULATION)1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        11312,
+        2720
+      ],
+      "notesInFlow": true,
+      "notes": "Produit le destinataire et le message de remerciement avec le compteur. C'est uniquement une simulation : aucun nœud WhatsApp d'envoi n'est présent."
+    },
+    {
+      "parameters": {},
+      "id": "9dcc9890-7beb-48dc-8d7b-e16d58c5f6dd",
+      "name": "Visite comptée — pas de WhatsApp1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        11312,
+        2960
+      ],
+      "notesInFlow": true,
+      "notes": "La visite reste comptabilisée dans le Sheet, mais aucun message n'est préparé si l'accord WhatsApp manque ou a été retiré."
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "les-habitues-site-events-20270101",
+        "options": {
+          "allowedOrigins": "https://driss1944.github.io"
+        }
+      },
+      "id": "24684339-c4cb-4885-ba4a-93cdc8cd78eb",
+      "name": "Webhook site — inscription et visite (TEST)1",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        9008,
+        1024
+      ],
+      "webhookId": "75fbee98-0c54-4a47-9392-56c4f7df31ab",
+      "notesInFlow": true,
+      "notes": "ENTRÉE DE TEST UNIQUEMENT. Reçoit signup avec prénom, e-mail fictif, téléphone WhatsApp et consentement, ou visit avec client_id/event_id. CORS limité à https://driss1944.github.io. Workflow inactif. Ne pas utiliser avec de vraies coordonnées."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.event_type }}",
+              "rightValue": "visit",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "48028942-5734-48d8-8287-d29725e80967"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "02875f60-2fa4-436b-8d56-fc47befa3836",
+      "name": "Type visite ?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        9248,
+        1024
+      ],
+      "notesInFlow": true,
+      "notes": "Route les événements visit vers la branche de comptabilisation des passages."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.event_type }}",
+              "rightValue": "signup",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "db6e1dc5-5630-4eda-8230-7b30ff3aee39"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9ee5c888-56c8-41ca-9b44-77443c0f5425",
+      "name": "Type inscription ?1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        9488,
+        1184
+      ],
+      "notesInFlow": true,
+      "notes": "Route les événements signup vers l’inscription du client dans Google Sheets."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5bfb24bc-6a5b-4c8c-b8fa-53bee768ad70",
+              "name": "client_id",
+              "value": "={{ String($json.body?.client_id || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "1ae11c55-7e2c-4649-b3b5-c52011cf352c",
+              "name": "prenom",
+              "value": "={{ String($json.body?.prenom || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "953babc5-5c11-4b39-9525-a8b3a00e95aa",
+              "name": "email",
+              "value": "={{ String($json.body?.email || '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "8747e2b3-e5fc-4461-b504-67eca66d15c5",
+              "name": "telephone_whatsapp",
+              "value": "={{ String($json.body?.telephone_whatsapp || '').replace(/\\s+/g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "bdb32834-5dbb-4dc2-b222-e70d61d620c4",
+              "name": "consentement_whatsapp",
+              "value": "={{ $json.body?.consentement_whatsapp === true || String($json.body?.consentement_whatsapp).toLowerCase() === 'true' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "65c4f6cc-be5a-4311-963d-48c228ee4668",
+              "name": "desinscrit",
+              "value": "={{ false }}",
+              "type": "boolean"
+            },
+            {
+              "id": "522de5c1-3976-4eef-9e33-1f37e07ddb1e",
+              "name": "nombre_visites",
+              "value": "={{ 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "9fd91ed9-2b35-4cff-8996-75260e22c68f",
+              "name": "dernier_event_id",
+              "value": "={{ '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "8a0f2a71-a096-475f-b93b-82fb92eeaf14",
+      "name": "Normaliser inscription depuis le site1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        9728,
+        1248
+      ],
+      "notesInFlow": true,
+      "notes": "Convertit les données du formulaire (prénom, e-mail fictif, téléphone WhatsApp et consentement) en champs attendus par la branche inscription existante."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const clientId = String($json.client_id || \"\");\nconst firstName = String($json.prenom || \"\").replace(/[<>]/g, \"\").trim();\nconst email = String($json.email || \"\").trim().toLowerCase();\nconst phone = String($json.telephone_whatsapp || \"\").replace(/\\s+/g, \"\");\nif (!/^HBT-[A-F0-9]{16}$/.test(clientId)) {\n  throw new Error(\"client_id invalide : inscription de démonstration refusée.\");\n}\nif (firstName.length < 2 || firstName.length > 36) {\n  throw new Error(\"Le prénom fictif doit contenir entre 2 et 36 caractères.\");\n}\nif (!/^[^\\s@]+@example\\.com$/.test(email)) {\n  throw new Error(\"Pour cette démo, utilise uniquement un e-mail fictif se terminant par @example.com.\");\n}\nif (phone !== \"+32000000000\") {\n  throw new Error(\"Seul le numéro fictif +32000000000 est accepté dans cette démo. Aucun vrai numéro ne peut être enregistré.\");\n}\nconst consent = $json.consentement_whatsapp === true || String($json.consentement_whatsapp).toLowerCase() === \"true\";\nreturn { json: { ...$json, client_id: clientId, prenom: firstName, email, telephone_whatsapp: phone, consentement_whatsapp: consent, desinscrit: false, nombre_visites: 0 } };"
+      },
+      "id": "d8bb5e4a-5ebd-4abb-bb4f-41a521e52ff3",
+      "name": "Valider inscription fictive1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        9968,
+        1248
+      ],
+      "notesInFlow": true,
+      "notes": "Sécurité de la démo : valide l’identifiant, le prénom, un e-mail @example.com, le numéro fictif +32000000000 et le consentement WhatsApp."
+    },
+    {
+      "parameters": {},
+      "id": "132d1e8b-af6a-427a-9f76-7a8590c8051b",
+      "name": "Stop — type événement inconnu1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        9728,
+        1456
+      ],
+      "notesInFlow": true,
+      "notes": "Aucun traitement si event_type n’est ni signup ni visit."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Démarrage manuel": {
+      "main": [
+        [
+          {
+            "node": "Créer client fictif",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer client fictif": {
+      "main": [
+        [
+          {
+            "node": "Générer code promo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Générer code promo": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Rétablir données client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rétablir données client": {
+      "main": [
+        [
+          {
+            "node": "Accord WhatsApp actif ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accord WhatsApp actif ?": {
+      "main": [
+        [
+          {
+            "node": "Client non désinscrit ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop : pas de consentement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client non désinscrit ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer WhatsApp de bienvenue (simulation)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop : désinscrit (avant envoi)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer WhatsApp de bienvenue (simulation)": {
+      "main": [
+        [
+          {
+            "node": "Attendre 1 minute (test de relance)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre 1 minute (test de relance)": {
+      "main": [
+        [
+          {
+            "node": "Simuler changement de statut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simuler changement de statut": {
+      "main": [
+        [
+          {
+            "node": "Accord WhatsApp toujours valide ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accord WhatsApp toujours valide ?": {
+      "main": [
+        [
+          {
+            "node": "Toujours non désinscrit ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop : consentement retiré (après attente)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Toujours non désinscrit ?": {
+      "main": [
+        [
+          {
+            "node": "Générer code de relance",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop : désinscrit (après attente)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Générer code de relance": {
+      "main": [
+        [
+          {
+            "node": "Préparer WhatsApp de relance (simulation)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer WhatsApp de relance (simulation)": {
+      "main": [
+        [
+          {
+            "node": "Marquer relance préparée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Événement de visite fictif": {
+      "main": [
+        [
+          {
+            "node": "Normaliser visite depuis le site",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normaliser visite depuis le site": {
+      "main": [
+        [
+          {
+            "node": "Valider événement visite (démo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valider événement visite (démo)": {
+      "main": [
+        [
+          {
+            "node": "Lire le client dans Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire le client dans Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Compter la visite et préparer le message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compter la visite et préparer le message": {
+      "main": [
+        [
+          {
+            "node": "Visite déjà traitée ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Visite déjà traitée ?": {
+      "main": [
+        [
+          {
+            "node": "Stop : visite déjà comptée",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enregistrer le nouveau passage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer le nouveau passage": {
+      "main": [
+        [
+          {
+            "node": "Restaurer les données de la visite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restaurer les données de la visite": {
+      "main": [
+        [
+          {
+            "node": "Accord WhatsApp autorisé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accord WhatsApp autorisé ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer WhatsApp après visite (SIMULATION)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Visite comptée — pas de WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook site — inscription et visite (TEST)": {
+      "main": [
+        [
+          {
+            "node": "Type visite ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Type visite ?": {
+      "main": [
+        [
+          {
+            "node": "Normaliser visite depuis le site",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Type inscription ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Type inscription ?": {
+      "main": [
+        [
+          {
+            "node": "Normaliser inscription depuis le site",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop — type événement inconnu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normaliser inscription depuis le site": {
+      "main": [
+        [
+          {
+            "node": "Valider inscription fictive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valider inscription fictive": {
+      "main": [
+        [
+          {
+            "node": "Générer code promo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer client fictif1": {
+      "main": [
+        [
+          {
+            "node": "Générer code promo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Générer code promo1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Rétablir données client1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rétablir données client1": {
+      "main": [
+        [
+          {
+            "node": "Accord WhatsApp actif ?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accord WhatsApp actif ?1": {
+      "main": [
+        [
+          {
+            "node": "Client non désinscrit ?1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop : pas de consentement1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client non désinscrit ?1": {
+      "main": [
+        [
+          {
+            "node": "Préparer WhatsApp de bienvenue (simulation)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop : désinscrit (avant envoi)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer WhatsApp de bienvenue (simulation)1": {
+      "main": [
+        [
+          {
+            "node": "Attendre 1 minute (test de relance)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre 1 minute (test de relance)1": {
+      "main": [
+        [
+          {
+            "node": "Simuler changement de statut1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simuler changement de statut1": {
+      "main": [
+        [
+          {
+            "node": "Accord WhatsApp toujours valide ?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accord WhatsApp toujours valide ?1": {
+      "main": [
+        [
+          {
+            "node": "Toujours non désinscrit ?1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop : consentement retiré (après attente)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Toujours non désinscrit ?1": {
+      "main": [
+        [
+          {
+            "node": "Générer code de relance1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop : désinscrit (après attente)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Générer code de relance1": {
+      "main": [
+        [
+          {
+            "node": "Préparer WhatsApp de relance (simulation)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer WhatsApp de relance (simulation)1": {
+      "main": [
+        [
+          {
+            "node": "Marquer relance préparée1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Événement de visite fictif1": {
+      "main": [
+        [
+          {
+            "node": "Normaliser visite depuis le site1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normaliser visite depuis le site1": {
+      "main": [
+        [
+          {
+            "node": "Valider événement visite (démo)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valider événement visite (démo)1": {
+      "main": [
+        [
+          {
+            "node": "Lire le client dans Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire le client dans Google Sheets1": {
+      "main": [
+        [
+          {
+            "node": "Compter la visite et préparer le message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compter la visite et préparer le message1": {
+      "main": [
+        [
+          {
+            "node": "Visite déjà traitée ?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Visite déjà traitée ?1": {
+      "main": [
+        [
+          {
+            "node": "Stop : visite déjà comptée1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enregistrer le nouveau passage1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer le nouveau passage1": {
+      "main": [
+        [
+          {
+            "node": "Restaurer les données de la visite1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restaurer les données de la visite1": {
+      "main": [
+        [
+          {
+            "node": "Accord WhatsApp autorisé ?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accord WhatsApp autorisé ?1": {
+      "main": [
+        [
+          {
+            "node": "Préparer WhatsApp après visite (SIMULATION)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Visite comptée — pas de WhatsApp1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook site — inscription et visite (TEST)1": {
+      "main": [
+        [
+          {
+            "node": "Type visite ?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Type visite ?1": {
+      "main": [
+        [
+          {
+            "node": "Normaliser visite depuis le site1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Type inscription ?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Type inscription ?1": {
+      "main": [
+        [
+          {
+            "node": "Normaliser inscription depuis le site1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop — type événement inconnu1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normaliser inscription depuis le site1": {
+      "main": [
+        [
+          {
+            "node": "Valider inscription fictive1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valider inscription fictive1": {
+      "main": [
+        [
+          {
+            "node": "Générer code promo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d558c81b-4713-4705-a3de-ef3df4a7eb88",
+  "meta": {
+    "instanceId": "e5e94a9c7220350adce38fef6ed4963f569d4cec39dd48156a110d3dca3992b4"
+  },
+  "nodeGroups": [
+    {
+      "id": "6670cdae-9ed4-4639-9adc-ac4b7afd284a",
+      "name": "Relancer si inscrit",
+      "nodeIds": [
+        "b22cf64b-8a68-4891-9810-2704d7f2e956",
+        "b11513f7-c0a7-4690-933c-87fedf3ac788",
+        "2a5d9989-1b31-495c-a7ea-bc2622f6d51e",
+        "9066f3a5-64c7-46aa-9203-e21f671c2c89",
+        "4863dbe8-df95-4aee-a5a5-c3f32575dce4",
+        "c381e1d6-2c67-4494-9484-0f126822874d",
+        "c8571f1f-54dc-451a-8190-05db7e580eb3"
+      ],
+      "description": "Démonstration de relance : revérifie le consentement WhatsApp et prépare un message simulé, sans envoi."
+    },
+    {
+      "id": "86488b75-9131-4110-b924-703112227665",
+      "name": "Relancer si inscrit 1",
+      "nodeIds": [
+        "4b6670f1-e21b-423a-958c-ae1cdccfc9e6",
+        "5ed82cd4-3b08-4580-b091-73ffd2fc31b0",
+        "479af781-8d47-410c-b529-260858d0bd04",
+        "c94a7b95-9d1d-495c-966f-4e25a12116b4",
+        "bfa1778d-665a-4314-bede-dfe8bb1c5102",
+        "651e3fb7-64f8-48b6-8820-26f67fb24d5a",
+        "ee13fadd-7704-4e34-8685-048b2ec4ae2e"
+      ],
+      "description": "Démonstration de relance : revérifie le consentement WhatsApp et prépare un message simulé, sans envoi."
+    }
+  ],
+  "id": "H5i1jlTIOiCKphK0",
+  "tags": []
+}
