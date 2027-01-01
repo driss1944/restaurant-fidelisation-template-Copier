@@ -8,6 +8,9 @@
   const SESSION_DURATION = 4 * 60 * 60 * 1000;
   const REWARD_THRESHOLD = 5;
   const DUPLICATE_COOLDOWN = 5 * 1000;
+  // TEST ONLY: this endpoint is active only while the n8n editor listens for a test event.
+  // Never put real customer contact details or credentials in this public static-site demo.
+  const N8N_TEST_WEBHOOK_URL = "https://restaurantfidelisation.app.n8n.cloud/webhook-test/les-habitues-site-events-20270101";
 
   function readStore(key, fallback) {
     try {
@@ -39,6 +42,34 @@
 
   function safeText(value, maxLength = 42) {
     return String(value ?? "").replace(/[<>]/g, "").trim().slice(0, maxLength);
+  }
+
+  async function sendN8nTestEvent(payload) {
+    try {
+      const response = await fetch(N8N_TEST_WEBHOOK_URL, {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) return { ok: false };
+      return { ok: true };
+    } catch {
+      return { ok: false };
+    }
+  }
+
+  function createVisitEventId() {
+    if (window.crypto?.randomUUID) return "VIS-" + window.crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    if (window.crypto?.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return "VIS-" + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
   }
 
   // Landing page: preview the restaurant name locally.
@@ -126,6 +157,22 @@
       if (!saved) {
         document.querySelector("#copy-message").textContent = "Le QR est créé, mais le navigateur ne permet pas de conserver l'historique local. Tu peux quand même scanner ce code.";
         document.querySelector("#copy-message").hidden = false;
+      } else {
+        const syncFeedback = document.querySelector("#copy-message");
+        syncFeedback.textContent = "QR créé. Transmission de l'inscription à n8n en mode test…";
+        syncFeedback.hidden = false;
+        sendN8nTestEvent({
+          event_type: "signup",
+          client_id: client.id,
+          prenom: client.name,
+          telephone_whatsapp: client.phone,
+          consentement_whatsapp: client.whatsappConsent
+        }).then(result => {
+          syncFeedback.textContent = result.ok
+            ? "Demande d'inscription transmise à n8n (mode test). Vérifie l'exécution dans l'éditeur."
+            : "QR créé localement, mais n8n n'est pas en écoute. Dans n8n, ouvre le Webhook et clique sur « Listen for test event », puis refais une inscription fictive.";
+          syncFeedback.hidden = false;
+        });
       }
     });
 
@@ -419,16 +466,30 @@
       }
 
       const client = { ...pendingClient };
+      const visitEventId = createVisitEventId();
       visits.push({
         id: client.id,
         name: client.name,
         at: now.toISOString(),
-        staff: staffSession.name
+        staff: staffSession.name,
+        eventId: visitEventId
       });
       if (!writeStore(VISIT_STORE, visits.slice(-200))) {
         showMessage("Le navigateur n'a pas pu enregistrer cette visite dans son stockage local.", true);
         return;
       }
+
+      sendN8nTestEvent({
+        event_type: "visit",
+        client_id: client.id,
+        event_id: visitEventId
+      }).then(result => {
+        showMessage(result.ok
+          ? "Visite enregistrée localement. Événement transmis à n8n en mode test."
+          : "Visite enregistrée localement, mais n8n n'est pas en écoute. Ouvre le Webhook dans n8n et clique sur « Listen for test event » pour synchroniser une prochaine visite fictive.",
+          !result.ok
+        );
+      });
 
       const state = getLoyaltyState(client.id);
       lastConfirmedClientId = client.id;
