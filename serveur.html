@@ -59,7 +59,7 @@
           <button class="plain-action" id="staff-logout" type="button">Terminer le service</button>
         </div>
 
-        <div class="staff-workspace-grid">
+        <div class="staff-workspace-grid" id="staff-workflow-grid">
           <section class="staff-scan-panel">
             <div class="scanner-heading">
               <div><span class="app-kicker">LECTURE DU QR PERSONNEL</span><h3>Présenter le code devant la caméra.</h3></div>
@@ -70,7 +70,7 @@
               <div class="camera-placeholder" id="camera-placeholder"><b>⌗</b><span>La caméra démarrera après ton clic.</span></div>
             </div>
             <div class="camera-actions">
-              <button class="button button-red" id="start-camera" type="button">Démarrer la caméra</button>
+              <button class="button button-red" id="start-camera" type="button">Scanner un nouveau client</button>
               <button class="button button-outline-dark" id="stop-camera" type="button" disabled>Arrêter</button>
             </div>
             <p class="camera-help" id="camera-status" role="status" aria-live="polite">Le navigateur demandera l'autorisation d'utiliser la caméra. Sur téléphone, utilise le site en HTTPS.</p>
@@ -100,7 +100,7 @@
                 <p id="pending-reward-note">Encore 5 visites avant l'avantage de démonstration.</p>
               </div>
               <p class="pending-explain">Vérifie le prénom avec la personne qui présente le code, puis confirme la visite.</p>
-              <button class="button button-ink button-full" id="confirm-visit" type="button">Confirmer la visite <span>✓</span></button>
+              <button class="button button-ink button-full" id="confirm-visit" type="button">Valider la visite <span>✓</span></button>
               <button class="plain-action" id="cancel-pending" type="button">Annuler ce scan</button>
             </div>
             <div class="scan-confirmed" id="scan-confirmed" hidden role="status" aria-live="polite">
@@ -114,7 +114,7 @@
                 <button class="button button-ink button-full" id="redeem-reward" type="button">Marquer l'avantage comme utilisé</button>
                 <small id="reward-redemption-message"></small>
               </div>
-              <button class="button button-red button-full" id="scan-next" type="button">Scanner un autre client</button>
+              <button class="button button-red button-full" id="scan-next" type="button">Scanner un nouveau client</button>
             </div>
           </aside>
         </div>
