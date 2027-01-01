@@ -1,59 +1,62 @@
-# Les Habitués — modèle de fidélité pour restaurants
+# Les Habitués — fidélisation pour restaurants
 
-Un prototype de présentation pour un programme de fidélité pensé pour les cafés, bistrots et restaurants indépendants.
+Site de présentation d'un modèle de carte de fidélité digitale destiné aux cafés, bistrots et restaurants indépendants.
 
-## Direction artistique
+## Direction visuelle
 
-La version actuelle reprend les codes d'une carte de maison et d'un imprimé de bistrot : papier chaud, encre sombre, rouge tomate, jaune beurre, typographie éditoriale et détails inspirés des tickets et cartes imprimées. L'objectif est d'éviter l'apparence d'un tableau de bord générique.
+- Photographie d'ambiance café en hero (crédit visible sur la page : Ánh Đặng / Pexels).
+- Palette papier, encre, rouge tomate et jaune beurre.
+- Titres éditoriaux, illustrations dessinées à la main en SVG.
+- Exemple concret de carte : Chez Marcel — Bistrot de quartier, 1 café offert dès 5 passages.
+- Personnalisation locale du nom du restaurant dans l'aperçu de carte.
 
 ## Pages
 
-- `index.html` : présentation du parcours.
-- `inscription.html` : formulaire de démonstration côté client.
+- `index.html` : présentation B2B du service et aperçu personnalisable.
+- `inscription.html` : exemple de formulaire côté client.
 - `serveur.html` : aperçu de l'espace équipe.
-- `styles.css` : identité visuelle et responsive.
-- `app.js` : confirmation locale du formulaire.
+- `styles.css` : identité visuelle et mise en page responsive.
+- `app.js` : interactions de démonstration locales.
 
-## Ce qui fonctionne dans cette version
+## Transparence sur les exemples
 
-- Navigation entre les pages.
-- Mise en page adaptée aux mobiles et ordinateurs.
-- Formulaire de démonstration qui affiche une confirmation locale.
-- Aperçu visuel du parcours client et de l'espace équipe.
+- Chez Marcel et Thomas sont fictifs.
+- Le texte affiché dans la zone d'exemple n'est pas un vrai témoignage client.
+- Aucun pourcentage ou résultat commercial n'est revendiqué.
+- La photographie de café est une photo d'ambiance de Ánh Đặng, via Pexels.
 
-## Ce qui n'est PAS encore fonctionnel
+## État fonctionnel
 
-- Aucun formulaire n'envoie de données.
-- Aucune donnée client n'est enregistrée.
-- Aucun véritable QR code personnel n'est généré ou vérifié.
-- La caméra du téléphone n'est pas activée.
-- L'espace équipe n'a pas d'authentification ni de session.
-- Google Sheets et n8n ne sont pas connectés à ces pages.
+- Navigation entre pages : présente.
+- Formulaire de personnalisation du nom : fonctionne localement dans le navigateur seulement.
+- Formulaire client : confirmation locale uniquement, aucune transmission ni sauvegarde.
+- QR personnel : pas encore généré ni vérifié.
+- Caméra du serveur : pas encore activée.
+- Authentification équipe et session persistante : pas encore implémentées.
+- Google Sheets et n8n : pas encore connectés à ces pages.
 - Aucun e-mail n'est envoyé.
 
-Cette version est uniquement une maquette. Ne pas l'utiliser dans un restaurant avec de vraies coordonnées ou de vrais clients.
+Ne pas utiliser ce site pour collecter de vraies données ou enregistrer de vraies visites tant qu'un backend et les contrôles de sécurité nécessaires ne sont pas configurés.
 
-## Étapes techniques avant toute mise en service
+## Étapes avant mise en service
 
-1. Choisir et configurer un backend pour les inscriptions, les QR codes et la validation des visites.
-2. Générer des identifiants aléatoires opaques pour les QR codes, sans y placer d'adresse e-mail ni de donnée personnelle.
-3. Mettre en place une authentification équipe avec sessions sécurisées, expiration et déconnexion.
-4. Faire vérifier chaque visite côté serveur et demander une confirmation de l'équipe.
-5. Stocker les secrets, clés API et webhooks uniquement côté serveur.
-6. Connecter le backend à une base de données propre à chaque restaurant, puis à n8n.
-7. Prévoir l'enregistrement du consentement marketing et son retrait.
-8. Tester les droits d'accès, les doublons, les abus et la sécurité avant tout lancement.
+1. Ajouter un backend pour l'inscription, les identifiants QR et la validation des visites.
+2. Mettre en place une authentification équipe et une session sécurisée.
+3. Vérifier les visites côté serveur, limiter les doublons et journaliser les validations.
+4. Relier le backend à une base de données séparée par restaurant.
+5. Connecter n8n via des secrets conservés uniquement côté serveur.
+6. Gérer les consentements et leur retrait.
+7. Tester les droits d'accès et la protection des données avant toute utilisation réelle.
 
-## Confidentialité et sécurité
+## Sécurité
 
-- Le dépôt étant public, ne jamais y ajouter de données réelles de clients.
-- Ne jamais exposer de mot de passe, jeton, clé API, URL de webhook secrète ou identifiant de service dans le code du navigateur.
-- GitHub Pages héberge des fichiers statiques ; il ne fournit pas à lui seul l'authentification ni le backend nécessaires.
-- La page équipe actuelle est publique et non protégée : elle ne doit pas être utilisée comme outil opérationnel.
-- Les fonctionnalités de traitement de données doivent être revues et validées par un adulte responsable avant une utilisation réelle.
+- Le dépôt est public : ne jamais y mettre des données clients réelles.
+- Ne jamais exposer de mots de passe, jetons API, webhooks secrets ou identifiants de service dans le code du navigateur.
+- GitHub Pages héberge les fichiers statiques mais ne fournit ni authentification ni backend.
+- La page serveur reste une maquette publique, non sécurisée.
 
-## Personnalisation
+## Personnalisation commerciale
 
-Le nom, le logo, les couleurs, les textes et les récompenses pourront être placés dans une configuration propre à chaque établissement. Chaque restaurant devra disposer d'un espace de données et de comptes séparés.
+Le nom du restaurant, le logo, les couleurs, les textes, les récompenses et les paramètres de fidélité devront être regroupés dans une configuration propre à chaque établissement. Chaque restaurant devra disposer de données et de comptes séparés.
 
 Prototype éducatif — données fictives uniquement.
