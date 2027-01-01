@@ -1,29 +1,410 @@
-// Personnalisation locale de la carte : aucune saisie n'est envoyée ni stockée.
-const signupForm = document.querySelector("#signup-form");
-const formMessage = document.querySelector("#form-message");
+(() => {
+  "use strict";
 
-if (signupForm && formMessage) {
-  signupForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const firstName = document.querySelector("#first-name")?.value.trim();
-    if (!firstName) return;
-    formMessage.hidden = false;
-    formMessage.textContent =
-      `Merci ${firstName} ! Cette page est encore une démonstration : aucune information n'a été transmise ou enregistrée.`;
-    signupForm.reset();
-  });
-}
+  const CLIENT_STORE = "les-habitues-demo-clients-v1";
+  const VISIT_STORE = "les-habitues-demo-visits-v1";
+  const SESSION_STORE = "les-habitues-demo-session-v1";
+  const SESSION_DURATION = 4 * 60 * 60 * 1000;
 
-const restaurantCustomizer = document.querySelector("#restaurant-customizer");
-const restaurantNameInput = document.querySelector("#restaurant-name");
-const sampleRestaurantName = document.querySelector("#sample-restaurant-name");
+  function readStore(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value ? JSON.parse(value) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
 
-if (restaurantCustomizer && restaurantNameInput && sampleRestaurantName) {
-  restaurantCustomizer.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const enteredName = restaurantNameInput.value.trim();
-    sampleRestaurantName.textContent = enteredName || "Votre restaurant";
-    sampleRestaurantName.classList.remove("name-updated");
-    requestAnimationFrame(() => sampleRestaurantName.classList.add("name-updated"));
-  });
-}
+  function writeStore(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function createDemoId() {
+    const bytes = new Uint8Array(8);
+    if (window.crypto?.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return "HBT-" + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+  }
+
+  function safeText(value, maxLength = 42) {
+    return String(value ?? "").replace(/[<>]/g, "").trim().slice(0, maxLength);
+  }
+
+  // Landing page: preview the restaurant name locally.
+  const restaurantCustomizer = document.querySelector("#restaurant-customizer");
+  const restaurantNameInput = document.querySelector("#restaurant-name");
+  const sampleRestaurantName = document.querySelector("#sample-restaurant-name");
+
+  if (restaurantCustomizer && restaurantNameInput && sampleRestaurantName) {
+    restaurantCustomizer.addEventListener("submit", event => {
+      event.preventDefault();
+      const enteredName = safeText(restaurantNameInput.value, 42);
+      sampleRestaurantName.textContent = enteredName || "Votre restaurant";
+      sampleRestaurantName.classList.remove("name-updated");
+      requestAnimationFrame(() => sampleRestaurantName.classList.add("name-updated"));
+    });
+  }
+
+  // Customer demo: create a local profile and its QR payload.
+  const signupForm = document.querySelector("#signup-form");
+  if (signupForm) {
+    const formMessage = document.querySelector("#form-message");
+    const generatedCard = document.querySelector("#generated-card");
+    const signupPanel = document.querySelector("#signup-panel");
+    const qrContainer = document.querySelector("#generated-qr");
+    let latestPayload = "";
+
+    signupForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const firstName = safeText(document.querySelector("#first-name")?.value, 36);
+      const email = safeText(document.querySelector("#email")?.value, 80).toLowerCase();
+      const consent = Boolean(document.querySelector("#marketing-consent")?.checked);
+
+      formMessage.hidden = true;
+      if (firstName.length < 2) {
+        formMessage.textContent = "Entre un prénom fictif d'au moins deux lettres.";
+        formMessage.hidden = false;
+        return;
+      }
+      if (!/^[^\s@]+@example\.com$/.test(email)) {
+        formMessage.textContent = "Pour cette démonstration, utilise uniquement une adresse fictive qui se termine par @example.com.";
+        formMessage.hidden = false;
+        return;
+      }
+      if (typeof window.QRCode !== "function") {
+        formMessage.textContent = "Le générateur QR n'a pas pu être chargé. Vérifie ta connexion Internet et actualise la page.";
+        formMessage.hidden = false;
+        return;
+      }
+
+      const client = {
+        id: createDemoId(),
+        name: firstName,
+        consent,
+        createdAt: new Date().toISOString()
+      };
+      const clients = readStore(CLIENT_STORE, []);
+      clients.push(client);
+      const saved = writeStore(CLIENT_STORE, clients.slice(-50));
+
+      // The QR contains only a demo identifier and a fictional first name.
+      latestPayload = JSON.stringify({
+        app: "les-habitues-demo",
+        version: 1,
+        id: client.id,
+        name: client.name
+      });
+
+      qrContainer.replaceChildren();
+      new window.QRCode(qrContainer, {
+        text: latestPayload,
+        width: 220,
+        height: 220,
+        colorDark: "#25231f",
+        colorLight: "#fffaf0",
+        correctLevel: window.QRCode.CorrectLevel.M
+      });
+
+      document.querySelector("#generated-name").textContent = firstName;
+      document.querySelector("#generated-id").textContent = "IDENTIFIANT " + client.id;
+      generatedCard.hidden = false;
+      signupPanel.hidden = true;
+      document.querySelector("#copy-message").hidden = true;
+
+      if (!saved) {
+        document.querySelector("#copy-message").textContent = "Le QR est créé, mais le navigateur ne permet pas de conserver l'historique local. Tu peux quand même scanner ce code.";
+        document.querySelector("#copy-message").hidden = false;
+      }
+    });
+
+    document.querySelector("#copy-qr-payload")?.addEventListener("click", async () => {
+      const feedback = document.querySelector("#copy-message");
+      try {
+        await navigator.clipboard.writeText(latestPayload);
+        feedback.textContent = "Code copié. Tu peux le coller dans l'espace équipe pour tester sans deuxième téléphone.";
+      } catch {
+        feedback.textContent = "La copie automatique n'est pas disponible dans ce navigateur. Tu peux utiliser le QR affiché avec un autre téléphone.";
+      }
+      feedback.hidden = false;
+    });
+
+    document.querySelector("#print-card")?.addEventListener("click", () => window.print());
+
+    document.querySelector("#new-demo-client")?.addEventListener("click", () => {
+      generatedCard.hidden = true;
+      signupPanel.hidden = false;
+      signupForm.reset();
+      document.querySelector("#first-name")?.focus();
+    });
+  }
+
+  // Staff demo: a local, non-secure session that lasts up to four hours.
+  const staffLogin = document.querySelector("#staff-login");
+  if (staffLogin) {
+    const workspace = document.querySelector("#staff-workspace");
+    const loginForm = document.querySelector("#staff-login-form");
+    const sessionLabel = document.querySelector("#session-label");
+    const cameraStatus = document.querySelector("#camera-status");
+    const video = document.querySelector("#staff-video");
+    const startCameraButton = document.querySelector("#start-camera");
+    const stopCameraButton = document.querySelector("#stop-camera");
+    const pendingPanel = document.querySelector("#scan-pending");
+    const emptyPanel = document.querySelector("#scan-empty");
+    const confirmedPanel = document.querySelector("#scan-confirmed");
+    const visitsList = document.querySelector("#visit-list");
+    let staffSession = null;
+    let pendingClient = null;
+    let codeReader = null;
+    let cameraControls = null;
+
+    function getVisits() {
+      const visits = readStore(VISIT_STORE, []);
+      return Array.isArray(visits) ? visits : [];
+    }
+
+    function updateHistory() {
+      const visits = getVisits().sort((a, b) => new Date(b.at) - new Date(a.at));
+      const count = visits.length;
+      document.querySelector("#visit-count").textContent = count + (count > 1 ? " visites" : " visite");
+      visitsList.replaceChildren();
+
+      if (!visits.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-history";
+        empty.textContent = "Aucune visite enregistrée pour le moment.";
+        visitsList.append(empty);
+        return;
+      }
+
+      visits.slice(0, 6).forEach(visit => {
+        const row = document.createElement("div");
+        row.className = "visit-row";
+        const name = document.createElement("strong");
+        name.textContent = visit.name;
+        const id = document.createElement("span");
+        id.textContent = visit.id;
+        const date = document.createElement("time");
+        date.dateTime = visit.at;
+        date.textContent = new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short" }).format(new Date(visit.at));
+        row.append(name, id, date);
+        visitsList.append(row);
+      });
+    }
+
+    function showWorkspace(session) {
+      staffSession = session;
+      staffLogin.hidden = true;
+      workspace.hidden = false;
+      sessionLabel.innerHTML = '<span class="session-dot"></span> Service démo · ' + safeText(session.name, 36);
+      document.querySelector("#staff-welcome").textContent = "Session de démonstration ouverte pour " + safeText(session.name, 36) + ".";
+      updateHistory();
+    }
+
+    function restoreSession() {
+      const session = readStore(SESSION_STORE, null);
+      if (session && typeof session.expiresAt === "number" && session.expiresAt > Date.now()) {
+        showWorkspace(session);
+      } else if (session) {
+        localStorage.removeItem(SESSION_STORE);
+      }
+    }
+
+    loginForm?.addEventListener("submit", event => {
+      event.preventDefault();
+      const name = safeText(document.querySelector("#staff-name")?.value, 36);
+      if (name.length < 2) return;
+      const session = { name, expiresAt: Date.now() + SESSION_DURATION };
+      if (!writeStore(SESSION_STORE, session)) {
+        cameraStatus.textContent = "Le stockage local est indisponible dans ce navigateur. La session de démonstration ne peut pas être gardée.";
+        return;
+      }
+      showWorkspace(session);
+    });
+
+    function stopCamera() {
+      try {
+        cameraControls?.stop();
+      } catch {
+        // Camera may already be stopped.
+      }
+      cameraControls = null;
+      if (video) {
+        try { video.pause(); } catch {}
+        video.srcObject = null;
+      }
+      startCameraButton.disabled = false;
+      stopCameraButton.disabled = true;
+      document.querySelector("#camera-placeholder").hidden = false;
+    }
+
+    function showMessage(message, isError = false) {
+      cameraStatus.textContent = message;
+      cameraStatus.classList.toggle("is-error", isError);
+    }
+
+    function handleQrPayload(rawValue) {
+      let data;
+      try {
+        data = JSON.parse(rawValue);
+      } catch {
+        showMessage("Ce QR ne correspond pas à une carte Les Habitués de démonstration.", true);
+        return;
+      }
+
+      if (
+        data?.app !== "les-habitues-demo" ||
+        data?.version !== 1 ||
+        typeof data.id !== "string" ||
+        !/^HBT-[A-F0-9]{16}$/.test(data.id) ||
+        typeof data.name !== "string"
+      ) {
+        showMessage("QR non reconnu. Utilise un code généré depuis la page client de cette démo.", true);
+        return;
+      }
+
+      pendingClient = { id: data.id, name: safeText(data.name, 36) };
+      if (pendingClient.name.length < 2) {
+        pendingClient = null;
+        showMessage("Le nom contenu dans ce QR n'est pas valide.", true);
+        return;
+      }
+
+      stopCamera();
+      document.querySelector("#pending-name").textContent = pendingClient.name;
+      document.querySelector("#pending-id").textContent = pendingClient.id;
+      document.querySelector("#pending-avatar").textContent = pendingClient.name.charAt(0).toUpperCase();
+      emptyPanel.hidden = true;
+      confirmedPanel.hidden = true;
+      pendingPanel.hidden = false;
+      showMessage("QR démo reconnu. Vérifie le prénom avant de confirmer.");
+    }
+
+    async function startCamera() {
+      if (!staffSession || staffSession.expiresAt <= Date.now()) {
+        showMessage("La session de démonstration a expiré. Recharge la page pour recommencer.", true);
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia) {
+        showMessage("La caméra n'est pas disponible ici. Vérifie que tu utilises le site HTTPS, ou utilise le test par copier-coller.", true);
+        return;
+      }
+      if (!window.ZXingBrowser?.BrowserQRCodeReader) {
+        showMessage("Le lecteur QR n'a pas pu être chargé. Vérifie ta connexion Internet ou utilise le test par copier-coller.", true);
+        return;
+      }
+
+      startCameraButton.disabled = true;
+      stopCameraButton.disabled = false;
+      document.querySelector("#camera-placeholder").hidden = true;
+      showMessage("Demande d'accès à la caméra…");
+
+      try {
+        codeReader = new window.ZXingBrowser.BrowserQRCodeReader();
+        const devices = await window.ZXingBrowser.BrowserCodeReader.listVideoInputDevices();
+        const preferred = devices.find(device => /back|rear|environment|arrière|postérieure/i.test(device.label));
+        const selectedDevice = preferred?.deviceId || devices[0]?.deviceId;
+        cameraControls = await codeReader.decodeFromVideoDevice(selectedDevice, video, (result) => {
+          if (result) handleQrPayload(result.getText());
+        });
+        showMessage("Caméra active. Place le QR code bien en face de l'objectif.");
+      } catch (error) {
+        stopCamera();
+        const reason = error?.name === "NotAllowedError"
+          ? "Autorisation caméra refusée. Autorise la caméra dans le navigateur puis réessaie."
+          : "Impossible de démarrer la caméra sur cet appareil. Essaie le test par copier-coller.";
+        showMessage(reason, true);
+      }
+    }
+
+    startCameraButton?.addEventListener("click", startCamera);
+    stopCameraButton?.addEventListener("click", () => {
+      stopCamera();
+      showMessage("Caméra arrêtée.");
+    });
+
+    document.querySelector("#manual-scan-button")?.addEventListener("click", () => {
+      const raw = document.querySelector("#manual-qr-payload")?.value.trim();
+      if (!raw) {
+        showMessage("Colle d'abord le code de démonstration.", true);
+        return;
+      }
+      handleQrPayload(raw);
+    });
+
+    document.querySelector("#confirm-visit")?.addEventListener("click", () => {
+      if (!pendingClient || !staffSession) return;
+      const visits = getVisits();
+      const now = new Date();
+      const recentDuplicate = visits.find(visit =>
+        visit.id === pendingClient.id && (now.getTime() - new Date(visit.at).getTime()) < 60 * 1000
+      );
+      if (recentDuplicate) {
+        showMessage("Une visite pour ce QR vient déjà d'être enregistrée sur cet appareil. Réessaie dans une minute.", true);
+        return;
+      }
+
+      visits.push({
+        id: pendingClient.id,
+        name: pendingClient.name,
+        at: now.toISOString(),
+        staff: staffSession.name
+      });
+      if (!writeStore(VISIT_STORE, visits.slice(-100))) {
+        showMessage("Le navigateur n'a pas pu enregistrer cette visite dans son stockage local.", true);
+        return;
+      }
+
+      document.querySelector("#confirmed-copy").textContent =
+        "La visite de " + pendingClient.name + " a été ajoutée à l'historique de démonstration sur cet appareil.";
+      pendingClient = null;
+      pendingPanel.hidden = true;
+      confirmedPanel.hidden = false;
+      showMessage("Visite de démonstration enregistrée.");
+      updateHistory();
+    });
+
+    document.querySelector("#cancel-pending")?.addEventListener("click", () => {
+      pendingClient = null;
+      pendingPanel.hidden = true;
+      emptyPanel.hidden = false;
+      showMessage("Scan annulé. Aucun passage n'a été ajouté.");
+    });
+
+    document.querySelector("#scan-next")?.addEventListener("click", () => {
+      confirmedPanel.hidden = true;
+      emptyPanel.hidden = false;
+      showMessage("Prêt pour le prochain QR code.");
+      startCamera();
+    });
+
+    document.querySelector("#staff-logout")?.addEventListener("click", () => {
+      stopCamera();
+      localStorage.removeItem(SESSION_STORE);
+      staffSession = null;
+      pendingClient = null;
+      workspace.hidden = true;
+      staffLogin.hidden = false;
+      sessionLabel.innerHTML = '<span class="session-dot"></span> Pas encore de session';
+      showMessage("Service de démonstration terminé.");
+      loginForm.reset();
+    });
+
+    document.querySelector("#clear-visits")?.addEventListener("click", () => {
+      if (!window.confirm("Effacer l'historique local de cette démonstration ?")) return;
+      localStorage.removeItem(VISIT_STORE);
+      updateHistory();
+      showMessage("Historique local effacé.");
+    });
+
+    window.addEventListener("pagehide", stopCamera);
+    restoreSession();
+  }
+})();
