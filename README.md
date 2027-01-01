@@ -1,61 +1,51 @@
-# Les Habitués — fidélisation pour restaurants
+# Les Habitués — démonstration de fidélisation
 
-Site de présentation d'un modèle de carte de fidélité digitale destiné aux cafés, bistrots et restaurants indépendants.
-
-## Direction visuelle
-
-- Photographies d'ambiance et d'équipe de café (crédits visibles sur la page : Ánh Đặng et Anthony Dalesandro / Pexels).
-- Palette papier, encre, rouge tomate et jaune beurre.
-- Titres éditoriaux, illustrations dessinées à la main en SVG.
-- Aperçu neutre de carte : nom, identité et récompense à définir avec chaque restaurant.
-- Personnalisation locale du nom du restaurant dans l'aperçu de carte.
+Prototype interactif d'un parcours de fidélité destiné aux cafés, bistrots et restaurants indépendants.
 
 ## Pages
 
-- `index.html` : présentation B2B du service et aperçu personnalisable.
-- `inscription.html` : exemple de formulaire côté client.
-- `serveur.html` : aperçu de l'espace équipe.
-- `styles.css` : identité visuelle et mise en page responsive.
-- `app.js` : interactions de démonstration locales.
+- `index.html` : présentation du service et aperçu personnalisable.
+- `inscription.html` : formulaire de démonstration qui génère un QR code personnel.
+- `serveur.html` : ouverture d'une session locale de démonstration, lecture du QR par caméra ou collage du code, validation d'une visite et historique local.
+- `styles.css` : design responsive.
+- `app.js` : interactions locales.
 
-## Transparence sur les exemples
+## Parcours de test
 
-- Aucun témoignage client ni résultat commercial n'est présenté.
-- La carte affichée est un aperçu neutre à personnaliser avec chaque restaurant.
-- Les photographies sont des images d'ambiance Pexels de Ánh Đặng et Anthony Dalesandro ; elles ne constituent pas des témoignages clients.
+1. Ouvrir `inscription.html`.
+2. Saisir un prénom fictif et une adresse fictive se terminant par `@example.com`.
+3. Cliquer sur « Créer le QR de démonstration ».
+4. Ouvrir `serveur.html), saisir un prénom fictif pour commencer le service.
+5. Pour un vrai scan de caméra, afficher le QR client sur un autre écran et autoriser la caméra.
+6. Pour tester sur un seul appareil, utiliser « Copier le code de test » sur la page client puis le coller dans « Tester sans deuxième téléphone » sur la page équipe.
+7. Vérifier que la visite apparaît dans l'historique local du navigateur de la page équipe.
 
-## État fonctionnel
+## Bibliothèques du navigateur
 
-- Navigation entre pages : présente.
-- Formulaire de personnalisation du nom : fonctionne localement dans le navigateur seulement.
-- Formulaire client : confirmation locale uniquement, aucune transmission ni sauvegarde.
-- QR personnel : pas encore généré ni vérifié.
-- Caméra du serveur : pas encore activée.
-- Authentification équipe et session persistante : pas encore implémentées.
-- Google Sheets et n8n : pas encore connectés à ces pages.
-- Aucun e-mail n'est envoyé.
+- QRCode.js 1.0.0 pour générer les QR codes (MIT) : https://github.com/davidshimjs/qrcodejs
+- @zxing/browser 0.2.1 pour lire les QR codes depuis la caméra (MIT) : https://github.com/zxing-js/browser
 
-Ne pas utiliser ce site pour collecter de vraies données ou enregistrer de vraies visites tant qu'un backend et les contrôles de sécurité nécessaires ne sont pas configurés.
+Les bibliothèques sont chargées depuis des CDN publics avec des versions épinglées. La caméra nécessite HTTPS et une autorisation explicite du navigateur.
 
-## Étapes avant mise en service
+## Limites de cette version
 
-1. Ajouter un backend pour l'inscription, les identifiants QR et la validation des visites.
-2. Mettre en place une authentification équipe et une session sécurisée.
-3. Vérifier les visites côté serveur, limiter les doublons et journaliser les validations.
-4. Relier le backend à une base de données séparée par restaurant.
-5. Connecter n8n via des secrets conservés uniquement côté serveur.
-6. Gérer les consentements et leur retrait.
-7. Tester les droits d'accès et la protection des données avant toute utilisation réelle.
+Cette version reste une **démonstration front-end locale**, pas un système commercial :
 
-## Sécurité
+- Les coordonnées e-mail ne sont pas enregistrées ni envoyées. La page client n'accepte que des adresses fictives finissant par `@example.com`.
+- Le QR contient seulement un identifiant aléatoire de démonstration et le prénom fictif.
+- Le profil de démonstration est conservé dans le stockage local du navigateur client.
+- Les visites et la session démo sont conservées dans le stockage local du navigateur serveur.
+- Les données locales ne sont pas synchronisées entre téléphones, ordinateurs ou navigateurs.
+- La session du serveur est une simulation locale de quatre heures, pas une authentification.
+- Un QR de démonstration peut être copié ou fabriqué ; il ne prouve pas une vraie visite et n'est pas sécurisé.
+- Aucun email n'est envoyé.
+- Google Sheets et n8n ne sont pas connectés à ces pages.
+- L'historique ne constitue pas une base de données durable et peut être effacé par le navigateur.
 
-- Le dépôt est public : ne jamais y mettre des données clients réelles.
-- Ne jamais exposer de mots de passe, jetons API, webhooks secrets ou identifiants de service dans le code du navigateur.
-- GitHub Pages héberge les fichiers statiques mais ne fournit ni authentification ni backend.
-- La page serveur reste une maquette publique, non sécurisée.
+Ne pas utiliser cette version avec de vrais clients, de vraies coordonnées ou pour valider des visites réelles.
 
-## Personnalisation commerciale
+## Avant une utilisation professionnelle
 
-Le nom du restaurant, le logo, les couleurs, les textes, les récompenses et les paramètres de fidélité devront être regroupés dans une configuration propre à chaque établissement. Chaque restaurant devra disposer de données et de comptes séparés.
+Il faudra notamment ajouter un backend, une vraie authentification de l'équipe, des sessions sécurisées, une base de données avec séparation par restaurant, une vérification des QR codes côté serveur, une prévention des doublons, une politique de conservation des données et une gestion vérifiable du consentement marketing. Les secrets et webhooks devront rester côté serveur, jamais dans le JavaScript public.
 
-Prototype éducatif — données fictives uniquement.
+Le dépôt GitHub étant public, ne jamais y publier de données personnelles ou de secrets.
