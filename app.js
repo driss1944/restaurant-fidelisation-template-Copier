@@ -442,12 +442,28 @@
 
       pendingClient = null;
       pendingPanel.hidden = true;
-      confirmedPanel.hidden = false;
-      showMessage(state.rewardAvailable ? "Visite enregistrée. Un avantage est disponible !" : "Visite de démonstration enregistrée.");
+
+      if (state.rewardAvailable) {
+        confirmedPanel.hidden = false;
+        showMessage("Visite enregistrée. Un avantage est disponible : vérifie son utilisation.");
+        updateHistory();
+        requestAnimationFrame(() => {
+          workflowGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+          document.querySelector("#scan-next")?.focus({ preventScroll: true });
+        });
+        return;
+      }
+
+      // For ordinary visits, return directly to the scanner action.
+      confirmedPanel.hidden = true;
+      emptyPanel.hidden = false;
+      workflowGrid.classList.remove("is-validating");
+      lastConfirmedClientId = null;
+      showMessage("Visite enregistrée pour " + client.name + ". Prêt pour le prochain client.");
       updateHistory();
       requestAnimationFrame(() => {
-        workflowGrid.scrollIntoView({ behavior: "smooth", block: "start" });
-        document.querySelector("#scan-next")?.focus({ preventScroll: true });
+        startCameraButton.scrollIntoView({ behavior: "smooth", block: "center" });
+        startCameraButton.focus({ preventScroll: true });
       });
     });
 
