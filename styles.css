@@ -1099,3 +1099,54 @@ button, input { font: inherit; }
 /* Indication claire pour les champs de démonstration WhatsApp */
 .field-help { margin: 6px 0 0; color: #807565; font-size: 9px; line-height: 1.55; }
 .field-help strong { color: var(--tomato-dark); font-family: var(--mono); font-weight: 500; }
+
+
+/* Gestion locale des préférences WhatsApp — démonstration uniquement */
+.preferences-panel {
+  margin-top: 24px;
+  padding: 24px 25px;
+  border: 1px solid #d6cbb8;
+  background: #fffaf0;
+  box-shadow: 6px 7px 0 var(--paper-deep);
+}
+.preferences-panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #8b8275;
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+.preferences-panel h2 {
+  margin: 16px 0 7px;
+  font: 600 25px var(--serif);
+}
+.preferences-lookup-button,
+.preferences-save-button {
+  width: 100%;
+  margin-top: 12px;
+}
+.preferences-client-label {
+  margin: 15px 0 4px;
+  color: var(--tomato-dark);
+  font-size: 11px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.preferences-panel .consent-choice {
+  margin-top: 14px;
+}
+.preferences-panel .form-message[data-state="error"] {
+  border-color: #c88f83;
+  background: #f8e9e5;
+  color: #783d32;
+}
+.preferences-panel .form-message[data-state="success"] {
+  border-color: #b8c7ac;
+  background: #eef3e8;
+  color: #40533a;
+}
+@media (max-width: 640px) {
+  .preferences-panel { padding: 20px 17px; }
+  .preferences-panel h2 { font-size: 22px; }
+}
