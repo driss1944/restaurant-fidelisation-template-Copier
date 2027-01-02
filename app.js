@@ -10,7 +10,7 @@
   const DUPLICATE_COOLDOWN = 5 * 1000;
   // TEST ONLY: this endpoint is active only while the n8n editor listens for a test event.
   // Never put real customer contact details or credentials in this public static-site demo.
-  const N8N_TEST_WEBHOOK_URL = "https://restaurantdemo2.app.n8n.cloud/webhook-test/les-habitues-site-events-20270101";
+  const N8N_TEST_WEBHOOK_URL = "https://fidelisationrestaurant.app.n8n.cloud/webhook-test/les-habitues-site-events-20270101";
 
   function readStore(key, fallback) {
     try {
@@ -141,8 +141,9 @@
             name: firstName,
             email,
             phone,
-            whatsappFollowupConsent,
-            whatsappMarketingConsent,
+            // Existing profiles change consent only through the dedicated consent_update panel.
+            whatsappFollowupConsent: Boolean(existingClient.whatsappFollowupConsent),
+            whatsappMarketingConsent: Boolean(existingClient.whatsappMarketingConsent),
             updatedAt: now
           }
         : {
@@ -212,7 +213,9 @@
           version_consentement_whatsapp: "2027-01-v1"
         }).then(result => {
           syncFeedback.textContent = result.ok
-            ? "Demande d'inscription transmise à n8n (mode test). Vérifie l'exécution dans l'éditeur."
+            ? (existingClient
+                ? "Profil existant réutilisé. Ses visites et coupons sont conservés. Les consentements n'ont pas été modifiés ici : utilise la section « Gérer mes préférences WhatsApp » ci-dessous."
+                : "Demande d'inscription transmise à n8n (mode test). Vérifie l'exécution dans l'éditeur.")
             : "QR créé localement, mais n8n n'est pas en écoute. Dans n8n, ouvre le Webhook et clique sur « Listen for test event », puis refais une inscription fictive.";
           syncFeedback.hidden = false;
         });
@@ -237,6 +240,127 @@
       signupPanel.hidden = false;
       signupForm.reset();
       document.querySelector("#first-name")?.focus();
+    });
+  }
+
+  // Demo preference manager: profiles are local to this browser only.
+  const preferencesLookupForm = document.querySelector("#preferences-lookup-form");
+  if (preferencesLookupForm) {
+    const preferencesEmail = document.querySelector("#preferences-email");
+    const preferencesEditor = document.querySelector("#preferences-editor");
+    const preferencesFeedback = document.querySelector("#preferences-feedback");
+    const preferencesClientLabel = document.querySelector("#preferences-client-label");
+    const followupCheckbox = document.querySelector("#preferences-followup-consent");
+    const marketingCheckbox = document.querySelector("#preferences-marketing-consent");
+    const savePreferencesButton = document.querySelector("#save-whatsapp-preferences");
+    let selectedClientId = null;
+    let loadedPreferences = null;
+
+    function showPreferencesMessage(message, isError = false) {
+      preferencesFeedback.textContent = message;
+      preferencesFeedback.dataset.state = isError ? "error" : "success";
+      preferencesFeedback.hidden = false;
+    }
+
+    function findLocalClientByEmail(email) {
+      const clients = readStore(CLIENT_STORE, []);
+      if (!Array.isArray(clients)) return null;
+      return clients.find(client =>
+        String(client?.email || "").trim().toLowerCase() === email
+      ) || null;
+    }
+
+    preferencesLookupForm.addEventListener("submit", event => {
+      event.preventDefault();
+      preferencesFeedback.hidden = true;
+      const email = safeText(preferencesEmail?.value, 80).toLowerCase();
+      if (!/^[^\\s@]+@example\\.com$/.test(email)) {
+        showPreferencesMessage("Saisis l'adresse fictive @example.com utilisée pour créer la carte sur cet appareil.", true);
+        preferencesEditor.hidden = true;
+        return;
+      }
+
+      const client = findLocalClientByEmail(email);
+      if (!client) {
+        selectedClientId = null;
+        loadedPreferences = null;
+        preferencesEditor.hidden = true;
+        showPreferencesMessage("Aucun profil correspondant sur cet appareil. Cette démo ne synchronise pas les profils entre téléphones.", true);
+        return;
+      }
+
+      selectedClientId = client.id;
+      loadedPreferences = {
+        followup: Boolean(client.whatsappFollowupConsent),
+        marketing: Boolean(client.whatsappMarketingConsent)
+      };
+      preferencesClientLabel.textContent = "Préférences de " + safeText(client.name, 36) + " · " + safeText(client.email, 80);
+      followupCheckbox.checked = loadedPreferences.followup;
+      marketingCheckbox.checked = loadedPreferences.marketing;
+      preferencesEditor.hidden = false;
+      showPreferencesMessage("Profil local retrouvé. Tu peux modifier chaque autorisation séparément.");
+    });
+
+    savePreferencesButton?.addEventListener("click", async () => {
+      if (!selectedClientId || !loadedPreferences) {
+        showPreferencesMessage("Retrouve d'abord un profil sur cet appareil.", true);
+        return;
+      }
+
+      const clients = readStore(CLIENT_STORE, []);
+      if (!Array.isArray(clients)) {
+        showPreferencesMessage("Le stockage local est indisponible.", true);
+        return;
+      }
+      const index = clients.findIndex(client => client?.id === selectedClientId);
+      if (index < 0) {
+        showPreferencesMessage("Le profil local n'existe plus. Recherche-le à nouveau.", true);
+        preferencesEditor.hidden = true;
+        return;
+      }
+
+      const nextFollowup = Boolean(followupCheckbox.checked);
+      const nextMarketing = Boolean(marketingCheckbox.checked);
+      const payload = {
+        event_type: "consent_update",
+        client_id: selectedClientId
+      };
+      if (nextFollowup !== loadedPreferences.followup) {
+        payload.consentement_suivi_whatsapp = nextFollowup;
+      }
+      if (nextMarketing !== loadedPreferences.marketing) {
+        payload.consentement_marketing_whatsapp = nextMarketing;
+      }
+
+      if (!("consentement_suivi_whatsapp" in payload) && !("consentement_marketing_whatsapp" in payload)) {
+        showPreferencesMessage("Aucun changement : les deux préférences sont déjà identiques.");
+        return;
+      }
+
+      savePreferencesButton.disabled = true;
+      savePreferencesButton.textContent = "Transmission en cours…";
+      const result = await sendN8nTestEvent(payload);
+      savePreferencesButton.disabled = false;
+      savePreferencesButton.textContent = "Enregistrer mes préférences";
+
+      if (!result.ok) {
+        showPreferencesMessage("La demande n'a pas été transmise. Dans n8n, ouvre le Webhook de test et clique sur « Listen for test event », puis réessaie.", true);
+        return;
+      }
+
+      clients[index] = {
+        ...clients[index],
+        whatsappFollowupConsent: nextFollowup,
+        whatsappMarketingConsent: nextMarketing,
+        updatedAt: new Date().toISOString()
+      };
+      const saved = writeStore(CLIENT_STORE, clients.slice(-50));
+      loadedPreferences = {followup: nextFollowup, marketing: nextMarketing};
+      showPreferencesMessage(
+        saved
+          ? "Demande consent_update transmise à n8n (mode test). Vérifie l'exécution dans l'éditeur pour confirmer l'écriture dans Google Sheets."
+          : "Demande transmise à n8n, mais le navigateur n'a pas pu mettre à jour son profil local."
+      );
     });
   }
 
