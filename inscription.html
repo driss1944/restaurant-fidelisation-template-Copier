@@ -63,12 +63,12 @@
 
           <div class="consent-choice">
             <input id="whatsapp-followup-consent" name="whatsapp-followup-consent" type="checkbox">
-            <label for="whatsapp-followup-consent">J’accepte de recevoir sur WhatsApp les notifications liées à ma carte de fidélité : confirmation de mes passages, progression et récompenses débloquées. Cette autorisation est facultative et je peux la retirer à tout moment en contactant le restaurant.</label>
+            <label for="whatsapp-followup-consent">J’accepte de recevoir sur WhatsApp les notifications liées à ma carte de fidélité : confirmation de mes passages, progression et récompenses débloquées. Cette autorisation est facultative. Je peux la modifier dans « Gérer mes préférences » sur cet appareil ou contacter le restaurant.</label>
           </div>
 
           <div class="consent-choice">
             <input id="whatsapp-marketing-consent" name="whatsapp-marketing-consent" type="checkbox">
-            <label for="whatsapp-marketing-consent">J’accepte de recevoir sur WhatsApp les offres promotionnelles et actualités du restaurant (maximum 2 messages par mois). Cette autorisation est facultative, distincte des notifications de fidélité et je peux la retirer à tout moment en contactant le restaurant.</label>
+            <label for="whatsapp-marketing-consent">J’accepte de recevoir sur WhatsApp les offres promotionnelles et actualités du restaurant (maximum 2 messages par mois). Cette autorisation est facultative et distincte des notifications de fidélité. Je peux la modifier dans « Gérer mes préférences » sur cet appareil ou contacter le restaurant.</label>
           </div>
 
           <button class="button button-red button-submit" type="submit">Créer le QR de démonstration <span aria-hidden="true">→</span></button>
@@ -93,6 +93,34 @@
         </div>
         <button class="plain-action" id="new-demo-client" type="button">Créer un autre client fictif</button>
         <div id="copy-message" class="form-message" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="preferences-panel" id="manage-whatsapp-preferences" aria-labelledby="preferences-title">
+        <div class="preferences-panel-head">
+          <span>PRÉFÉRENCES WHATSAPP</span>
+          <span>MODE DÉMO</span>
+        </div>
+        <h2 id="preferences-title">Gérer mes préférences</h2>
+        <p class="form-intro">Retrouve une carte créée sur cet appareil avec son adresse e-mail fictive. Les deux autorisations peuvent être modifiées indépendamment.</p>
+        <form id="preferences-lookup-form" novalidate>
+          <label for="preferences-email">Adresse e-mail fictive</label>
+          <input id="preferences-email" name="preferences-email" type="email" maxlength="80" autocomplete="off" placeholder="camille@example.com" required>
+          <button class="button button-outline-dark preferences-lookup-button" type="submit">Retrouver ma carte</button>
+        </form>
+        <div id="preferences-editor" hidden>
+          <p id="preferences-client-label" class="preferences-client-label"></p>
+          <div class="consent-choice">
+            <input id="preferences-followup-consent" type="checkbox">
+            <label for="preferences-followup-consent">Notifications de fidélité : confirmations de passages, progression et récompenses.</label>
+          </div>
+          <div class="consent-choice">
+            <input id="preferences-marketing-consent" type="checkbox">
+            <label for="preferences-marketing-consent">Offres promotionnelles et actualités du restaurant.</label>
+          </div>
+          <button class="button button-red preferences-save-button" id="save-whatsapp-preferences" type="button">Enregistrer mes préférences</button>
+        </div>
+        <div id="preferences-feedback" class="form-message" role="status" aria-live="polite" hidden></div>
+        <p class="form-legal">La modification est transmise au Webhook n8n de test. Vérifie son exécution avant de considérer la mise à jour enregistrée.</p>
       </section>
 
       <p class="demo-caution"><strong>Important :</strong> cette démo conserve seulement un petit historique local dans le navigateur. Il n'y a pas de synchronisation entre téléphones ni de base de données partagée.</p>
